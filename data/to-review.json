@@ -1,5 +1,5 @@
 {
-  "count": 122,
+  "count": 121,
   "items": [
     {
       "id": "32cd25cb2dd4803eb8a9ebc9c9e5b77b",
@@ -405,7 +405,7 @@
       "id": "3ddd25cb2dd480d0b689c356404ab326",
       "name": "『TUMBLEWEED ALLSTAR THE LAST』",
       "maker": "Tumbleweed",
-      "status": "플레이중",
+      "status": "리뷰 작성 중",
       "image": "data/images/3ddd25cb2dd480d0b689c356404ab326.jpg",
       "slug": "3ddd25cb2dd480d0b689c356404ab326"
     },
@@ -856,14 +856,6 @@
       "status": "보유중",
       "image": "data/images/41ed25cb2dd480f39aa2f70d11a4f714.png",
       "slug": "41ed25cb2dd480f39aa2f70d11a4f714"
-    },
-    {
-      "id": "421d25cb2dd480149930e8f89d922e34",
-      "name": "『Q』",
-      "maker": "NazoLock, Tumbleweed",
-      "status": "리뷰 작성 중",
-      "image": "data/images/421d25cb2dd480149930e8f89d922e34.jpg",
-      "slug": "421d25cb2dd480149930e8f89d922e34"
     },
     {
       "id": "425d25cb2dd48133a76df6000fc831fc",
