@@ -4730,7 +4730,8 @@ function nzLightboxClose() {
     { label: '다락방 노트', href: '/darakbang-note' },
     { label: '리뷰 예정 목록', href: '/to-review' },
     { label: '나조 구매 정보', href: '/how-to-buy-nazotokis' },
-    { label: '레몬빵?', href: '/lemonbread' }
+    { label: '레몬빵?', href: '/lemonbread' },
+    { label: '방명록', href: '/guestbook' }
   ];
 
   // 네비 로고 → 레몬 아이콘 (hydration으로 노드가 갈려도 재적용)
