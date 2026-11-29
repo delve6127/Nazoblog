@@ -4243,7 +4243,7 @@ function nzLightboxClose() {
       + '<li><span><b>3등(3명)</b> : 국기나조 (일본판)</span></li>'
       + '<li><span><b>2등(1명)</b> : 텀블다이스/나나나조 세트</span></li>'
       + '<li><span><b>1등(1명)</b> : Twelve Trick Tiles</span></li></ul><ul>'
-      + '<li><span><b>방명록 작성 이벤트 기간(DM 마감 포함)</b> : 26.11.30(월) ~ 26.12.13(일)</span></li>'
+      + '<li><span><b>방명록 작성 이벤트 기간(DM 마감 포함)</b> : 26.11.29(일) ~ 26.12.13(일)</span></li>'
       + '<li><span><b>DM 보내주실 곳</b> : 인스타(<a class="notion-link" href="https://www.instagram.com/seohyun_pika/" target="_blank" rel="noopener noreferrer">@seohyun_pika</a>)'
       + ' 혹은 X(<a class="notion-link" href="https://x.com/Monbbread" target="_blank" rel="noopener noreferrer">@Monbbread</a>)</span></li>'
       + LI_ANNOUNCE + '</ul>',
