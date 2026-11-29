@@ -311,6 +311,33 @@ a.notion-page[href="/test"] {
   .nz-masthead__br { display: inline; }
   .nz-masthead__dot { display: none; }
 }
+/* 방명록 이벤트 안내 줄 (JS가 응모 마감일까지만 그림) */
+.nz-masthead__event {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 2px 0 0;
+  padding: 8px 16px;
+  background: var(--nz-featured-bg);
+  border: 1px solid var(--nz-featured-border);
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--nz-ink);
+  text-decoration: none !important;
+  cursor: pointer;
+}
+.nz-masthead__event:hover { border-color: var(--nz-lemon-hover); }
+.nz-masthead__event-badge {
+  background: var(--nz-lemon);
+  color: #5C4B00;
+  font-size: 12px;
+  border-radius: 6px;
+  padding: 2px 9px;
+}
+.nz-masthead__event .nz-masthead__cta-arrow { margin: 0 0 0 2px; }
 
 /* ── 갤러리 카드 작성일 숨김 (NEW 뱃지 판별용으로 DOM에만 유지) ── */
 .notion-collection-card .property-57636b4d {

@@ -550,6 +550,12 @@ function replaceMainTitle() {
   titleEl.dataset.nzReplaced = 'true';
   titleEl.style.display = 'none';
 
+  // 100나조 방명록 이벤트 안내 줄: 응모 마감일(2026-12-13, 한국 시간)까지만 그린다
+  var eventLine = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10) <= '2026-12-13'
+    ? '<a class="nz-masthead__event" href="/guestbook"><span class="nz-masthead__event-badge">100나조 이벤트</span>' +
+      '<span>방명록 남기고 선물 받아 가세요 <span class="nz-masthead__cta-arrow">→</span></span></a>'
+    : '';
+
   var wrap = document.createElement('div');
   wrap.className = 'nz-masthead';
   wrap.innerHTML =
@@ -558,6 +564,7 @@ function replaceMainTitle() {
       '<span class="nz-masthead__dot"> · </span><br class="nz-masthead__br">' +
       '<span id="nz-masthead-count">' + (nzMastheadCountText || NZ_HERO_COPY.tagline_count.replace('{N}', '…')) + '</span></p>' +
     '<p class="nz-masthead__updated" id="nz-masthead-updated">' + (nzMastheadUpdatedText || '') + '</p>' +
+    eventLine +
     '<div class="nz-masthead__ctas">' +
       '<p class="nz-masthead__cta">' + NZ_HERO_COPY.cta_before +
         ' <span class="nz-masthead__cta-arrow">→</span> ' +
