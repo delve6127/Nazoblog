@@ -1,5 +1,5 @@
 {
-  "count": 121,
+  "count": 120,
   "items": [
     {
       "id": "32cd25cb2dd4803eb8a9ebc9c9e5b77b",
@@ -400,14 +400,6 @@
       "status": "보유중",
       "image": "data/images/3ddd25cb2dd4806a86f1ebc5ac9e8312.webp",
       "slug": "3ddd25cb2dd4806a86f1ebc5ac9e8312"
-    },
-    {
-      "id": "3ddd25cb2dd480d0b689c356404ab326",
-      "name": "『TUMBLEWEED ALLSTAR THE LAST』",
-      "maker": "Tumbleweed",
-      "status": "리뷰 작성 중",
-      "image": "data/images/3ddd25cb2dd480d0b689c356404ab326.jpg",
-      "slug": "3ddd25cb2dd480d0b689c356404ab326"
     },
     {
       "id": "3ddd25cb2dd4805da250d514c0c1a7b6",
@@ -813,7 +805,7 @@
       "id": "41ed25cb2dd480bba017e469e6ae9eac",
       "name": "基板謎（仮） 秘密組織Quark（クオーク）の陰謀",
       "maker": "祝井ゆん/NEPPA",
-      "status": "플레이 완료",
+      "status": "리뷰 작성 중",
       "image": "data/images/41ed25cb2dd480bba017e469e6ae9eac.png",
       "slug": "41ed25cb2dd480bba017e469e6ae9eac"
     },
