@@ -1,5 +1,5 @@
 {
-  "count": 120,
+  "count": 119,
   "items": [
     {
       "id": "32cd25cb2dd4803eb8a9ebc9c9e5b77b",
@@ -573,7 +573,7 @@
       "id": "41ad25cb2dd480a4b010f25b87d1efbd",
       "name": "プランテス研究室 (26.11 雪)",
       "maker": "SCRAP - Mystery For You",
-      "status": "플레이 완료",
+      "status": "리뷰 작성 중",
       "image": "data/images/41ad25cb2dd480a4b010f25b87d1efbd.jpg",
       "slug": "41ad25cb2dd480a4b010f25b87d1efbd"
     },
@@ -693,7 +693,7 @@
       "id": "41ed25cb2dd480cbbc6ace967c9d3ccc",
       "name": "LIGHT",
       "maker": "ナゾトキアドベンチャー",
-      "status": "구입 완료",
+      "status": "보유중",
       "image": "data/images/41ed25cb2dd480cbbc6ace967c9d3ccc.png",
       "slug": "41ed25cb2dd480cbbc6ace967c9d3ccc"
     },
@@ -701,7 +701,7 @@
       "id": "41ed25cb2dd48052a7bbd2189c9326d8",
       "name": "リドルパーティー",
       "maker": "ミステリケーキ",
-      "status": "구입 완료",
+      "status": "보유중",
       "image": "data/images/41ed25cb2dd48052a7bbd2189c9326d8.png",
       "slug": "41ed25cb2dd48052a7bbd2189c9326d8"
     },
@@ -709,7 +709,7 @@
       "id": "41ed25cb2dd480afb806e46282fcba9d",
       "name": "謎だらけの音楽室からの脱出",
       "maker": "Coda!",
-      "status": "구입 완료",
+      "status": "보유중",
       "image": "data/images/41ed25cb2dd480afb806e46282fcba9d.png",
       "slug": "41ed25cb2dd480afb806e46282fcba9d"
     },
@@ -717,7 +717,7 @@
       "id": "41ed25cb2dd4801bbae1d98201ae4911",
       "name": "シュレディンガーの謎",
       "maker": "トライメビウス",
-      "status": "구입 완료",
+      "status": "보유중",
       "image": "data/images/41ed25cb2dd4801bbae1d98201ae4911.png",
       "slug": "41ed25cb2dd4801bbae1d98201ae4911"
     },
@@ -725,7 +725,7 @@
       "id": "41ed25cb2dd480ab909ae7ae5e38a3b8",
       "name": "Dr.Kのドボロー研究所",
       "maker": "トライメビウス",
-      "status": "구입 완료",
+      "status": "보유중",
       "image": "data/images/41ed25cb2dd480ab909ae7ae5e38a3b8.png",
       "slug": "41ed25cb2dd480ab909ae7ae5e38a3b8"
     },
@@ -733,7 +733,7 @@
       "id": "41ed25cb2dd480589c70c30ba50320ba",
       "name": "交",
       "maker": "Sheep Rhythm",
-      "status": "구입 완료",
+      "status": "보유중",
       "image": "data/images/41ed25cb2dd480589c70c30ba50320ba.png",
       "slug": "41ed25cb2dd480589c70c30ba50320ba"
     },
@@ -741,7 +741,7 @@
       "id": "41ed25cb2dd480f59a37de5a00368615",
       "name": "四枚謎本",
       "maker": "Sheep Rhythm",
-      "status": "구입 완료",
+      "status": "보유중",
       "image": "data/images/41ed25cb2dd480f59a37de5a00368615.png",
       "slug": "41ed25cb2dd480f59a37de5a00368615"
     },
@@ -749,7 +749,7 @@
       "id": "41ed25cb2dd480ee80b9dc38ae4b2b17",
       "name": "PATHCODE",
       "maker": "Sheep Rhythm",
-      "status": "구입 완료",
+      "status": "보유중",
       "image": "data/images/41ed25cb2dd480ee80b9dc38ae4b2b17.png",
       "slug": "41ed25cb2dd480ee80b9dc38ae4b2b17"
     },
@@ -757,7 +757,7 @@
       "id": "41ed25cb2dd480e1bf43e0b526539558",
       "name": "OBENTO",
       "maker": "NazoLock",
-      "status": "구입 완료",
+      "status": "보유중",
       "image": "data/images/41ed25cb2dd480e1bf43e0b526539558.png",
       "slug": "41ed25cb2dd480e1bf43e0b526539558"
     },
@@ -765,7 +765,7 @@
       "id": "41ed25cb2dd48018978eff80d0efad93",
       "name": "Sandwich",
       "maker": "NazoLock",
-      "status": "구입 완료",
+      "status": "보유중",
       "image": "data/images/41ed25cb2dd48018978eff80d0efad93.png",
       "slug": "41ed25cb2dd48018978eff80d0efad93"
     },
@@ -773,7 +773,7 @@
       "id": "41ed25cb2dd480918027cc0cc3626d4a",
       "name": "リドラコレクション",
       "maker": "リドラ",
-      "status": "구입 완료",
+      "status": "보유중",
       "image": "data/images/41ed25cb2dd480918027cc0cc3626d4a.png",
       "slug": "41ed25cb2dd480918027cc0cc3626d4a"
     },
@@ -781,7 +781,7 @@
       "id": "41ed25cb2dd480949939ece5b04b1611",
       "name": "Record 謎付きクリアファイル（クラシック編）",
       "maker": "AnotherVision",
-      "status": "구입 완료",
+      "status": "보유중",
       "image": "data/images/41ed25cb2dd480949939ece5b04b1611.jpg",
       "slug": "41ed25cb2dd480949939ece5b04b1611"
     },
@@ -789,7 +789,7 @@
       "id": "41ed25cb2dd480988c3dd6299c9aeb81",
       "name": "AnotherVision Record 謎付きクリアファイル（モダン編）",
       "maker": "AnotherVision",
-      "status": "구입 완료",
+      "status": "보유중",
       "image": "data/images/41ed25cb2dd480988c3dd6299c9aeb81.jpg",
       "slug": "41ed25cb2dd480988c3dd6299c9aeb81"
     },
@@ -797,17 +797,9 @@
       "id": "41ed25cb2dd480008c49d1de92d16464",
       "name": "StoG",
       "maker": "AnotherVision",
-      "status": "구입 완료",
+      "status": "보유중",
       "image": "data/images/41ed25cb2dd480008c49d1de92d16464.jpeg",
       "slug": "41ed25cb2dd480008c49d1de92d16464"
-    },
-    {
-      "id": "41ed25cb2dd480bba017e469e6ae9eac",
-      "name": "基板謎（仮） 秘密組織Quark（クオーク）の陰謀",
-      "maker": "祝井ゆん/NEPPA",
-      "status": "리뷰 작성 중",
-      "image": "data/images/41ed25cb2dd480bba017e469e6ae9eac.png",
-      "slug": "41ed25cb2dd480bba017e469e6ae9eac"
     },
     {
       "id": "41ed25cb2dd4804c8c95ee7054fbd46f",
@@ -821,7 +813,7 @@
       "id": "41ed25cb2dd48093aa3cd5c144c360c2",
       "name": "BEAUTIFUL",
       "maker": "ナゾトキゼペッツ",
-      "status": "구입 완료",
+      "status": "보유중",
       "image": "data/images/41ed25cb2dd48093aa3cd5c144c360c2.png",
       "slug": "41ed25cb2dd48093aa3cd5c144c360c2"
     },
