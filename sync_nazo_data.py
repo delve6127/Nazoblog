@@ -54,7 +54,8 @@ NOTION_API_VERSION = "2025-09-03"
 DIFF_MAP = {"아주 쉬움": 1, "쉬움": 2, "보통": 3, "어려움": 4, "아주 어려움": 5}
 
 # 비교 대상 필드 (노션 → SORT_DATA)
-COMPARE_FIELDS = ["diff", "satisfaction", "puzzle", "gimmick", "design", "language", "brand", "date", "rating", "quote", "beginner", "num"]
+COMPARE_FIELDS = ["diff", "satisfaction", "puzzle", "gimmick", "design", "language", "brand", "date", "rating", "quote", "beginner", "num",
+                  "sec", "listen", "shop", "reuse", "price"]  # 뒤 5칸: 오늘의 나조 뽑기용 (2026-12-03)
 
 REVIEW_URL_PREFIX = "/nazotoki-reviews/"
 PAGE_TITLE_SUFFIX = " 리뷰 | 몬빵의 나조토키 다락방"
@@ -128,6 +129,10 @@ def extract_props(page: dict) -> dict:
     if num is not None:
         num = int(num)
 
+    sec = p.get("실제 소요시간 초", {}).get("number")
+    price = p.get("정가", {}).get("number")  # 엔. 0 = 무료, 빈칸 = 가격 미확인
+    select = lambda name: (p.get(name, {}).get("select") or {}).get("name")
+
     return {
         "title": title,
         "date": clear_date,
@@ -142,6 +147,11 @@ def extract_props(page: dict) -> dict:
         "quote": quote,
         "beginner": beginner,
         "num": num,
+        "sec": int(sec) if sec is not None else None,
+        "listen": select("듣기 필요") == "O",
+        "shop": select("구입처"),
+        "reuse": select("재활용가능여부") == "O",
+        "price": int(price) if price is not None else None,
         "visibility": visibility,
     }
 
@@ -191,7 +201,8 @@ def resolve_new_urls(new_titles: list, sort_data: dict, sitemap_paths: list) -> 
     # 1차: 정확 일치, 2차: 공백 무시 일치 (Super.so SEO 제목의 띄어쓰기 차이 흡수),
     # 3차: 접미 일치 — 페이지 제목이 "한글 독음 + 원제"(예: "컨트롤러 CONTROLLER")인 경우 흡수
     # 4차: 줄인 원제 — 한글 독음 뒤 원제가 노션 제목의 앞부분(예: "… ゲームは続く" ↔ "ゲームは続く 公演…")
-    squash = lambda s: re.sub(r"\s+", "", s)
+    # 『』「」도 뗀다: 노션 제목 "『Q』" ↔ 페이지 제목 "큐 Q" (#99·#100이 이것 때문에 3주간 빠졌다)
+    squash = lambda s: re.sub(r"[\s『』「」]+", "", s)
     orig_tail = lambda t: squash(re.sub(r"^.*[가-힣]", "", t))  # 마지막 한글 글자까지 떼어낸 원제
     for title in new_titles:
         exact = [u for u, t in title_by_url.items() if t == title]
@@ -224,6 +235,7 @@ def diff_and_apply(notion_reviews: dict, sort_data: dict, url_by_title: dict) ->
             updates = []
             for field in COMPARE_FIELDS:
                 new_val = props.get(field)
+                # shortcut: 노션에서 값을 지워도(예: 정가) JSON에는 옛 값이 남는다. 지울 일이 생기면 그 칸을 JSON에서 직접 지울 것
                 if new_val is None:
                     continue
                 old_val = entry.get(field)
@@ -253,13 +265,48 @@ def diff_and_apply(notion_reviews: dict, sort_data: dict, url_by_title: dict) ->
                 "quote": props["quote"],
                 "beginner": props["beginner"],
                 "url": url,
+                **{k: props[k] for k in ("sec", "listen", "shop", "reuse", "price") if props.get(k) is not None},
             }
             sort_data[title] = entry
             changes["new"].append((title, entry))
 
+    # 노션 공개 목록에 없는 항목(비공개 전환·제목 변경)은 지우지 않고 hidden 표시만 한다. 사이트 JS가 받자마자 걸러 낸다.
+    # 다시 공개되면 표시를 뗀다 (되돌릴 수 있게 삭제하지 않음)
+    for title, entry in sort_data.items():
+        hide = title not in notion_reviews
+        if hide != bool(entry.get("hidden")):
+            if hide:
+                entry["hidden"] = True
+            else:
+                del entry["hidden"]
+            changes["updated"].append((title, [("hidden", not hide, hide)]))
+
     # 새 리뷰는 순번 순서로 정렬해 JSON에 깔끔하게 추가되도록
     changes["new"].sort(key=lambda x: x[1]["num"])
     return changes
+
+
+def fill_covers(sort_data: dict) -> list:
+    """cover가 없는 공개 항목만 리뷰 페이지의 og:image(커버 사진 주소)를 읽어 채운다. 반환: 채운 제목들.
+
+    shortcut: 노션에서 커버를 바꾸면 옛 주소가 남는다. 그때는 그 항목의 cover를 지우고 다시 돌리면 채워진다.
+    """
+    done = []
+    for title, entry in sort_data.items():
+        if entry.get("cover") or entry.get("hidden"):
+            continue
+        try:
+            req = urllib.request.Request("https://nazo.monbbang.me" + entry["url"], headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                page = resp.read().decode("utf-8", errors="replace")
+        except Exception as e:
+            print(f"⚠️  커버 조회 실패: {title} ({e})")
+            continue
+        m = re.search(r'<meta property="og:image" content="(https://[^"]+)"', page)
+        if m:
+            entry["cover"] = m.group(1)
+            done.append(title)
+    return done
 
 
 def detect_missing(data: dict) -> tuple:
@@ -689,6 +736,8 @@ def main() -> int:
             continue
         notion_reviews[props["title"]] = props
     print(f"   공개 리뷰 {len(notion_reviews)}건 수신")
+    if not notion_reviews:  # 0건이면 아래에서 전 항목에 hidden이 붙는다 → 조회 이상으로 보고 멈춘다
+        sys.exit("❌ 노션 공개 리뷰가 0건 — 조회 이상으로 보고 중단합니다.")
 
     # 관계 속성이 비어 있는 공개 리뷰에 관련 리뷰 연결 (구글용 서버사이드 링크)
     related_done = []
@@ -709,11 +758,17 @@ def main() -> int:
     changes = diff_and_apply(notion_reviews, data["SORT_DATA"], url_by_title)
     missing_phonetic, missing_company = detect_missing(data)
 
-    if not dry_run and (changes["new"] or changes["updated"]):
+    print("📡 커버 사진 주소가 없는 리뷰 확인 중...")
+    covered = fill_covers(data["SORT_DATA"])
+    new_set = {t for t, _ in changes["new"]}
+    # 새 항목은 삽입 때 cover까지 함께 쓰이므로 교체 목록에서 뺀다 (교체는 파일에 이미 있는 줄만 찾는다)
+    updated_titles = list(dict.fromkeys([t for t, _ in changes["updated"]] + [t for t in covered if t not in new_set]))
+
+    if not dry_run and (changes["new"] or updated_titles):
         write_json_in_place(
             JSON_PATH,
             data["SORT_DATA"],
-            updated_titles=[t for t, _ in changes["updated"]],
+            updated_titles=updated_titles,
             new_titles=[t for t, _ in changes["new"]],
         )
 
@@ -737,12 +792,13 @@ def main() -> int:
         missing_phonetic, missing_company = detect_missing(data)
 
     print_report(changes, missing_phonetic, missing_company, dry_run=dry_run, map_result=map_result)
+    if covered:
+        print(f"🖼  커버 사진 주소 {len(covered)}건 채움")
 
-    # 동기화는 추가·수정만 한다. 노션에서 제목이 바뀌었거나 비공개로 바뀐 리뷰는 데이터에 남아
-    # 사이트의 이전/다음·브랜드 다른 리뷰 링크에 계속 나오므로, 자동 삭제 대신 알려만 준다
+    # 노션 공개 리뷰에 없는 항목은 diff_and_apply가 hidden 표시를 붙여 사이트에서 감춘다. 제목 변경이면 정리가 필요해 알려 준다
     stale = sorted(t for t in data["SORT_DATA"] if t not in notion_reviews)
     if stale:
-        print(f"⚠️  노션 공개 리뷰에 없는 데이터 {len(stale)}건 — 제목 변경 또는 비공개 전환. nazo_data.json에서 정리 필요")
+        print(f"⚠️  노션 공개 리뷰에 없는 데이터 {len(stale)}건 — hidden 표시로 사이트에서 감춤. 제목 변경이라면 nazo_data.json에서 정리 필요")
         for t in stale:
             print(f"  - {t}")
 
@@ -761,7 +817,7 @@ def main() -> int:
         print()
         print("🔗 관련 리뷰 연결: 비어 있는 리뷰 없음")
 
-    if changes["new"] or changes["updated"] or map_result["phonetic"] or map_result["company"]:
+    if changes["new"] or updated_titles or map_result["phonetic"] or map_result["company"]:
         return 1  # 변경 있음 → 호출자가 git commit 처리
     return 0
 

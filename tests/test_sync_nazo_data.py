@@ -110,6 +110,74 @@ class SyncFileWriteTest(unittest.TestCase):
         self.assertEqual(len(rows()), len(before) + 1)
         self.assertEqual(rows().count(NEW_TITLE), 1)
 
+    def test_hidden_mark_and_unmark_round_trip(self):
+        # 노션 공개 목록에서 빠진 항목은 hidden 표시, 다시 공개되면 표시가 빠져 원래 파일과 같아진다
+        sort_data = self.load()["SORT_DATA"]
+        titles = list(sort_data)
+        gone = titles[0]
+        changes = sync.diff_and_apply({t: {} for t in titles[1:]}, sort_data, {})
+        self.assertEqual(changes["updated"], [(gone, [("hidden", False, True)])])
+        sync.write_json_in_place(self.json_path, sort_data, [gone], [])
+        after = self.load()["SORT_DATA"]
+        self.assertIs(after[gone]["hidden"], True)
+        self.assertEqual([t for t, e in after.items() if e.get("hidden")], [gone])
+        # 같은 상태로 한 번 더 돌려도 바뀌는 것이 없다
+        self.assertEqual(sync.diff_and_apply({t: {} for t in titles[1:]}, after, {})["updated"], [])
+
+        changes = sync.diff_and_apply({t: {} for t in titles}, after, {})
+        self.assertEqual(changes["updated"], [(gone, [("hidden", True, False)])])
+        sync.write_json_in_place(self.json_path, after, [gone], [])
+        self.assertEqual(self.load(), self.before)
+
+
+def notion_page(**props):
+    """extract_props가 읽는 노션 속성 모양으로 감싼다."""
+    wrap = {
+        "이름": lambda v: {"title": [{"plain_text": v}]},
+        "공개여부": lambda v: {"select": {"name": v}},
+        "듣기 필요": lambda v: {"select": v and {"name": v}},
+        "재활용가능여부": lambda v: {"select": v and {"name": v}},
+        "구입처": lambda v: {"select": v and {"name": v}},
+        "실제 소요시간 초": lambda v: {"number": v},
+        "정가": lambda v: {"number": v},
+        "N번째 나조": lambda v: {"number": v},
+    }
+    return {"properties": {k: wrap[k](v) for k, v in props.items()}}
+
+
+class PickFieldsTest(unittest.TestCase):
+    """오늘의 나조 뽑기용 새 칸 (2026-12-03)."""
+
+    def test_extract_new_fields(self):
+        p = sync.extract_props(notion_page(**{"이름": "A", "공개여부": "공개", "듣기 필요": "O", "재활용가능여부": "X",
+                                             "구입처": "중고 장터", "실제 소요시간 초": 3600.0, "정가": 1500.0, "N번째 나조": 7}))
+        self.assertEqual((p["sec"], p["listen"], p["reuse"], p["shop"], p["price"]), (3600, True, False, "중고 장터", 1500))
+        self.assertIsInstance(p["price"], int)
+        self.assertEqual(sync.extract_props(notion_page(**{"정가": 0}))["price"], 0)  # 0 = 무료 (빈칸과 다르다)
+        empty = sync.extract_props(notion_page(**{"이름": "B"}))
+        self.assertEqual((empty["price"], empty["sec"], empty["listen"], empty["reuse"], empty["shop"]), (None, None, False, False, None))
+
+    def test_new_entry_leaves_out_unknown_price(self):
+        props = sync.extract_props(notion_page(**{"이름": "새것", "공개여부": "공개", "실제 소요시간 초": 4000, "N번째 나조": 200}))
+        changes = sync.diff_and_apply({"새것": props}, {}, {"새것": "/nazotoki-reviews/new"})
+        entry = changes["new"][0][1]
+        self.assertNotIn("price", entry)  # 빈칸 = 가격 미확인 → 칸 자체를 넣지 않는다
+        self.assertEqual((entry["sec"], entry["listen"]), (4000, False))
+
+    def test_fill_covers_reads_og_image_once(self):
+        html = b'<head><meta property="og:image" content="https://assets.super.so/x/images/y/c.webp"/></head>'
+        resp = mock.MagicMock()
+        resp.__enter__.return_value.read.return_value = html
+        data = {"A": {"url": "/nazotoki-reviews/a"},
+                "B": {"url": "/nazotoki-reviews/b", "cover": "https://old"},
+                "C": {"url": "/nazotoki-reviews/c", "hidden": True}}
+        with mock.patch.object(sync.urllib.request, "urlopen", return_value=resp) as op:
+            self.assertEqual(sync.fill_covers(data), ["A"])
+            self.assertEqual(sync.fill_covers(data), [])  # 이미 채운 항목은 다시 열지 않는다
+        self.assertEqual(op.call_count, 1)  # 커버 있는 B, 비공개 C는 열지 않는다
+        self.assertEqual(data["A"]["cover"], "https://assets.super.so/x/images/y/c.webp")
+        self.assertEqual(data["B"]["cover"], "https://old")
+
 
 class ResolveNewUrlsTest(unittest.TestCase):
     """새 리뷰 제목 ↔ Super 페이지 제목 대조 (실제 사례로)."""
@@ -117,6 +185,8 @@ class ResolveNewUrlsTest(unittest.TestCase):
         "/nazotoki-reviews/controller": "컨트롤러 CONTROLLER",
         "/nazotoki-reviews/game-continues": "게임은 계속된다 참가자 한정 나조 ゲームは続く",
         "/nazotoki-reviews/korean": "무비무드 디저트 퍼즐 팩",
+        "/nazotoki-reviews/q": "큐 Q",
+        "/nazotoki-reviews/tumbleweed-allstar-the-last": "텀블위드 올스타 더 라스트 TUMBLEWEED ALLSTAR THE LAST",
     }
 
     def fake_urlopen(self, req, timeout=None):
@@ -136,6 +206,13 @@ class ResolveNewUrlsTest(unittest.TestCase):
             "CONTROLLER": "/nazotoki-reviews/controller",
             "ゲームは続く 公演参加者限定の持ち帰りナゾ": "/nazotoki-reviews/game-continues",
             "무비무드 디저트 퍼즐 팩": "/nazotoki-reviews/korean",
+        })
+
+    def test_matches_title_in_corner_brackets(self):
+        # 노션 제목의 『』 때문에 #99·#100이 3주간 빠졌던 사례 (2026-12-03 수정)
+        self.assertEqual(self.resolve(["『Q』", "『TUMBLEWEED ALLSTAR THE LAST』"]), {
+            "『Q』": "/nazotoki-reviews/q",
+            "『TUMBLEWEED ALLSTAR THE LAST』": "/nazotoki-reviews/tumbleweed-allstar-the-last",
         })
 
     def test_unrelated_title_stays_unmatched(self):
