@@ -4836,7 +4836,7 @@ function nzLightboxClose() {
       { id: 'any', label: '상관없어요', sub: '', chip: '무관' }] }
   ];
 
-  function isUsed(d) { return d.shop === '중고 장터'; }                // 정규 판매처에서 구하기 어려운 작품
+  function isHard(d) { return !!d.hard; }                            // 지금 새 상품으로 구하기 어려운 작품 (노션 「구하기 어려움」 체크, 2026-12-04)
   function isM4u(d) { return d.shop === '스크랩 미스터리 포유'; }       // 구독해야 살 수 있는 작품
   function norm(v) { return Math.max(0, Math.min(1, (v - 3) / 2)); } // 점수 3.0 → 0, 5.0 → 1
   function seriesOf(d) {
@@ -4887,7 +4887,7 @@ function nzLightboxClose() {
         - MISS_PENALTY * misses - FAR_PENALTY * fars
         + (d.sat - 3.5) * 0.6 + (REC_BONUS[d.rec] || 0)      // 만족도와 추천 등급
         + (d.entry ? ENTRY_BONUS[ans.lang] || 0 : 0)          // 입문추천 체크
-        - (isUsed(d) ? 1.2 : 0) - (isM4u(d) ? 0.25 : 0)       // 구하기 어려움, 구독 필요
+        - (isHard(d) ? 1.2 : 0) - (isM4u(d) ? 0.25 : 0)       // 구하기 어려움, 구독 필요
         + (ans.lang === 'tool' ? (Math.min(d.lang, 4) - 2.8) * 0.4 : ans.lang === 'little' ? (Math.min(d.lang, 4) - 3.5) * 0.6 : 0); // 같은 값이면 읽기 쉬운 쪽
       return {
         d: d, score: s, misses: misses,
@@ -4949,7 +4949,7 @@ function nzLightboxClose() {
         diff: PK_DIFF_NAME[e.diff], slug: e.url.split('/').pop(),
         price: e.price == null ? null : e.price, free: e.price === 0 ? 1 : 0,   // 0 = 무료, 없음 = 가격 미확인
         lang: e.language, listen: e.listen ? 1 : 0, gim: e.gimmick, puz: e.puzzle, dir: e.design,
-        shop: e.shop || '', reuse: e.reuse ? 1 : 0, cover: e.cover || ''
+        shop: e.shop || '', reuse: e.reuse ? 1 : 0, hard: e.hard ? 1 : 0, cover: e.cover || ''
       });
     });
     return out.sort(function (a, b) { return a.n - b.n; });
