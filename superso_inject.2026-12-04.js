@@ -5829,7 +5829,7 @@ function nzLightboxClose() {
         a.href = d.url; a.target = '_blank'; a.rel = 'noopener'; a.dataset.n = d.n;
         var thumb = make('span', 'nz-map-row__thumb');
         var img = make('img'); img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; // 제목이 옆에 있으니 장식용 이미지로 둔다
-        if (d.cover) { img.width = 44; img.height = 44; img.onerror = function () { lemonThumb(img); }; img.src = d.cover + '?width=128'; }
+        if (d.cover) { img.width = 44; img.height = 44; img.onerror = function () { lemonThumb(img); }; img.src = d.cover + '?width=256'; } // 카드와 같은 파일 → 미리 받은 사진을 그대로 쓴다
         else lemonThumb(img);
         thumb.appendChild(img);
         var main = make('span', 'nz-map-row__main');
@@ -5948,6 +5948,21 @@ function nzLightboxClose() {
     });
   }
 
+  // 점을 누르자마자 카드 사진이 뜨게, 지도를 다 그린 뒤 커버 100장(약 2MB)을 뒤에서 미리 받아 둔다. 데이터 절약 모드면 건너뜀
+  var preloaded = false;
+  function preloadCovers(rows) {
+    if (preloaded) return;
+    preloaded = true;
+    try { if (navigator.connection && navigator.connection.saveData) return; } catch (e) {}
+    var later = window.requestIdleCallback || function (f) { setTimeout(f, 300); };
+    later(function () {
+      rows.forEach(function (r) {
+        if (!r[15]) return;
+        var im = new Image(); im.decoding = 'async'; im.src = r[15] + '?width=256';
+      });
+    }, { timeout: 2000 });
+  }
+
   function render(art) {
     var root = make('div', 'nz-map-root');
     root.innerHTML = SKELETON + (Date.now() <= EVENT_END ? EVENT_BOX : '');
@@ -5961,6 +5976,7 @@ function nzLightboxClose() {
         root.querySelector('.nz-map-body').hidden = false; // 폭을 재야 하므로 보이게 한 뒤 그린다
         if (current) current.stop(); // Super가 지난 지도를 통째로 걷어 간 경우: 남은 감시자부터 끊는다
         current = start(root, rows);
+        preloadCovers(rows);
       } else {
         root.querySelector('.nz-map-fail').hidden = false;
       }
