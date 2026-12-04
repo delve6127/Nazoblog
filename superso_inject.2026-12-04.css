@@ -4651,7 +4651,7 @@ html.nz-gb-lock, html.nz-gb-lock body { overflow: hidden !important; }
 }
 
 /* 차트 */
-.nz-map-root .nz-map-chart { position: relative; margin-top: 12px; touch-action: manipulation; border-radius: 8px; }
+.nz-map-root .nz-map-chart { position: relative; margin-top: 12px; touch-action: manipulation; border-radius: 8px; -webkit-tap-highlight-color: transparent; } /* 갤럭시: 점을 누르면 차트 전체가 파랗게 번쩍이는 기본 탭 표시를 끈다 */
 .nz-map-root .nz-map-svg { display: block; width: 100%; height: auto; max-width: none; overflow: visible; cursor: pointer; }
 .nz-map-root .nz-map-chart text { font-family: var(--nz-font-body); }
 .nz-map-root .nz-map-grid line { stroke: var(--nz-line-soft); stroke-width: 1; }
