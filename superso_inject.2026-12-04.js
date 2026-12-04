@@ -307,6 +307,8 @@ function waitAndHideLoader(prevTitle) {
     } else if (isNoteDetail) {
       // 노트 상세: 머리글+본문 장식 결과물 존재로 판정
       ready = document.querySelector('.nz-dn-head') && document.querySelector('.nz-dn-article');
+      // 맨 아래 잘 읽었어요까지 붙은 뒤 공개 (늦게 끼어들며 돌아가기 링크가 밀려 내려가는 것 방지)
+      if (ready) ready = document.querySelector('.nz-like-wrap');
       // 용어집은 nz-gl 재구성까지 끝나야 공개 (원본 문단이 잠깐 보이는 것 방지)
       if (ready && path.replace(/\/$/, '') === '/darakbang-note/nazo-glossary') ready = document.querySelector('.nz-gl-root');
       // 100작 지도는 데이터를 받아 차트를 그린 뒤(실패 안내 포함) 공개
@@ -2515,7 +2517,9 @@ function nzLightboxClose() {
 
     // 삽입
     if (anchor.position === 'inside') {
-      anchor.el.appendChild(wrap);
+      // 노트 상세: 돌아가기 링크가 먼저 붙어 있으면 그 위에 (처음부터 맺음 → 잘 읽었어요 → 돌아가기)
+      var back = anchor.el.querySelector(':scope > .nz-dn-back-wrap');
+      anchor.el.insertBefore(wrap, back);
     } else if (anchor.position === 'before') {
       anchor.el.parentNode.insertBefore(wrap, anchor.el);
     } else if (anchor.position === 'after-last-sibling') {
