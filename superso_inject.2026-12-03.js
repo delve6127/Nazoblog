@@ -4799,6 +4799,7 @@ function nzLightboxClose() {
   var FAR_PENALTY = 2;
   var DIFF_TARGET = { mild: [0, 1], mid: [2, 2], hot: [3, 4] };
   var BUDGET_CAP = { y1500: 1500, y3000: 3000 };
+  var FREE_NEAR = 1000; // "무료"를 골라도 이 값 이하 유료 작품은 "무료는 아니에요"를 붙여 함께 보여 준다. 더 비싸면 "많이 벗어남" (2026-12-04 몬빵 결정)
   var WEIGHT = { time: 2, diff: 2, taste: 1.2, budget: 1.6 };
   var REC_BONUS = { '인생나조': 0.5, '강력추천': 0.35, '추천': 0, '괜찮음': -0.8, '음..': -1.6 };
   var ENTRY_BONUS = { none: 0.7, little: 0.7, tool: 0.35, read: 0 };   // 일본어가 서툴수록 입문추천 표시를 더 쳐 준다
@@ -4829,7 +4830,7 @@ function nzLightboxClose() {
       { id: 'dir', label: '보는 맛', sub: '연출과 디자인, 분위기', chip: '연출' },
       { id: 'any', label: '골고루 좋아요', sub: '', chip: '골고루' }] },
     { id: 'budget', cap: '예산', title: '키트 값은 얼마까지 괜찮아요?', guide: '배송비를 뺀 키트 정가 기준이에요.', opts: [
-      { id: 'free', label: '무료로 맛만 볼래요', sub: '온라인으로 푸는 무료 나조', chip: '무료' },
+      { id: 'free', label: '무료로 맛만 볼래요', sub: '무료 나조와 1,000엔 이하 작품', chip: '무료' },
       { id: 'y1500', label: '1,500엔까지', sub: '약 13,000원', chip: '1,500엔' },
       { id: 'y3000', label: '3,000엔까지', sub: '약 26,000원', chip: '3,000엔' },
       { id: 'any', label: '상관없어요', sub: '', chip: '무관' }] }
@@ -4862,7 +4863,7 @@ function nzLightboxClose() {
     return (norm(d.gim) + norm(d.puz) + norm(d.dir)) / 3;
   }
   function fitBudget(d, a) {
-    if (a === 'free') return d.free ? { fit: 1, miss: null, far: false } : { fit: 0, miss: 'notfree', far: false };
+    if (a === 'free') return d.free ? { fit: 1, miss: null, far: false } : { fit: 0, miss: 'notfree', far: !(d.price <= FREE_NEAR) };
     var cap = BUDGET_CAP[a];
     if (!cap || d.free) return { fit: 1, miss: null, far: false };
     if (d.price == null) return { fit: 0.5, miss: null, far: false };            // 가격 미확인
@@ -4910,7 +4911,7 @@ function nzLightboxClose() {
     return { picks: picks, scored: scored, kept: steps[Math.min(i, steps.length - 1)] };
   }
   // 랜덤순 후보. 추천 이상인 작품만 넣는다.
-  // 조건에 다 맞는 작품이 6편 이상이면 그 안에서, 모자라면 조건 하나까지 벗어난 작품을 더하고, 그래도 모자라면 추천순 상위 6편(추천 이상)
+  // 조건에 다 맞는 작품이 6편 이상이면 그 안에서, 모자라면 조건 하나까지 벗어난 작품을 더하고, 그래도 모자라면 추천순 상위 6편 중 추천 이상인 것만
   function drawPool(res) {
     var good = res.scored.filter(function (x) { return x.d.rec !== '괜찮음' && x.d.rec !== '음..'; });
     var exact = good.filter(function (x) { return !x.misses; });
@@ -4918,7 +4919,7 @@ function nzLightboxClose() {
     var near = good.filter(function (x) { return x.misses <= 1; });
     if (near.length >= 4) return { list: near, kind: 'near' };
     var top = res.picks.filter(function (x) { return good.indexOf(x) >= 0; }).slice(0, 6);
-    return { list: top.length >= 3 ? top : res.picks.slice(0, 6), kind: 'top' };
+    return { list: top.length ? top : res.picks.slice(0, 6), kind: 'top' }; // 추천 이상이 3편 미만이면 그만큼만 (2026-12-04)
   }
   // 후보에서 3편을 무작위로 뽑는다. 방금 뽑혔던 작품(avoid)은 되도록 피하고, 같은 시리즈가 겹치지 않게 한다
   function drawThree(list, avoid, rnd) {
@@ -4968,7 +4969,7 @@ function nzLightboxClose() {
   var MISS_TEXT = {
     long: '더 오래 걸려요', short: '더 금방 끝나요', long2: '훨씬 오래 걸려요', short2: '훨씬 금방 끝나요',
     harder: '조금 더 어려워요', easier: '조금 더 쉬워요', harder2: '훨씬 더 어려워요', easier2: '훨씬 더 쉬워요',
-    notfree: '무료는 아니에요', over: '예산을 넘어요', over2: '예산을 크게 넘어요'
+    notfree: '무료는 아니에요', notfree2: '무료는 아니에요', over: '예산을 넘어요', over2: '예산을 크게 넘어요'
   };
 
   /* ---------- 화면 (시안 template.html의 구성을 옮김. 클래스는 nz-pk- 접두어, 데이터는 전부 textContent) ---------- */
@@ -5035,6 +5036,7 @@ function nzLightboxClose() {
     return svg;
   }
   function numOf(x) { return x.d.n; }
+  function track(ev, props) { try { if (window.umami && umami.track) umami.track(ev, props); } catch (e) {} } // 우마미 이벤트, 실패해도 화면엔 영향 없음
 
   function start(root, D) {
     var q = function (s) { return root.querySelector(s); };
@@ -5146,7 +5148,7 @@ function nzLightboxClose() {
       tagrow.appendChild(make('span', null, d.m));
       var tags = make('div', 'nz-pk-card__tags');
       tags.appendChild(make('span', 'nz-pk-rec nz2-rec--' + REC_CLASS[d.rec], d.rec)); // 색은 블로그 기존 평가 색
-      [d.entry && '입문추천', d.listen && '듣기 필수', isM4u(d) && '미포유 구독', isUsed(d) && '구하기 어려움', d.reuse && '재활용 가능']
+      [d.entry && '입문추천', d.listen && '듣기 필수', isM4u(d) && '미포유 구독', d.reuse && '재활용 가능']
         .forEach(function (label) { if (label) tags.appendChild(make('span', 'nz-pk-tag', label)); });
       tagrow.appendChild(tags); li.appendChild(tagrow);
 
@@ -5167,6 +5169,7 @@ function nzLightboxClose() {
       var link = make('a', 'nz-pk-cta' + (drawn || top ? '' : ' nz-pk-cta--quiet'), '리뷰 보기 →');
       link.href = SITE + d.slug; link.target = '_blank'; link.rel = 'noopener';
       link.setAttribute('aria-label', d.t + ' 리뷰 보기');
+      link.addEventListener('click', function () { track('pick-review', { mode: drawn ? '랜덤순' : '추천순', rank: drawn ? 0 : rank + 1, nazo: '#' + d.n }); });
       li.appendChild(link);
       return li;
     }
@@ -5205,9 +5208,9 @@ function nzLightboxClose() {
         moreBtn.hidden = true;
       } else {
         last.picks.slice(0, HEAD + (state.more ? MORE : 0)).forEach(function (x, i) { picksEl.appendChild(card(x, i)); });
-        noteEl.textContent = last.picks.length && last.picks[0].misses
-          ? '조건에 다 맞는 작품이 없어서, 가장 가까운 순서로 보여 드려요.'
-          : '조건에 잘 맞고 평가가 높은 순서예요.';
+        noteEl.textContent = !last.picks.length || !last.picks[0].misses ? '조건에 잘 맞고 평가가 높은 순서예요.'
+          : last.picks.some(function (x) { return !x.misses; }) ? '조금 벗어나도 평가가 높은 작품을 먼저 보여 드려요.'
+          : '조건에 다 맞는 작품이 없어서, 가장 가까운 순서로 보여 드려요.';
         var rest = Math.min(MORE, last.picks.length - HEAD);
         moreBtn.hidden = state.more || rest <= 0;
         q('.nz-pk-more__label').textContent = '다른 후보 ' + rest + '개 더 보기';
@@ -5225,6 +5228,7 @@ function nzLightboxClose() {
         shuffleEl.hidden = true; resultEl.hidden = false;
         last = recommend(D, state.ans);
         renderAnswers(); renderResult(true);
+        if (first) { var ev = {}; QUESTIONS.forEach(function (qq) { ev[qq.id] = optOf(qq, state.ans[qq.id]).chip; }); track('pick-result', ev); }
         toTop();
         rTitle.focus({ preventScroll: true });
       }
@@ -5252,6 +5256,7 @@ function nzLightboxClose() {
       if (top < 0) window.scrollTo(0, window.pageYOffset + top - 12);
     });
     moreBtn.addEventListener('click', function () { state.more = true; renderResult(false); });
+    q('.nz-pk-buy').addEventListener('click', function () { track('pick-buy'); });
     q('.nz-pk-again').addEventListener('click', function () {
       state = { step: 0, ans: {}, editing: false, more: false, mode: 'rank', drawn: [] };
       showQuestion(); qTitle.focus({ preventScroll: true });
