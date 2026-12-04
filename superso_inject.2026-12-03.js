@@ -4790,6 +4790,8 @@ function nzLightboxClose() {
   var DIFF_LEVEL = { '아주 쉬움': 0, '쉬움': 1, '보통': 2, '어려움': 3, '아주 어려움': 4 };
   // 답별 언어접근성 하한. 리뷰의 점수 설명에 맞췄다: 4점대 "규칙만 번역하면 된다", 3.5 "아주 모르는 정도만 아니면", 2.8~3 "번역기와 함께라면"
   var LANG_MIN = { none: 3.8, little: 3.5, tool: 2.8, read: 0 };
+  // 취향으로 기믹·문제·연출을 골랐으면 그 점수가 이 값 이상인 작품만 후보로 둔다. "골고루"는 거르지 않는다 (2026-12-04 몬빵 결정)
+  var TASTE_MIN = 3.5;
   // 초 단위. 경계에 걸친 작품이 억울하게 빠지지 않도록 구간을 조금씩 겹쳐 둔다 (~85분 / 70분~3시간 40분 / 3시간 20분~)
   var TIME_RANGE = { short: [0, 5100], mid: [4200, 13200], long: [12000, Infinity] };
   // "많이 벗어남"의 기준. 시간은 구간 끝의 2.5배 밖, 예산은 상한의 2배 초과, 난이도는 두 단계 이상
@@ -4821,7 +4823,7 @@ function nzLightboxClose() {
       { id: 'mid', label: '적당히 막히는 보통맛', sub: '가끔 멈춰서 고민하는 정도', chip: '보통맛' },
       { id: 'hot', label: '머리 싸매는 매운맛', sub: '오래 붙잡고 씨름하고 싶어요', chip: '매운맛' },
       { id: 'any', label: '상관없어요', sub: '', chip: '무관' }] },
-    { id: 'taste', cap: '취향', title: '어떤 재미가 제일 끌려요?', guide: '리뷰마다 매긴 기믹 · 문제 · 연출 점수로 순서를 정해요.', opts: [
+    { id: 'taste', cap: '취향', title: '어떤 재미가 제일 끌려요?', guide: '고른 항목의 리뷰 점수가 3.5 이상인 작품만 골라요.', opts: [
       { id: 'gim', label: '손으로 만지는 기믹', sub: '접고, 겹치고, 끼워 보는 장치', chip: '기믹' },
       { id: 'puz', label: '문제 푸는 맛', sub: '번뜩이는 문제가 줄줄이', chip: '문제' },
       { id: 'dir', label: '보는 맛', sub: '연출과 디자인, 분위기', chip: '연출' },
@@ -4868,13 +4870,14 @@ function nzLightboxClose() {
     return { fit: Math.max(0, 1 - (d.price - cap) / cap), miss: 'over', far: d.price > cap * FAR.budget };
   }
   // ans = { lang, time, diff, taste, budget }. 공개된 리뷰 전부가 후보다.
-  // 1) 일본어 답으로 거른다 (읽기 어려운 작품, 듣기 필수 작품 제외)
+  // 1) 일본어 답으로 거른다 (읽기 어려운 작품, 듣기 필수 작품 제외). 취향을 골랐으면 그 점수가 TASTE_MIN 미만인 작품도 뺀다
   // 2) 난이도·시간·예산에서 "많이 벗어난" 작품을 뺀다. 순한맛을 골랐는데 아주 어려운 작품이 나오는 일을 막는다
-  // 3) 남은 작품을 점수로 줄 세운다. 3편이 안 남으면 예산 → 시간 → 난이도 순으로 2)를 풀어 준다
+  // 3) 남은 작품을 점수로 줄 세운다. 3편이 안 남으면 예산 → 시간 순으로 2)를 풀어 준다. 난이도는 풀지 않고, 그래도 모자라면 남은 만큼만 보여 준다
   function recommend(all, ans) {
     var min = LANG_MIN[ans.lang] || 0;
+    var tk = ans.taste === 'gim' || ans.taste === 'puz' || ans.taste === 'dir' ? ans.taste : null;
     var cand = all.filter(function (d) {
-      return d.lang >= min && (!d.listen || ans.lang === 'read');
+      return d.lang >= min && (!d.listen || ans.lang === 'read') && (!tk || d[tk] >= TASTE_MIN);
     }).map(function (d) {
       var t = fitTime(d, ans.time), f = fitDiff(d, ans.diff), b = fitBudget(d, ans.budget);
       var misses = (t.miss ? 1 : 0) + (f.miss ? 1 : 0) + (b.miss ? 1 : 0);
@@ -4892,7 +4895,7 @@ function nzLightboxClose() {
       };
     });
     cand.sort(function (a, b) { return b.score - a.score || b.d.sat - a.d.sat || a.d.n - b.d.n; });
-    var steps = [['diff', 'time', 'budget'], ['diff', 'time'], ['diff'], []], scored, picks, i;
+    var steps = [['diff', 'time', 'budget'], ['diff', 'time'], ['diff']], scored, picks, i;
     for (i = 0; i < steps.length; i++) {
       scored = cand.filter(function (x) { return steps[i].every(function (k) { return !x.far[k]; }); });
       var seen = {};
