@@ -5455,6 +5455,8 @@ function nzLightboxClose() {
 
   function start(root, rows) {
     var q = function (s) { return root.querySelector(s); };
+    // 갤럭시는 손가락 기기인데도 "마우스 있음(hover: hover)"으로 알려 탭한 버튼이 노랗게 남는다 → 실제 터치가 오면 hover 색을 끈다(CSS .nz-touch)
+    root.addEventListener('pointerdown', function (e) { if (e.pointerType === 'touch') root.classList.add('nz-touch'); }, { passive: true });
     var D = rows.map(function (r) {
       var hours = r[3] / 3600;
       return {
