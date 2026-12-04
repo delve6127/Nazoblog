@@ -5006,7 +5006,7 @@ function nzLightboxClose() {
     +     '<span class="nz-pk-buy__go"><mark>나조 구매처 정보 글 읽기</mark><span class="nz-pk-buy__arrow" aria-hidden="true">→</span></span></span>'
     +     '<img class="nz-pk-buy__lemon" src="' + LEMON + '" alt="" width="46" height="46"></a>'
     + '</section>'
-    + '<p class="nz-pk-foot">플레이타임은 둘이서 푼 실측이고, 점수와 추천은 몬빵의 주관이에요. 공개된 다락방 리뷰 <span class="nz-pk-n"></span>편을 모두 놓고 골라요.</p>';
+    + '<p class="nz-pk-foot">플레이타임은 저와 나조메이트가 둘이서 푼 실측값이고, 점수와 추천도는 제 개인 의견을 반영했어요.</p>';
 
   var shuffleTimer = null;
 
