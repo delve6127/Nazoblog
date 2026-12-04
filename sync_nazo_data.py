@@ -55,7 +55,7 @@ DIFF_MAP = {"아주 쉬움": 1, "쉬움": 2, "보통": 3, "어려움": 4, "아�
 
 # 비교 대상 필드 (노션 → SORT_DATA)
 COMPARE_FIELDS = ["diff", "satisfaction", "puzzle", "gimmick", "design", "language", "brand", "date", "rating", "quote", "beginner", "num",
-                  "sec", "listen", "shop", "reuse", "price"]  # 뒤 5칸: 오늘의 나조 뽑기용 (2026-12-03)
+                  "sec", "listen", "shop", "reuse", "price", "hard"]  # 뒤 6칸: 오늘의 나조 뽑기용 (2026-12-03, hard는 12-04)
 
 REVIEW_URL_PREFIX = "/nazotoki-reviews/"
 PAGE_TITLE_SUFFIX = " 리뷰 | 몬빵의 나조토키 다락방"
@@ -151,6 +151,7 @@ def extract_props(page: dict) -> dict:
         "listen": select("듣기 필요") == "O",
         "shop": select("구입처"),
         "reuse": select("재활용가능여부") == "O",
+        "hard": bool(p.get("구하기 어려움", {}).get("checkbox")),  # 지금 새 상품으로 사기 어려움 → 뽑기 추천순 감점
         "price": int(price) if price is not None else None,
         "visibility": visibility,
     }
@@ -265,7 +266,7 @@ def diff_and_apply(notion_reviews: dict, sort_data: dict, url_by_title: dict) ->
                 "quote": props["quote"],
                 "beginner": props["beginner"],
                 "url": url,
-                **{k: props[k] for k in ("sec", "listen", "shop", "reuse", "price") if props.get(k) is not None},
+                **{k: props[k] for k in ("sec", "listen", "shop", "reuse", "price", "hard") if props.get(k) is not None},
             }
             sort_data[title] = entry
             changes["new"].append((title, entry))

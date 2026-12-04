@@ -141,6 +141,7 @@ def notion_page(**props):
         "실제 소요시간 초": lambda v: {"number": v},
         "정가": lambda v: {"number": v},
         "N번째 나조": lambda v: {"number": v},
+        "구하기 어려움": lambda v: {"checkbox": v},
     }
     return {"properties": {k: wrap[k](v) for k, v in props.items()}}
 
@@ -156,6 +157,17 @@ class PickFieldsTest(unittest.TestCase):
         self.assertEqual(sync.extract_props(notion_page(**{"정가": 0}))["price"], 0)  # 0 = 무료 (빈칸과 다르다)
         empty = sync.extract_props(notion_page(**{"이름": "B"}))
         self.assertEqual((empty["price"], empty["sec"], empty["listen"], empty["reuse"], empty["shop"]), (None, None, False, False, None))
+        self.assertIs(empty["hard"], False)  # 빈칸 = 살 수 있음
+        self.assertIs(sync.extract_props(notion_page(**{"구하기 어려움": True}))["hard"], True)
+
+    def test_hard_check_and_uncheck_reach_json(self):
+        # 체크를 풀면(재입고) JSON도 False로 바뀌어야 한다. False를 "값 없음"으로 건너뛰면 감점이 영영 남는다
+        data = {"A": {"num": 1, "url": "/nazotoki-reviews/a", "hard": True}}
+        props = sync.extract_props(notion_page(**{"이름": "A", "공개여부": "공개", "N번째 나조": 1}))
+        sync.diff_and_apply({"A": props}, data, {})
+        self.assertIs(data["A"]["hard"], False)
+        new = sync.diff_and_apply({"B": sync.extract_props(notion_page(**{"이름": "B", "공개여부": "공개", "구하기 어려움": True}))}, data, {"B": "/nazotoki-reviews/b"})
+        self.assertIs(new["new"][0][1]["hard"], True)
 
     def test_new_entry_leaves_out_unknown_price(self):
         props = sync.extract_props(notion_page(**{"이름": "새것", "공개여부": "공개", "실제 소요시간 초": 4000, "N번째 나조": 200}))
