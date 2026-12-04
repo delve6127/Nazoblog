@@ -4618,7 +4618,8 @@ html.nz-gb-lock, html.nz-gb-lock body { overflow: hidden !important; }
   font-size: 14px; font-weight: 600; line-height: 1.5; border-radius: 99px; padding: 8px 1px; margin: 0;
   text-align: center; transition: background .15s ease, color .15s ease;
 }
-.nz-map-root .nz-map-tab:hover { background: var(--nz-chip-hover); color: var(--nz-ink); }
+/* 폰은 탭한 자리에 hover가 남아 칩·뽑기 버튼이 노랗게 남는다 → 마우스 기기에서만 */
+@media (hover: hover) { .nz-map-root .nz-map-tab:hover { background: var(--nz-chip-hover); color: var(--nz-ink); } }
 .nz-map-root .nz-map-tab[aria-pressed="true"] { background: var(--nz-ink); color: var(--nz-paper); border-color: var(--nz-ink); }
 @media (max-width: 374px) { .nz-map-root .nz-map-tab { font-size: 13px; } }
 .nz-map-root .nz-map-h2 {
@@ -4637,7 +4638,7 @@ html.nz-gb-lock, html.nz-gb-lock body { overflow: hidden !important; }
   font-size: 13px; font-weight: 600; line-height: 1.5;
   transition: background .15s ease, color .15s ease;
 }
-.nz-map-root .nz-map-chip:hover { background: var(--nz-chip-hover); color: var(--nz-ink); }
+@media (hover: hover) { .nz-map-root .nz-map-chip:hover { background: var(--nz-chip-hover); color: var(--nz-ink); } }
 .nz-map-root .nz-map-chip i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
 .nz-map-root .nz-map-chip b { font-weight: 500; font-size: 12px; color: var(--nz-muted-1); font-variant-numeric: tabular-nums; }
 .nz-map-root .nz-map-chip[aria-pressed="true"] { background: var(--nz-ink); color: var(--nz-paper); border-color: var(--nz-ink); }
@@ -4705,7 +4706,7 @@ html.nz-gb-lock, html.nz-gb-lock body { overflow: hidden !important; }
   color: var(--nz-ink); font-size: 13px; font-weight: 700; line-height: 1;
   box-shadow: 0 3px 10px rgba(61, 55, 46, .12); transition: background .15s ease;
 }
-.nz-map-root .nz-map-pick:hover { background: var(--nz-chip-hover); }
+@media (hover: hover) { .nz-map-root .nz-map-pick:hover { background: var(--nz-chip-hover); } }
 .nz-map-root .nz-map-pick:disabled { opacity: .45; cursor: default; }
 .nz-map-root .nz-map-pick svg { width: 15px; height: 15px; flex: none; }
 .nz-map-root .nz-map-card.is-picked { animation: nz-map-picked .7s ease; }
@@ -4748,7 +4749,7 @@ html.nz-gb-lock, html.nz-gb-lock body { overflow: hidden !important; }
   color: var(--nz-muted-3); font-size: 13px; font-weight: 600; padding: 0 12px;
   transition: background .15s ease;
 }
-.nz-map-root .nz-map-step:hover { background: var(--nz-chip-hover); }
+@media (hover: hover) { .nz-map-root .nz-map-step:hover { background: var(--nz-chip-hover); } }
 .nz-map-root .nz-map-step:disabled { opacity: .4; cursor: default; background: var(--nz-paper); }
 .nz-map-root .nz-map-cta {
   flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px;
@@ -4756,7 +4757,7 @@ html.nz-gb-lock, html.nz-gb-lock body { overflow: hidden !important; }
   font-size: 14px; font-weight: 700; line-height: 1.5; color: var(--nz-ink); text-decoration: none;
   box-shadow: 0 3px 10px rgba(61, 55, 46, .15); transition: background .15s ease;
 }
-.nz-map-root .nz-map-cta:hover { background: var(--nz-lemon-hover); }
+@media (hover: hover) { .nz-map-root .nz-map-cta:hover { background: var(--nz-lemon-hover); } }
 
 /* 100작 목록 */
 .nz-map-root .nz-map-list { margin-top: 40px; }
@@ -4768,7 +4769,7 @@ html.nz-gb-lock, html.nz-gb-lock body { overflow: hidden !important; }
   display: grid; grid-template-columns: 32px 44px minmax(0, 1fr) auto; align-items: center; column-gap: 8px;
   padding: 8px 2px; text-decoration: none; transition: background .15s ease;
 }
-.nz-map-root .nz-map-row:hover { background: var(--nz-chip-hover); }
+@media (hover: hover) { .nz-map-root .nz-map-row:hover { background: var(--nz-chip-hover); } }
 .nz-map-root .nz-map-row__rank { font-size: 12.5px; font-weight: 600; color: var(--nz-muted-1); font-variant-numeric: tabular-nums; }
 /* 목록의 작은 커버 사진 (사진을 못 받으면 레몬 자리표시) */
 .nz-map-root .nz-map-row__thumb {
@@ -4790,9 +4791,11 @@ html.nz-gb-lock, html.nz-gb-lock body { overflow: hidden !important; }
   background: var(--nz-paper); border: 1px solid var(--nz-chip-border); border-radius: 99px;
   color: var(--nz-muted-3); font-size: 13px; font-weight: 600; transition: background .15s ease;
 }
-.nz-map-root .nz-map-more:hover { background: var(--nz-chip-hover); }
+@media (hover: hover) { .nz-map-root .nz-map-more:hover { background: var(--nz-chip-hover); } }
 
 /* 이벤트 안내 (마감이 지나면 스크립트가 그리지 않는다) */
+/* 지도 뒤에 남은 노션 빈 줄(본문 끝 빈 문단)은 숨겨 방명록 칸과 아래 선 사이를 띄우지 않는다 */
+.nz-map-root ~ .notion-text:empty { display: none; }
 .nz-map-root .nz-map-event {
   background: var(--nz-paper-warm); border: 1px solid var(--nz-line-soft); border-radius: 10px;
   padding: 22px 18px; margin-top: 36px; text-align: center;
