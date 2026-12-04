@@ -4388,7 +4388,7 @@ html.nz-gb-lock, html.nz-gb-lock body { overflow: hidden !important; }
   transition: background .15s ease, border-color .15s ease;
 }
 /* 아이폰은 탭한 자리에 hover가 남아, 다음 질문의 같은 자리 선택지가 미리 칠해져 보인다 → 마우스 기기에서만 */
-@media (hover: hover) { .nz-pk-opt:hover { background: var(--nz-chip-hover); border-color: var(--nz-rule-brown); } }
+@media (hover: hover) { :where(.nz-pk-root:not(.nz-touch)) .nz-pk-opt:hover { background: var(--nz-chip-hover); border-color: var(--nz-rule-brown); } }
 .nz-pk-opt__label { display: block; font-size: 15.5px; font-weight: 700; line-height: 1.5; color: var(--nz-ink); }
 .nz-pk-opt__sub { display: block; font-size: 13px; line-height: 1.55; color: var(--nz-muted-4); }
 .nz-pk-opt__go {
@@ -4405,7 +4405,7 @@ html.nz-gb-lock, html.nz-gb-lock body { overflow: hidden !important; }
   text-decoration: none; transition: background .15s ease;
 }
 .nz-pk-root .nz-pk-ghost { color: var(--nz-muted-3); font-size: 13px; font-weight: 600; }
-.nz-pk-ghost:hover { background: var(--nz-chip-hover); }
+:where(.nz-pk-root:not(.nz-touch)) .nz-pk-ghost:hover { background: var(--nz-chip-hover); }
 .nz-pk-root .is-in { animation: nz-pk-rise .28s ease both; }
 @keyframes nz-pk-rise { from { opacity: .35; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
@@ -4430,7 +4430,7 @@ html.nz-gb-lock, html.nz-gb-lock body { overflow: hidden !important; }
   transition: background .15s ease;
 }
 .nz-pk-ans:first-child { border-left: 0; }
-.nz-pk-ans:hover { background: var(--nz-chip-hover); }
+:where(.nz-pk-root:not(.nz-touch)) .nz-pk-ans:hover { background: var(--nz-chip-hover); }
 .nz-pk-ans:active { background: var(--nz-featured-bg); }
 .nz-pk-root .nz-pk-ans:focus-visible { outline-offset: -3px; }
 .nz-pk-ans__cap { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; font-weight: 500; line-height: 1.45; color: var(--nz-muted-1); }
@@ -4450,7 +4450,7 @@ html.nz-gb-lock, html.nz-gb-lock body { overflow: hidden !important; }
   transition: background .15s ease, color .15s ease;
 }
 .nz-pk-root .nz-pk-tab { color: var(--nz-muted-3); font-size: 14px; font-weight: 600; }
-.nz-pk-root .nz-pk-tab:hover { background: var(--nz-chip-hover); color: var(--nz-ink); }
+.nz-pk-root:where(:not(.nz-touch)) .nz-pk-tab:hover { background: var(--nz-chip-hover); color: var(--nz-ink); }
 .nz-pk-root .nz-pk-tab[aria-pressed="true"] { background: var(--nz-ink); color: var(--nz-paper); }
 .nz-pk-tab svg { width: 15px; height: 15px; flex: none; }
 .nz-pk-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; min-height: 42px; }
@@ -4461,7 +4461,7 @@ html.nz-gb-lock, html.nz-gb-lock body { overflow: hidden !important; }
   box-shadow: 0 3px 10px rgba(61, 55, 46, .12); transition: background .15s ease;
 }
 .nz-pk-root .nz-pk-pick { color: var(--nz-ink); font-size: 14px; font-weight: 700; line-height: 1; }
-.nz-pk-pick:hover { background: var(--nz-chip-hover); }
+:where(.nz-pk-root:not(.nz-touch)) .nz-pk-pick:hover { background: var(--nz-chip-hover); }
 .nz-pk-pick:disabled { opacity: .45; cursor: default; }
 .nz-pk-pick svg { width: 16px; height: 16px; flex: none; }
 .nz-pk-root .nz-pk-pick--sm { flex: none; min-height: 36px; padding: 0 14px 0 11px; font-size: 13px; box-shadow: none; }
@@ -4518,9 +4518,9 @@ html.nz-gb-lock, html.nz-gb-lock body { overflow: hidden !important; }
   font-size: 14px; font-weight: 700; line-height: 1.5; color: var(--nz-ink); text-decoration: none;
   box-shadow: 0 3px 10px rgba(61, 55, 46, .15); transition: background .15s ease;
 }
-.nz-pk-root .nz-pk-cta:hover { background: var(--nz-lemon-hover); }
+.nz-pk-root:where(:not(.nz-touch)) .nz-pk-cta:hover { background: var(--nz-lemon-hover); }
 .nz-pk-root .nz-pk-cta--quiet { background: var(--nz-paper); border: 1px solid var(--nz-ink); box-shadow: none; }
-.nz-pk-root .nz-pk-cta--quiet:hover { background: var(--nz-chip-hover); }
+.nz-pk-root:where(:not(.nz-touch)) .nz-pk-cta--quiet:hover { background: var(--nz-chip-hover); }
 /* 목록 끝의 "더 보기": 버튼 상자 대신, 가는 선 사이에 글자만 */
 .nz-pk-more {
   display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; margin: 10px 0 0; padding: 0;
@@ -4529,8 +4529,8 @@ html.nz-gb-lock, html.nz-gb-lock body { overflow: hidden !important; }
 .nz-pk-root .nz-pk-more { color: var(--nz-muted-3); font-size: 13.5px; font-weight: 600; line-height: 1.5; }
 .nz-pk-more::before, .nz-pk-more::after { content: ""; flex: 1; height: 1px; background: var(--nz-line); }
 .nz-pk-more svg { width: 14px; height: 14px; flex: none; margin-left: -6px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease; }
-.nz-pk-root .nz-pk-more:hover { color: var(--nz-ink); }
-.nz-pk-more:hover svg { transform: translateY(2px); }
+.nz-pk-root:where(:not(.nz-touch)) .nz-pk-more:hover { color: var(--nz-ink); }
+:where(.nz-pk-root:not(.nz-touch)) .nz-pk-more:hover svg { transform: translateY(2px); }
 
 /* 처음부터 다시: 가장 덜 쓰는 동작이라 밑줄 글자로 조용히, "다시 뽑기 / 더 보기" 바로 밑 가운데 */
 .nz-pk-again {
@@ -4541,7 +4541,7 @@ html.nz-gb-lock, html.nz-gb-lock body { overflow: hidden !important; }
 }
 .nz-pk-root .nz-pk-again { color: var(--nz-muted-3); font-size: 13px; font-weight: 600; line-height: 1.5; }
 .nz-pk-again svg { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.nz-pk-root .nz-pk-again:hover { color: var(--nz-ink); text-decoration-color: var(--nz-ink); }
+.nz-pk-root:where(:not(.nz-touch)) .nz-pk-again:hover { color: var(--nz-ink); text-decoration-color: var(--nz-ink); }
 
 /* 구매처 안내: 상자·버튼 없이, 머리글과 같은 갈색 줄 아래 손글씨 한 줄 + 레몬 형광펜 링크. 줄 전체가 링크 */
 .nz-pk-root .nz-pk-buy {
@@ -4554,10 +4554,10 @@ html.nz-gb-lock, html.nz-gb-lock body { overflow: hidden !important; }
 .nz-pk-buy__go { display: inline-flex; align-items: baseline; gap: 6px; margin-top: 8px; font-size: 15.5px; font-weight: 700; line-height: 1.35; color: var(--nz-ink); }
 .nz-pk-buy__go mark { background: linear-gradient(transparent 52%, var(--nz-lemon-hi) 52%); color: inherit; padding: 0 3px 1px; margin-left: -3px; }
 .nz-pk-buy__arrow { display: inline-block; transition: transform .2s ease; }
-.nz-pk-buy:hover .nz-pk-buy__arrow { transform: translateX(5px); }
-.nz-pk-buy:hover .nz-pk-buy__go mark { background: linear-gradient(transparent 8%, var(--nz-lemon-hi) 8%); }
+:where(.nz-pk-root:not(.nz-touch)) .nz-pk-buy:hover .nz-pk-buy__arrow { transform: translateX(5px); }
+:where(.nz-pk-root:not(.nz-touch)) .nz-pk-buy:hover .nz-pk-buy__go mark { background: linear-gradient(transparent 8%, var(--nz-lemon-hi) 8%); }
 .nz-pk-root .nz-pk-buy__lemon { width: 46px; height: 46px; flex: none; margin: 0; object-fit: contain; transform: rotate(12deg); transition: transform .25s ease; }
-.nz-pk-buy:hover .nz-pk-buy__lemon { transform: rotate(-6deg) scale(1.06); }
+:where(.nz-pk-root:not(.nz-touch)) .nz-pk-buy:hover .nz-pk-buy__lemon { transform: rotate(-6deg) scale(1.06); }
 .nz-pk-foot { margin: 14px 0 0; font-size: 12.5px; line-height: 1.75; color: var(--nz-muted-1); }
 
 @media (min-width: 769px) {

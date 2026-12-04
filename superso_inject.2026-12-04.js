@@ -5271,6 +5271,8 @@ function nzLightboxClose() {
     var root = make('div', 'nz-pk-root');
     root.innerHTML = SKELETON;
     art.appendChild(root);
+    // 갤럭시는 손가락 기기인데도 "마우스 있음"으로 알려 탭한 선택지가 노랗게 남는다 → 실제 터치가 오면 hover 색을 끈다(CSS .nz-touch, 지도와 같은 방식)
+    root.addEventListener('pointerdown', function (e) { if (e.pointerType === 'touch') root.classList.add('nz-touch'); }, { passive: true });
     // 머리글: Super가 그린 제목 위에 뱃지 줄만 덧붙인다 (방명록과 같은 방식)
     var hc = document.querySelector('.notion-header__content');
     if (hc && !document.querySelector('.nz-pk-badgerow')) {
