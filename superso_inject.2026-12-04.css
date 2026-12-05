@@ -4699,7 +4699,7 @@ html.nz-gb-lock, html.nz-gb-lock body { overflow: hidden !important; }
   padding: 18px 16px; margin-top: 16px;
 }
 /* 랜덤 뽑기: 카드 위 모서리에 걸쳐 놓는 버튼 (자리를 따로 차지하지 않게 음수 여백으로 겹친다) */
-.nz-map-root .nz-map-pick-row { display: flex; justify-content: flex-end; padding-right: 14px; margin: 2px 0 -31px; position: relative; z-index: 1; }
+.nz-map-root .nz-map-pick-row { display: flex; justify-content: flex-end; padding-right: 14px; margin: 14px 0 -31px; position: relative; z-index: 1; }
 .nz-map-root .nz-map-pick {
   display: inline-flex; align-items: center; gap: 6px; height: 30px; margin: 0;
   background: var(--nz-paper); border: 1px solid var(--nz-ink); border-radius: 99px; padding: 0 12px 0 10px;
