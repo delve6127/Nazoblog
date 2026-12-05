@@ -333,7 +333,7 @@
       "id": "399d25cb2dd4802dac32e4edc9933bfd",
       "name": "D",
       "maker": "MICHI",
-      "status": "보유중",
+      "status": "플레이 완료",
       "image": "data/images/399d25cb2dd4802dac32e4edc9933bfd.jpeg",
       "slug": "d"
     },
@@ -373,7 +373,7 @@
       "id": "3b8d25cb2dd480e69f50d9081ae35fca",
       "name": "select",
       "maker": "街ハック！",
-      "status": "보유중",
+      "status": "플레이 완료",
       "image": "data/images/3b8d25cb2dd480e69f50d9081ae35fca.png",
       "slug": "3b8d25cb2dd480e69f50d9081ae35fca"
     },
@@ -565,7 +565,7 @@
       "id": "41ad25cb2dd48042bd06ccbbeec52427",
       "name": "HEX-A-GON (26.11)",
       "maker": "SCRAP - Mystery For You",
-      "status": "보유중",
+      "status": "플레이 완료",
       "image": "data/images/41ad25cb2dd48042bd06ccbbeec52427.jpg",
       "slug": "41ad25cb2dd48042bd06ccbbeec52427"
     },
@@ -573,7 +573,7 @@
       "id": "41ad25cb2dd48039bf73cbb7c90121a8",
       "name": "謎制作王決定戦2026 (26.11)",
       "maker": "SCRAP - Mystery For You",
-      "status": "플레이 완료",
+      "status": "리뷰 작성 중",
       "image": "data/images/41ad25cb2dd48039bf73cbb7c90121a8.jpg",
       "slug": "41ad25cb2dd48039bf73cbb7c90121a8"
     },
