@@ -1,5 +1,5 @@
 {
-  "count": 118,
+  "count": 116,
   "items": [
     {
       "id": "32cd25cb2dd4803eb8a9ebc9c9e5b77b",
@@ -370,14 +370,6 @@
       "slug": "ジョジョの奇妙な悪夢からの脱出-謎付きクリアファイルセット"
     },
     {
-      "id": "3b8d25cb2dd480e69f50d9081ae35fca",
-      "name": "select",
-      "maker": "街ハック！",
-      "status": "플레이 완료",
-      "image": "data/images/3b8d25cb2dd480e69f50d9081ae35fca.png",
-      "slug": "3b8d25cb2dd480e69f50d9081ae35fca"
-    },
-    {
       "id": "3ddd25cb2dd480d49a6ff2ad01d9b807",
       "name": "RIDDLE BOX2!!!",
       "maker": "リドラ",
@@ -565,17 +557,9 @@
       "id": "41ad25cb2dd48042bd06ccbbeec52427",
       "name": "HEX-A-GON (26.11)",
       "maker": "SCRAP - Mystery For You",
-      "status": "플레이 완료",
+      "status": "리뷰 작성 중",
       "image": "data/images/41ad25cb2dd48042bd06ccbbeec52427.jpg",
       "slug": "41ad25cb2dd48042bd06ccbbeec52427"
-    },
-    {
-      "id": "41ad25cb2dd48039bf73cbb7c90121a8",
-      "name": "謎制作王決定戦2026 (26.11)",
-      "maker": "SCRAP - Mystery For You",
-      "status": "리뷰 작성 중",
-      "image": "data/images/41ad25cb2dd48039bf73cbb7c90121a8.jpg",
-      "slug": "41ad25cb2dd48039bf73cbb7c90121a8"
     },
     {
       "id": "41ed25cb2dd480139c52f1f3fff93694",
@@ -605,7 +589,7 @@
       "id": "41ed25cb2dd480b5a644ce13e780ed86",
       "name": "RAGING OCEAN",
       "maker": "ねずみの巣",
-      "status": "보유중",
+      "status": "플레이 완료",
       "image": "data/images/41ed25cb2dd480b5a644ce13e780ed86.webp",
       "slug": "41ed25cb2dd480b5a644ce13e780ed86"
     },
@@ -805,7 +789,7 @@
       "id": "41ed25cb2dd48093aa3cd5c144c360c2",
       "name": "BEAUTIFUL",
       "maker": "ナゾトキゼペッツ",
-      "status": "보유중",
+      "status": "플레이 완료",
       "image": "data/images/41ed25cb2dd48093aa3cd5c144c360c2.png",
       "slug": "41ed25cb2dd48093aa3cd5c144c360c2"
     },
