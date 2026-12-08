@@ -2181,6 +2181,11 @@ a.nz2-chip--link:hover { color: var(--nz-ink) !important; }
 /* ── 메인: 마스트헤드 아래 빈 문단(노션 스페이서) 숨김 ── */
 .nz-home .notion-text:empty { display: none !important; }
 
+/* ── 메인: 노션에서 실수로 생긴 빈 단(컬럼) 숨김 ── */
+/* 홈은 단을 폭 100%로 펴서 세로로 쌓으므로 빈 단 하나가 높이 24px 빈 줄이 된다.
+   2026-12-08: 갤러리 앞 빈 단 2개 때문에 마스트헤드 선~필터 칩이 11px → 59px로 벌어져 있었음 */
+.nz-home .notion-column:empty { display: none !important; }
+
 /* ── 메인: 콘텐츠 상단 기본 패딩 제거 (마스트헤드~필터 칩 간격 축소) ── */
 .nz-home .notion-page__content { padding-top: 0 !important; }
 .nz-home .notion-header { margin-bottom: 0 !important; }
