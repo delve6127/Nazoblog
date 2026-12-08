@@ -1,5 +1,5 @@
 {
-  "count": 116,
+  "count": 115,
   "items": [
     {
       "id": "32cd25cb2dd4803eb8a9ebc9c9e5b77b",
@@ -333,7 +333,7 @@
       "id": "399d25cb2dd4802dac32e4edc9933bfd",
       "name": "D",
       "maker": "MICHI",
-      "status": "플레이 완료",
+      "status": "리뷰 작성 중",
       "image": "data/images/399d25cb2dd4802dac32e4edc9933bfd.jpeg",
       "slug": "d"
     },
@@ -554,14 +554,6 @@
       "slug": "410d25cb2dd48003ba4fd83d7934b9c0"
     },
     {
-      "id": "41ad25cb2dd48042bd06ccbbeec52427",
-      "name": "HEX-A-GON (26.11)",
-      "maker": "SCRAP - Mystery For You",
-      "status": "리뷰 작성 중",
-      "image": "data/images/41ad25cb2dd48042bd06ccbbeec52427.jpg",
-      "slug": "41ad25cb2dd48042bd06ccbbeec52427"
-    },
-    {
       "id": "41ed25cb2dd480139c52f1f3fff93694",
       "name": "→［２］→",
       "maker": "XEOXY",
@@ -749,7 +741,7 @@
       "id": "41ed25cb2dd480918027cc0cc3626d4a",
       "name": "リドラコレクション",
       "maker": "リドラ",
-      "status": "보유중",
+      "status": "플레이중",
       "image": "data/images/41ed25cb2dd480918027cc0cc3626d4a.png",
       "slug": "41ed25cb2dd480918027cc0cc3626d4a"
     },
