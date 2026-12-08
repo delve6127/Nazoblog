@@ -1,5 +1,5 @@
 {
-  "count": 115,
+  "count": 114,
   "items": [
     {
       "id": "32cd25cb2dd4803eb8a9ebc9c9e5b77b",
@@ -328,14 +328,6 @@
       "status": "보유중",
       "image": "data/images/399d25cb2dd480848f69dae162215f9b.jpeg",
       "slug": "circle"
-    },
-    {
-      "id": "399d25cb2dd4802dac32e4edc9933bfd",
-      "name": "D",
-      "maker": "MICHI",
-      "status": "리뷰 작성 중",
-      "image": "data/images/399d25cb2dd4802dac32e4edc9933bfd.jpeg",
-      "slug": "d"
     },
     {
       "id": "39dd25cb2dd48055ae33ce9d2b1f6d12",
@@ -781,7 +773,7 @@
       "id": "41ed25cb2dd48093aa3cd5c144c360c2",
       "name": "BEAUTIFUL",
       "maker": "ナゾトキゼペッツ",
-      "status": "플레이 완료",
+      "status": "리뷰 작성 중",
       "image": "data/images/41ed25cb2dd48093aa3cd5c144c360c2.png",
       "slug": "41ed25cb2dd48093aa3cd5c144c360c2"
     },
