@@ -1,5 +1,5 @@
 {
-  "count": 114,
+  "count": 112,
   "items": [
     {
       "id": "32cd25cb2dd4803eb8a9ebc9c9e5b77b",
@@ -570,14 +570,6 @@
       "slug": "41ed25cb2dd480e082d5e7732d022366"
     },
     {
-      "id": "41ed25cb2dd480b5a644ce13e780ed86",
-      "name": "RAGING OCEAN",
-      "maker": "ねずみの巣",
-      "status": "플레이 완료",
-      "image": "data/images/41ed25cb2dd480b5a644ce13e780ed86.webp",
-      "slug": "41ed25cb2dd480b5a644ce13e780ed86"
-    },
-    {
       "id": "41ed25cb2dd48021afd0c086416667c5",
       "name": "CRYSTAL SKY",
       "maker": "ねずみの巣",
@@ -768,14 +760,6 @@
       "status": "보유중",
       "image": "data/images/41ed25cb2dd4804c8c95ee7054fbd46f.png",
       "slug": "41ed25cb2dd4804c8c95ee7054fbd46f"
-    },
-    {
-      "id": "41ed25cb2dd48093aa3cd5c144c360c2",
-      "name": "BEAUTIFUL",
-      "maker": "ナゾトキゼペッツ",
-      "status": "리뷰 작성 중",
-      "image": "data/images/41ed25cb2dd48093aa3cd5c144c360c2.png",
-      "slug": "41ed25cb2dd48093aa3cd5c144c360c2"
     },
     {
       "id": "41ed25cb2dd4809b9d1ee0a496e8618a",
