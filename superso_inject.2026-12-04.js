@@ -5006,13 +5006,13 @@ function nzLightboxClose() {
     +   '<ol class="nz-pk-picks"></ol>'
     +   '<button class="nz-pk-pick nz-pk-redraw" type="button">' + DICE + '다시 뽑기</button>'
     +   '<button class="nz-pk-more" type="button"><span class="nz-pk-more__label"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>'
+    +   '<p class="nz-pk-foot">플레이타임은 저와 나조메이트가 둘이서 푼 실측값이고, 점수와 추천도는 제 개인 의견을 반영했어요.</p>'
     +   '<button class="nz-pk-again" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5M4.6 1.6v3h3"/></svg>처음부터 다시 고르기</button>'
     +   '<a class="nz-pk-buy" href="/how-to-buy-nazotokis" target="_blank" rel="noopener"><span class="nz-pk-buy__text">'
     +     '<span class="nz-pk-buy__q">고른 나조를 어떻게 구할지 궁금하다면?</span>'
     +     '<span class="nz-pk-buy__go"><mark>나조 구매처 정보 글 읽기</mark><span class="nz-pk-buy__arrow" aria-hidden="true">→</span></span></span>'
     +     '<img class="nz-pk-buy__lemon" src="' + LEMON + '" alt="" width="46" height="46"></a>'
-    + '</section>'
-    + '<p class="nz-pk-foot">플레이타임은 저와 나조메이트가 둘이서 푼 실측값이고, 점수와 추천도는 제 개인 의견을 반영했어요.</p>';
+    + '</section>';
 
   var shuffleTimer = null;
 

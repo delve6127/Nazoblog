@@ -4563,7 +4563,8 @@ html.nz-gb-lock, html.nz-gb-lock body { overflow: hidden !important; }
 :where(.nz-pk-root:not(.nz-touch)) .nz-pk-buy:hover .nz-pk-buy__go mark { background: linear-gradient(transparent 8%, var(--nz-lemon-hi) 8%); }
 .nz-pk-root .nz-pk-buy__lemon { width: 46px; height: 46px; flex: none; margin: 0; object-fit: contain; transform: rotate(12deg); transition: transform .25s ease; }
 :where(.nz-pk-root:not(.nz-touch)) .nz-pk-buy:hover .nz-pk-buy__lemon { transform: rotate(-6deg) scale(1.06); }
-.nz-pk-foot { margin: 14px 0 0; font-size: 12.5px; line-height: 1.75; color: var(--nz-muted-1); }
+/* 결과 카드 아래, 가운데 정렬된 "더 보기"와 "처음부터 다시" 사이 */
+.nz-pk-foot { margin: 14px 0 0; font-size: 12.5px; line-height: 1.75; color: var(--nz-muted-1); text-align: center; word-break: keep-all; text-wrap: balance; }
 
 @media (min-width: 769px) {
   /* 종이 폭은 시안(680px)에 맞춘다. 방명록·노트(880px)보다 좁은 한 장 */
