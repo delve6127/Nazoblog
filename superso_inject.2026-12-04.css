@@ -4368,7 +4368,7 @@ html.nz-gb-lock, html.nz-gb-lock body { overflow: hidden !important; }
 .nz-pk-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .nz-pk-root .nz-pk-h2 { font-family: var(--nz-font-display); font-weight: 400; font-size: 21px; line-height: 1.4; color: var(--nz-ink); margin: 0; padding: 0; text-wrap: balance; }
 .nz-pk-root .nz-pk-h2:focus { outline: none; }
-.nz-pk-guide { margin: 6px 0 0; font-size: 14px; line-height: 1.6; color: var(--nz-muted-3); }
+.nz-pk-guide { margin: 6px 0 0; font-size: 14px; line-height: 1.6; color: var(--nz-muted-3); word-break: keep-all; }
 .nz-pk-fail { margin: 20px 0 0; font-size: 14px; line-height: 1.8; color: var(--nz-muted-3); }
 
 /* 질문 */

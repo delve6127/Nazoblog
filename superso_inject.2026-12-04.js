@@ -4820,7 +4820,7 @@ function nzLightboxClose() {
       { id: 'little', label: '조금 알아요', sub: '히라가나와 쉬운 단어 정도', chip: '조금' },
       { id: 'tool', label: '번역기 켜고 천천히는 돼요', sub: '사진 번역이나 AI 도움을 받으면서', chip: '번역기' },
       { id: 'read', label: '읽을 수 있어요', sub: '일본어 문장이 부담스럽지 않아요', chip: '읽음' }] },
-    { id: 'time', cap: '시간', title: '시간은 얼마나 낼 수 있어요?', guide: '둘이서 풀었을 때 실제로 걸린 시간으로 골라요.', opts: [
+    { id: 'time', cap: '시간', title: '시간은 얼마나 낼 수 있어요?', guide: '저와 나조메이트가 둘이 풀었을 때 기준 시간이에요. 혼자시거나 처음 플레이라면 이 시간보다 더 걸릴 수 있어요.', opts: [
       { id: 'short', label: '1시간 안팎', sub: '퇴근하고 가볍게', chip: '1시간' },
       { id: 'mid', label: '2~3시간', sub: '주말 오후에 느긋하게', chip: '2~3시간' },
       { id: 'long', label: '4시간 이상', sub: '작정하고 붙잡는 큰 작품', chip: '4시간+' },
