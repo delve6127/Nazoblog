@@ -4830,7 +4830,7 @@ function nzLightboxClose() {
       { id: 'mid', label: '적당히 막히는 보통맛', sub: '가끔 멈춰서 고민하는 정도', chip: '보통맛' },
       { id: 'hot', label: '머리 싸매는 매운맛', sub: '오래 붙잡고 씨름하고 싶어요', chip: '매운맛' },
       { id: 'any', label: '상관없어요', sub: '', chip: '무관' }] },
-    { id: 'taste', cap: '취향', title: '어떤 재미가 제일 끌려요?', guide: '고른 항목의 리뷰 점수가 3.5 이상인 작품만 골라요.', opts: [
+    { id: 'taste', cap: '취향', title: '어떤 요소가 제일 끌려요?', guide: '고른 항목의 리뷰 점수가 3.5 이상인 작품만 골라요.', opts: [
       { id: 'gim', label: '손으로 만지는 기믹', sub: '접고, 겹치고, 끼워 보는 장치', chip: '기믹' },
       { id: 'puz', label: '문제 푸는 맛', sub: '번뜩이는 문제가 줄줄이', chip: '문제' },
       { id: 'dir', label: '보는 맛', sub: '연출과 디자인, 분위기', chip: '연출' },
