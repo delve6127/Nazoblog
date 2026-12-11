@@ -4815,27 +4815,27 @@ function nzLightboxClose() {
     [/^Premium One/, 'p1'], [/SCRAPPIES/, 'scr'], [/^謎の/, 'drink'], [/参加者限定/, 'limited']];
 
   var QUESTIONS = [
-    { id: 'lang', cap: '일본어', title: '일본어 난이도는 어디까지 괜찮아요?', guide: '번역기를 쓴다고 보고, 번역에 품이 드는 정도로 나눴어요.', opts: [
+    { id: 'lang', cap: '일본어', title: '일본어 난이도는 어디까지 괜찮나요?', guide: '번역기를 쓴다고 보고, 번역에 품이 드는 정도로 나눴어요.', opts: [
       { id: 'none', label: '번역이 거의 필요 없는 정도', sub: '한국어 나조와, 규칙만 번역하면 되는 작품', chip: '번역 최소' },
       { id: 'little', label: '가끔 번역하면 되는 정도', sub: '히라가나와 쉬운 단어가 나오는 작품까지', chip: '번역 조금' },
       { id: 'tool', label: '번역할 게 많아도 괜찮아요', sub: '긴 지문도 하나하나 번역해 가며 푸는 작품까지', chip: '번역 많이' },
       { id: 'read', label: '일본어 실력이 필요해도 괜찮아요', sub: '번역기로는 버거운 작품, 듣기가 필요한 작품까지', chip: '제한 없음' }] },
-    { id: 'time', cap: '시간', title: '시간은 얼마나 낼 수 있어요?', guide: '저와 나조메이트가 둘이 풀었을 때 기준 시간이에요. 혼자시거나 처음 플레이라면 이 시간보다 더 걸릴 수 있어요.', opts: [
+    { id: 'time', cap: '시간', title: '시간은 얼마나 낼 수 있나요?', guide: '저와 나조메이트가 둘이 풀었을 때 기준 시간이에요. 혼자시거나 처음 플레이라면 이 시간보다 더 걸릴 수 있어요.', opts: [
       { id: 'short', label: '1시간 안팎', sub: '퇴근하고 가볍게', chip: '1시간' },
       { id: 'mid', label: '2~3시간', sub: '주말 오후에 느긋하게', chip: '2~3시간' },
       { id: 'long', label: '4시간 이상', sub: '작정하고 붙잡는 큰 작품', chip: '4시간+' },
       { id: 'any', label: '상관없어요', sub: '', chip: '무관' }] },
-    { id: 'diff', cap: '난이도', title: '난이도는 어느 쪽이 좋아요?', guide: '공식 난이도가 아니라, 직접 풀어 보고 적은 체감 난이도예요.', opts: [
+    { id: 'diff', cap: '난이도', title: '난이도는 어느 쪽이 좋나요?', guide: '공식 난이도가 아니라, 직접 풀어 보고 적은 체감 난이도예요.', opts: [
       { id: 'mild', label: '술술 풀리는 순한맛', sub: '막힘 없이 기분 좋게', chip: '순한맛' },
       { id: 'mid', label: '적당히 막히는 보통맛', sub: '가끔 멈춰서 고민하는 정도', chip: '보통맛' },
       { id: 'hot', label: '머리 싸매는 매운맛', sub: '오래 붙잡고 씨름하고 싶어요', chip: '매운맛' },
       { id: 'any', label: '상관없어요', sub: '', chip: '무관' }] },
-    { id: 'taste', cap: '취향', title: '어떤 요소가 제일 끌려요?', guide: '고른 항목의 리뷰 점수가 3.5 이상인 작품만 골라요.', opts: [
+    { id: 'taste', cap: '취향', title: '어떤 요소가 제일 끌리나요?', guide: '고른 항목의 리뷰 점수가 3.5 이상인 작품만 골라요.', opts: [
       { id: 'gim', label: '손으로 만지는 기믹', sub: '접고, 겹치고, 끼워 보는 장치', chip: '기믹' },
       { id: 'puz', label: '문제 푸는 맛', sub: '번뜩이는 문제가 줄줄이', chip: '문제' },
       { id: 'dir', label: '보는 맛', sub: '연출과 디자인, 분위기', chip: '연출' },
       { id: 'any', label: '골고루 좋아요', sub: '', chip: '골고루' }] },
-    { id: 'budget', cap: '예산', title: '키트 값은 얼마까지 괜찮아요?', guide: '배송비를 뺀 키트 정가 기준이에요.', opts: [
+    { id: 'budget', cap: '예산', title: '키트 값은 얼마까지 괜찮나요?', guide: '배송비를 뺀 키트 정가 기준이에요.', opts: [
       { id: 'free', label: '무료로 맛만 볼래요', sub: '무료 나조와 1,000엔 이하 작품', chip: '무료' },
       { id: 'y1500', label: '1,500엔까지', sub: '약 13,000원', chip: '1,500엔' },
       { id: 'y3000', label: '3,000엔까지', sub: '약 26,000원', chip: '3,000엔' },
