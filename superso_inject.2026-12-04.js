@@ -4877,7 +4877,6 @@ function nzLightboxClose() {
     return { fit: Math.max(0, 1 - (d.price - cap) / cap), miss: 'over', far: d.price > cap * FAR.budget };
   }
   // ans = { lang, time, diff, taste, budget }. 공개된 리뷰 전부가 후보다.
-  // 0) 추천 등급이 "음.."인 작품은 후보에 넣지 않는다. 추천 도구가 권할 작품이 아니라서 (랜덤순은 처음부터 추천 이상만)
   // 1) 일본어 답으로 거른다 (읽기 어려운 작품, 듣기 필수 작품 제외). 취향을 골랐으면 그 점수가 TASTE_MIN 미만인 작품도 뺀다
   // 2) 난이도·시간·예산에서 "많이 벗어난" 작품을 뺀다. 순한맛을 골랐는데 아주 어려운 작품이 나오는 일을 막는다
   // 3) 남은 작품을 점수로 줄 세운다. 3편이 안 남으면 예산 → 시간 순으로 2)를 풀어 준다. 난이도는 풀지 않고, 그래도 모자라면 남은 만큼만 보여 준다
@@ -4885,7 +4884,7 @@ function nzLightboxClose() {
     var min = LANG_MIN[ans.lang] || 0;
     var tk = ans.taste === 'gim' || ans.taste === 'puz' || ans.taste === 'dir' ? ans.taste : null;
     var cand = all.filter(function (d) {
-      return d.rec !== '음..' && d.lang >= min && (!d.listen || ans.lang === 'read') && (!tk || d[tk] >= TASTE_MIN);
+      return d.lang >= min && (!d.listen || ans.lang === 'read') && (!tk || d[tk] >= TASTE_MIN);
     }).map(function (d) {
       var t = fitTime(d, ans.time), f = fitDiff(d, ans.diff), b = fitBudget(d, ans.budget);
       var misses = (t.miss ? 1 : 0) + (f.miss ? 1 : 0) + (b.miss ? 1 : 0);
