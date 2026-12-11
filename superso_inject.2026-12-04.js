@@ -4975,7 +4975,7 @@ function nzLightboxClose() {
   var MISS_TEXT = {
     long: '더 오래 걸려요', short: '더 금방 끝나요', long2: '훨씬 오래 걸려요', short2: '훨씬 금방 끝나요',
     harder: '조금 더 어려워요', easier: '조금 더 쉬워요', harder2: '훨씬 더 어려워요', easier2: '훨씬 더 쉬워요',
-    notfree: '무료는 아니에요', notfree2: '무료는 아니에요', over: '예산을 넘어요', over2: '예산을 크게 넘어요'
+    notfree: '무료는 아니에요', notfree2: '1,000엔도 넘어요', over: '예산을 넘어요', over2: '예산을 크게 넘어요' // notfree2 = FREE_NEAR 초과("무료" 선택지가 약속한 "1,000엔 이하" 밖)
   };
 
   /* ---------- 화면 (시안 template.html의 구성을 옮김. 클래스는 nz-pk- 접두어, 데이터는 전부 textContent) ---------- */
@@ -5223,11 +5223,13 @@ function nzLightboxClose() {
         moreBtn.hidden = true;
       } else {
         last.picks.slice(0, HEAD + (state.more ? MORE : 0)).forEach(function (x, i) { picksEl.appendChild(card(x, i)); });
-        // 편수는 후보 전체(last.scored: 크게 벗어난 작품을 뺀 것). 후보가 전부 조건에 맞으면 "다", 조금 벗어난 작품이 섞였으면 "거의"
+        // 편수는 조건을 하나까지만, 크게는 아니게 벗어난 작품만 센다(랜덤순의 "거의 맞는"과 같은 기준). 둘 이상 벗어난 작품까지 세면 "거의 맞는"이 과장이 된다
+        // 순서는 조건 맞춤 + 평가라서 "평가가 높은 순서"라고만 쓰면 등급 딱지가 뒤집혀 보이는 카드와 어긋난다 → "잘 맞고 평가가 높은 순서"
         var exact = function (x) { return !x.misses; };
-        noteEl.textContent = last.picks.some(exact)
-          ? '조건에 ' + (last.scored.every(exact) ? '다' : '거의') + ' 맞는 ' + last.scored.length + '편 중 평가가 높은 순서예요.'
-          : '조건에 다 맞는 작품이 없어서, 가장 가까운 순서로 보여 드려요.';
+        var near = last.scored.filter(function (x) { return x.misses <= 1 && !x.far.time && !x.far.budget; }).length;
+        noteEl.textContent = !last.picks.some(exact) ? '조건에 다 맞는 작품이 없어서, 가장 가까운 순서로 보여 드려요.'
+          : near < 3 ? '조건에 맞는 작품이 적어서, 가장 가까운 순서로 보여 드려요.'
+          : '조건에 ' + (last.scored.every(exact) ? '다' : '거의') + ' 맞는 ' + near + '편 중 잘 맞고 평가가 높은 순서예요.';
         var rest = Math.min(MORE, last.picks.length - HEAD);
         moreBtn.hidden = state.more || rest <= 0;
         q('.nz-pk-more__label').textContent = '다른 후보 ' + rest + '개 더 보기';
