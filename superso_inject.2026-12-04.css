@@ -157,6 +157,37 @@ body.nz-ready .super-root { opacity: 1; }
   background: var(--nz-chip-hover);
   color: var(--nz-ink);
 }
+/* ── 메뉴의 '나조 뽑기'에 NEW 표시 (2026-12-11 오픈 알림) ──
+   shortcut: 날짜가 지나도 저절로 안 사라짐, 뗄 때는 이 블록만 지우면 됨 */
+.super-navbar__item[href="/nazo-pick"]::after,
+.nz-mobile-dropdown a[href="/nazo-pick"]::after {
+  content: 'NEW';
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--nz-new-badge);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.3;
+  vertical-align: 1px;
+}
+/* 휴대폰은 메뉴가 접혀 있어 NEW가 안 보이므로 ☰ 버튼에 빨간 점 (메뉴를 열면 숨김) */
+@media (max-width: 768px) {
+  .nz-mobile-menu-btn { position: relative; }
+  .nz-mobile-menu-btn::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    right: 1px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--nz-new-badge);
+  }
+  body:has(.nz-mobile-dropdown) .nz-mobile-menu-btn::after { display: none; }
+}
 .nz-mobile-menu-backdrop {
   position: fixed;
   inset: 0;
