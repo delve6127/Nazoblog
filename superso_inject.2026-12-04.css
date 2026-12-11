@@ -4366,7 +4366,7 @@ html.nz-gb-lock, html.nz-gb-lock body { overflow: hidden !important; }
 .nz-pk-root button { font: inherit; color: inherit; cursor: pointer; }
 .nz-pk-root :focus-visible { outline: 2px solid var(--nz-ink); outline-offset: 2px; }
 .nz-pk-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.nz-pk-root .nz-pk-h2 { font-family: var(--nz-font-display); font-weight: 400; font-size: 21px; line-height: 1.4; color: var(--nz-ink); margin: 0; padding: 0; text-wrap: balance; }
+.nz-pk-root .nz-pk-h2 { font-family: var(--nz-font-display); font-weight: 400; font-size: 21px; line-height: 1.4; color: var(--nz-ink); margin: 0; padding: 0; text-wrap: balance; word-break: keep-all; }
 .nz-pk-root .nz-pk-h2:focus { outline: none; }
 .nz-pk-guide { margin: 6px 0 0; font-size: 14px; line-height: 1.6; color: var(--nz-muted-3); word-break: keep-all; }
 .nz-pk-fail { margin: 20px 0 0; font-size: 14px; line-height: 1.8; color: var(--nz-muted-3); }
@@ -4395,7 +4395,7 @@ html.nz-gb-lock, html.nz-gb-lock body { overflow: hidden !important; }
 /* 아이폰은 탭한 자리에 hover가 남아, 다음 질문의 같은 자리 선택지가 미리 칠해져 보인다 → 마우스 기기에서만 */
 @media (hover: hover) { :where(.nz-pk-root:not(.nz-touch)) .nz-pk-opt:hover { background: var(--nz-chip-hover); border-color: var(--nz-rule-brown); } }
 .nz-pk-opt__label { display: block; font-size: 15.5px; font-weight: 700; line-height: 1.5; color: var(--nz-ink); }
-.nz-pk-opt__sub { display: block; font-size: 13px; line-height: 1.55; color: var(--nz-muted-4); }
+.nz-pk-opt__sub { display: block; font-size: 13px; line-height: 1.55; color: var(--nz-muted-4); word-break: keep-all; }
 .nz-pk-opt__go {
   display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
   border: 1px solid #DCD2BA; color: var(--nz-muted-1); font-size: 13px; line-height: 1;

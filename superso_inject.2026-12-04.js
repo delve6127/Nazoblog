@@ -4808,18 +4808,18 @@ function nzLightboxClose() {
   var FREE_NEAR = 1000; // "무료"를 골라도 이 값 이하 유료 작품은 "무료는 아니에요"를 붙여 함께 보여 준다. 더 비싸면 "많이 벗어남" (2026-12-04 몬빵 결정)
   var WEIGHT = { time: 2, diff: 2, taste: 1.2, budget: 1.6 };
   var REC_BONUS = { '인생나조': 0.5, '강력추천': 0.35, '추천': 0, '괜찮음': -0.8, '음..': -1.6 };
-  var ENTRY_BONUS = { none: 0.7, little: 0.7, tool: 0.35, read: 0 };   // 일본어가 서툴수록 입문추천 표시를 더 쳐 준다
+  var ENTRY_BONUS = { none: 0.7, little: 0.7, tool: 0.35, read: 0 };   // 일본어 난이도를 낮게 고를수록 입문추천 표시를 더 쳐 준다
   var MISS_PENALTY = 0.8;   // 조건 하나를 벗어날 때마다 깎는 점수. 조건에 다 맞는 작품이 먼저 오게 한다
   // 같은 시리즈가 추천 3칸을 다 차지하지 않게, 시리즈마다 가장 점수 높은 한 작품만 남긴다
   var SERIES = [[/^sQuare mAze/, 'sqm'], [/HIRAMEKI TRUMP/, 'ht'], [/パズバコ/, 'pzb'], [/^カナロス/, 'kana'],
     [/^Premium One/, 'p1'], [/SCRAPPIES/, 'scr'], [/^謎の/, 'drink'], [/参加者限定/, 'limited']];
 
   var QUESTIONS = [
-    { id: 'lang', cap: '일본어', title: '일본어는 어느 정도예요?', guide: '나조토키는 대부분 일본어예요. 답에 맞춰 읽을 수 있는 작품만 남겨요.', opts: [
-      { id: 'none', label: '전혀 몰라요', sub: '한국어 나조와, 규칙만 번역하면 되는 작품', chip: '전혀모름' },
-      { id: 'little', label: '조금 알아요', sub: '히라가나와 쉬운 단어 정도', chip: '조금' },
-      { id: 'tool', label: '번역기 켜고 천천히는 돼요', sub: '사진 번역이나 AI 도움을 받으면서', chip: '번역기' },
-      { id: 'read', label: '읽을 수 있어요', sub: '일본어 문장이 부담스럽지 않아요', chip: '읽음' }] },
+    { id: 'lang', cap: '일본어', title: '일본어 난이도는 어디까지 괜찮아요?', guide: '번역기를 쓴다고 보고, 번역에 품이 드는 정도로 나눴어요.', opts: [
+      { id: 'none', label: '번역이 거의 필요 없는 정도', sub: '한국어 나조와, 규칙만 번역하면 되는 작품', chip: '번역 최소' },
+      { id: 'little', label: '가끔 번역하면 되는 정도', sub: '히라가나와 쉬운 단어가 나오는 작품까지', chip: '번역 조금' },
+      { id: 'tool', label: '번역할 게 많아도 괜찮아요', sub: '긴 지문도 하나하나 번역해 가며 푸는 작품까지', chip: '번역 많이' },
+      { id: 'read', label: '일본어 실력이 필요해도 괜찮아요', sub: '번역기로는 버거운 작품, 듣기가 필요한 작품까지', chip: '제한 없음' }] },
     { id: 'time', cap: '시간', title: '시간은 얼마나 낼 수 있어요?', guide: '저와 나조메이트가 둘이 풀었을 때 기준 시간이에요. 혼자시거나 처음 플레이라면 이 시간보다 더 걸릴 수 있어요.', opts: [
       { id: 'short', label: '1시간 안팎', sub: '퇴근하고 가볍게', chip: '1시간' },
       { id: 'mid', label: '2~3시간', sub: '주말 오후에 느긋하게', chip: '2~3시간' },
