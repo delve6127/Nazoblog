@@ -4986,7 +4986,7 @@ function nzLightboxClose() {
   var FAIL_TEXT = '리뷰 데이터를 불러오지 못했어요. 잠시 뒤에 새로 고침해 주세요.';
   var DICE = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="5.2" cy="5.2" r="1.15" fill="currentColor"/><circle cx="8" cy="8" r="1.15" fill="currentColor"/><circle cx="10.8" cy="10.8" r="1.15" fill="currentColor"/></svg>';
   // 정적 뼈대만 innerHTML로 만든다 (데이터 없음)
-  var SKELETON = '<p class="notion-text nz-dn-lead nz-pk-lead">질문 다섯 개에 답하면<br><span class="nz-pk-n"></span>편의 다락방 리뷰 중 나조를 골라 드려요.</p>'
+  var SKELETON = '<p class="notion-text nz-dn-lead nz-pk-lead"><span class="nz-pk-lead__text">질문 다섯 개에 답하면<br><span class="nz-pk-n"></span>편의 다락방 리뷰 중 나조를 골라 드려요.</span></p>'
     + '<p class="nz-pk-fail" hidden></p>'
     + '<section class="nz-pk-quiz" aria-labelledby="nz-pk-q-title" hidden>'
     +   '<div class="nz-pk-prog"><ol class="nz-pk-dots" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol><p class="nz-pk-count"></p></div>'
@@ -5067,6 +5067,8 @@ function nzLightboxClose() {
     function showQuestion() {
       var qq = QUESTIONS[state.step];
       quizEl.hidden = false; resultEl.hidden = true; shuffleEl.hidden = true;
+      // 첫 답을 고른 뒤엔 소개 글자를 접고 밑줄만 남긴다(결과 화면까지 유지, "처음부터 다시"에서 되돌아옴): 폰에서 넷째 선택지·첫 카드가 그만큼 올라온다
+      q('.nz-pk-lead').classList.toggle('nz-pk-lead--min', Object.keys(state.ans).length > 0);
       Array.prototype.forEach.call(dotsEl.children, function (li, i) {
         li.className = i === state.step ? 'is-now' : state.ans[QUESTIONS[i].id] ? 'is-done' : '';
       });

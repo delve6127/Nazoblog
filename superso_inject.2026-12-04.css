@@ -4372,6 +4372,9 @@ html.nz-gb-lock, html.nz-gb-lock body { overflow: hidden !important; }
 .nz-pk-fail { margin: 20px 0 0; font-size: 14px; line-height: 1.8; color: var(--nz-muted-3); }
 
 /* 질문 */
+/* 접힌 소개: 글자는 숨기고 밑줄(머리글 아래 갈색 선)만 남긴다. 둘째 줄은 .nz-dn-lead의 padding-bottom과 Super .notion-text의 min-height(32px)를 이기려고 선택자를 길게 썼다 */
+.nz-pk-lead--min > .nz-pk-lead__text { display: none; }
+.super-content.page__nazo-pick article.notion-root p.notion-text.nz-dn-lead.nz-pk-lead--min { padding-bottom: 0; min-height: 0; }
 .nz-pk-quiz { margin-top: 24px; }
 .nz-pk-prog { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
 .nz-pk-dots { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
