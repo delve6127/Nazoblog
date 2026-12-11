@@ -5006,8 +5006,9 @@ function nzLightboxClose() {
     +   '<ol class="nz-pk-picks"></ol>'
     +   '<button class="nz-pk-pick nz-pk-redraw" type="button">' + DICE + '다시 뽑기</button>'
     +   '<button class="nz-pk-more" type="button"><span class="nz-pk-more__label"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>'
-    +   '<p class="nz-pk-foot">플레이타임은 저와 나조메이트가 둘이서 푼 실측값이고, 점수와 추천도는 제 개인 의견을 반영했어요.</p>'
-    +   '<button class="nz-pk-again" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5M4.6 1.6v3h3"/></svg>처음부터 다시 고르기</button>'
+    // ⓘ의 width·fill 속성은 CSS가 늦게 올 때(Pages 캐시가 JS와 엇갈릴 때) 그림이 커지거나 검게 칠해지지 않게 하는 안전값
+    +   '<p class="nz-pk-foot"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M8 7.2v3.6M8 5.1v.1"/></svg>플레이타임은 저와 나조메이트가 둘이서 푼 실측값이고, 점수와 추천도는 제 개인 의견을 반영했어요.</p>'
+    +   '<div class="nz-pk-againrow"><button class="nz-pk-again" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5M4.6 1.6v3h3"/></svg>처음부터 다시 고르기</button></div>'
     +   '<a class="nz-pk-buy" href="/how-to-buy-nazotokis" target="_blank" rel="noopener"><span class="nz-pk-buy__text">'
     +     '<span class="nz-pk-buy__q">고른 나조를 어떻게 구할지 궁금하다면?</span>'
     +     '<span class="nz-pk-buy__go"><mark>나조 구매처 정보 글 읽기</mark><span class="nz-pk-buy__arrow" aria-hidden="true">→</span></span></span>'

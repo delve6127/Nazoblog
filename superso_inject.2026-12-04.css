@@ -4537,21 +4537,23 @@ html.nz-gb-lock, html.nz-gb-lock body { overflow: hidden !important; }
 .nz-pk-root:where(:not(.nz-touch)) .nz-pk-more:hover { color: var(--nz-ink); }
 :where(.nz-pk-root:not(.nz-touch)) .nz-pk-more:hover svg { transform: translateY(2px); }
 
-/* 처음부터 다시: 가장 덜 쓰는 동작이라 밑줄 글자로 조용히, "다시 뽑기 / 더 보기" 바로 밑 가운데 */
+/* 처음부터 다시: 가장 덜 쓰는 동작이라 연한 알약으로 조용히. 양옆 가는 선이 줄을 채운다("더 보기"와 같은 문법).
+   누르는 곳은 알약만: 확인 없이 답을 지우는 버튼이라 선까지 눌리면 안 된다 */
+.nz-pk-againrow { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+.nz-pk-againrow::before, .nz-pk-againrow::after { content: ""; flex: 1; height: 1px; background: var(--nz-line-soft); }
 .nz-pk-again {
-  display: flex; align-items: center; gap: 6px; min-height: 40px; margin: 6px auto 0; padding: 0 6px;
-  background: none; border: 0;
-  text-decoration: underline; text-decoration-color: var(--nz-line); text-underline-offset: 4px;
-  transition: color .15s ease;
+  display: flex; align-items: center; gap: 7px; min-height: 44px; margin: 0 auto; padding: 0 18px;
+  background: none; border: 1px solid #DCD2BA; border-radius: 99px;
+  transition: color .15s ease, border-color .15s ease;
 }
 .nz-pk-root .nz-pk-again { color: var(--nz-muted-3); font-size: 13px; font-weight: 600; line-height: 1.5; }
 .nz-pk-again svg { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.nz-pk-root:where(:not(.nz-touch)) .nz-pk-again:hover { color: var(--nz-ink); text-decoration-color: var(--nz-ink); }
+.nz-pk-root:where(:not(.nz-touch)) .nz-pk-again:hover { color: var(--nz-ink); border-color: var(--nz-ink); }
 
 /* 구매처 안내: 상자·버튼 없이, 머리글과 같은 갈색 줄 아래 손글씨 한 줄 + 레몬 형광펜 링크. 줄 전체가 링크 */
 .nz-pk-root .nz-pk-buy {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  margin-top: 38px; padding: 20px 6px 20px 2px; text-decoration: none;
+  margin-top: 32px; padding: 20px 6px 20px 2px; text-decoration: none;
   border-top: 2px solid var(--nz-rule-brown); border-bottom: 1px dashed var(--nz-line);
 }
 .nz-pk-buy__text { min-width: 0; }
@@ -4563,8 +4565,13 @@ html.nz-gb-lock, html.nz-gb-lock body { overflow: hidden !important; }
 :where(.nz-pk-root:not(.nz-touch)) .nz-pk-buy:hover .nz-pk-buy__go mark { background: linear-gradient(transparent 8%, var(--nz-lemon-hi) 8%); }
 .nz-pk-root .nz-pk-buy__lemon { width: 46px; height: 46px; flex: none; margin: 0; object-fit: contain; transform: rotate(12deg); transition: transform .25s ease; }
 :where(.nz-pk-root:not(.nz-touch)) .nz-pk-buy:hover .nz-pk-buy__lemon { transform: rotate(-6deg) scale(1.06); }
-/* 결과 카드 아래, 가운데 정렬된 "더 보기"와 "처음부터 다시" 사이 */
-.nz-pk-foot { margin: 14px 0 0; font-size: 12.5px; line-height: 1.75; color: var(--nz-muted-1); text-align: center; word-break: keep-all; text-wrap: balance; }
+/* 결과 카드 아래 각주 상자(ⓘ + 안내 문구): "더 보기"와 "처음부터 다시" 사이 */
+.nz-pk-foot {
+  display: flex; align-items: flex-start; gap: 8px; margin: 12px 0 0; padding: 12px 14px;
+  background: var(--nz-paper); border: 1px solid var(--nz-line-soft); border-radius: 10px;
+  font-size: 12.5px; line-height: 1.7; color: var(--nz-muted-4); word-break: keep-all;
+}
+.nz-pk-foot svg { width: 15px; height: 15px; flex: none; margin-top: 3px; fill: none; stroke: var(--nz-muted-1); stroke-width: 1.4; stroke-linecap: round; }
 
 @media (min-width: 769px) {
   /* 종이 폭은 시안(680px)에 맞춘다. 방명록·노트(880px)보다 좁은 한 장 */
@@ -4572,7 +4579,7 @@ html.nz-gb-lock, html.nz-gb-lock body { overflow: hidden !important; }
   .super-content.page__nazo-pick article.notion-root { max-width: 680px !important; }
   .nz-pk-root { font-size: 14.5px; line-height: 1.95; }
   .nz-pk-root .nz-pk-h2 { font-size: 23px; }
-  .nz-pk-opt, .nz-pk-answers, .nz-pk-modes { background: var(--nz-bg-page); }
+  .nz-pk-opt, .nz-pk-answers, .nz-pk-modes, .nz-pk-foot { background: var(--nz-bg-page); }
   .nz-pk-opt[aria-pressed="true"] { background: var(--nz-featured-bg); }
   .nz-pk-ans { min-height: 60px; }
   .nz-pk-ans__cap { font-size: 12px; }
