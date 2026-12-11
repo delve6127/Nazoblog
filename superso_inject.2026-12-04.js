@@ -5124,6 +5124,10 @@ function nzLightboxClose() {
       if (d.price == null) return ['가격 미확인', ''];
       return [num(d.price) + '엔', isM4u(d) ? '구독 한 달 값' : won(d.price)];
     }
+    function langBand(v) { // 언어접근성 숫자 옆에 붙이는 말. 일본어 질문과 같은 기준선·같은 이름이고, 맨 아래 단계만 따로 지은 이름("제한 없음"은 작품을 설명하는 말이 아니라서)
+      var o = QUESTIONS[0].opts;
+      return v >= LANG_MIN.none ? o[0].chip : v >= LANG_MIN.little ? o[1].chip : v >= LANG_MIN.tool ? o[2].chip : '실력 필요';
+    }
     function cover(d) { // 커버 사진(작은 썸네일). 없거나 깨지면 레몬 자리표시
       var box = make('span', 'nz-pk-cover'), img = make('img');
       img.alt = '';
@@ -5164,7 +5168,7 @@ function nzLightboxClose() {
       var dl = make('dl', 'nz-pk-card__meta'), p = priceText(d);
       metaItem(dl, '플레이타임', dur(d.sec), '', markOf(a.time, x.miss.time));
       metaItem(dl, '체감 난이도', d.diff, '', markOf(a.diff, x.miss.diff));
-      metaItem(dl, '언어접근성', d.lang.toFixed(1) + ' / 5', '', null);
+      metaItem(dl, '언어접근성', d.lang.toFixed(1) + ' / 5', langBand(d.lang), null);
       metaItem(dl, '키트 값', p[0], p[1], markOf(a.budget, x.miss.budget));
       if (TASTE_LABEL[a.taste]) metaItem(dl, TASTE_LABEL[a.taste] + ' 점수', '★' + d[a.taste].toFixed(1), '', null);
       if (d.shop) metaItem(dl, '구입처', d.shop, '', null);
