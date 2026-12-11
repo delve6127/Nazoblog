@@ -16,3 +16,7 @@ design-system/dist/
 
 # 문서(.md)는 깃허브·Pages에 올리지 않는다 (2026-12-11). 파일은 이 Mac에만 둔다
 *.md
+
+# 목업 HTML도 깃허브·Pages에 올리지 않는다 (2026-12-11). 파일은 이 Mac에만 둔다
+/mockup-*.html
+/nazo_review_mockup*.html
