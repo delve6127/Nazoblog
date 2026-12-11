@@ -5214,15 +5214,19 @@ function nzLightboxClose() {
         if (!state.drawn.length) state.drawn = drawThree(pool.list, [], Math.random).map(numOf);
         last.scored.forEach(function (x) { byN[x.d.n] = x; });
         state.drawn.forEach(function (n) { picksEl.appendChild(card(byN[n], null)); });
-        noteEl.textContent = (pool.kind === 'exact' ? '조건에 다 맞는 ' : pool.kind === 'near' ? '조건에 거의 맞는 ' : '가장 가까운 ')
+        // "추천작": 랜덤순 후보는 추천 등급 이상만이라 추천순 안내의 편수보다 적다. 같은 말에 다른 숫자가 붙지 않게 이유를 문장에 드러낸다.
+        // "조건에"를 뺀 건 폭 때문: 옆에 다시 뽑기 버튼이 있어 360px에서 "3편이에 / 요."로 끊긴다. 빼면 예전 문장과 폭이 같다
+        noteEl.textContent = (pool.kind === 'exact' ? '다 맞는 추천작 ' : pool.kind === 'near' ? '거의 맞는 추천작 ' : '가장 가까운 ')
           + pool.list.length + '편 중 ' + state.drawn.length + '편이에요.';
         redrawBtn.hidden = redrawTop.hidden = false;
         redrawBtn.disabled = redrawTop.disabled = pool.list.length <= 3;
         moreBtn.hidden = true;
       } else {
         last.picks.slice(0, HEAD + (state.more ? MORE : 0)).forEach(function (x, i) { picksEl.appendChild(card(x, i)); });
-        noteEl.textContent = !last.picks.length || !last.picks[0].misses ? '조건에 잘 맞고 평가가 높은 순서예요.'
-          : last.picks.some(function (x) { return !x.misses; }) ? '조금 벗어나도 평가가 높은 작품을 먼저 보여 드려요.'
+        // 편수는 후보 전체(last.scored: 크게 벗어난 작품을 뺀 것). 후보가 전부 조건에 맞으면 "다", 조금 벗어난 작품이 섞였으면 "거의"
+        var exact = function (x) { return !x.misses; };
+        noteEl.textContent = last.picks.some(exact)
+          ? '조건에 ' + (last.scored.every(exact) ? '다' : '거의') + ' 맞는 ' + last.scored.length + '편 중 평가가 높은 순서예요.'
           : '조건에 다 맞는 작품이 없어서, 가장 가까운 순서로 보여 드려요.';
         var rest = Math.min(MORE, last.picks.length - HEAD);
         moreBtn.hidden = state.more || rest <= 0;
