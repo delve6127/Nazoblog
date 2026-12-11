@@ -5294,8 +5294,8 @@ function nzLightboxClose() {
     var hc = document.querySelector('.notion-header__content');
     if (hc && !document.querySelector('.nz-pk-badgerow')) {
       var row = make('div', 'nz-dn-head nz-pk-badgerow');
-      row.innerHTML = '<span class="nz-dn-badge">다락방 리뷰 <span class="nz-pk-n"></span>편</span>'
-        + '<a class="nz-dn-listbtn" href="/nazotoki-reviews" target="_blank" rel="noopener"><img src="' + LEMON + '" alt="" width="18" height="18">리뷰 목록</a>';
+      // "리뷰 목록" 버튼은 두지 않는다. 리뷰 모음 페이지(/nazotoki-reviews)로 보내고 싶지 않아서(몬빵 결정)
+      row.innerHTML = '<span class="nz-dn-badge">다락방 리뷰 <span class="nz-pk-n"></span>편</span>';
       hc.insertBefore(row, hc.firstChild);
     }
     loadNazoData(function () {
@@ -5304,7 +5304,7 @@ function nzLightboxClose() {
       document.querySelectorAll('.nz-pk-n').forEach(function (e) { e.textContent = D.length; });
       root.setAttribute('data-ready', '');
       if (D.length) { start(root, D); return; }
-      // 데이터를 못 받았을 때: 짧은 안내 + 리뷰 목록 링크만
+      // 데이터를 못 받았을 때: 짧은 안내만
       var fail = root.querySelector('.nz-pk-fail'), badge = document.querySelector('.nz-pk-badgerow .nz-dn-badge');
       root.querySelector('.nz-pk-lead').hidden = root.querySelector('.nz-pk-foot').hidden = true;
       if (badge) badge.hidden = true;
