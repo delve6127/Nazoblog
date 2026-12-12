@@ -1,5 +1,5 @@
 {
-  "count": 112,
+  "count": 118,
   "items": [
     {
       "id": "32cd25cb2dd4803eb8a9ebc9c9e5b77b",
@@ -725,7 +725,7 @@
       "id": "41ed25cb2dd480918027cc0cc3626d4a",
       "name": "リドラコレクション",
       "maker": "リドラ",
-      "status": "플레이중",
+      "status": "플레이 완료",
       "image": "data/images/41ed25cb2dd480918027cc0cc3626d4a.png",
       "slug": "41ed25cb2dd480918027cc0cc3626d4a"
     },
@@ -896,6 +896,54 @@
       "status": "보유중",
       "image": "data/images/425d25cb2dd481fba68dceadaf9d6ce6.png",
       "slug": "425d25cb2dd481fba68dceadaf9d6ce6"
+    },
+    {
+      "id": "434d25cb2dd4806b9df2dee03df71642",
+      "name": "UNABLE",
+      "maker": "NAZO×NAZO劇団",
+      "status": "구입 완료",
+      "image": "data/images/434d25cb2dd4806b9df2dee03df71642.png",
+      "slug": "434d25cb2dd4806b9df2dee03df71642"
+    },
+    {
+      "id": "434d25cb2dd480f69ee8c6e780813353",
+      "name": "sQuare mAze -REBORN-",
+      "maker": "NAZO×NAZO劇団",
+      "status": "구입 완료",
+      "image": "data/images/434d25cb2dd480f69ee8c6e780813353.png",
+      "slug": "434d25cb2dd480f69ee8c6e780813353"
+    },
+    {
+      "id": "434d25cb2dd48067a300fb3603a0d82a",
+      "name": "LAPLACE GAME",
+      "maker": "タカラッシュ",
+      "status": "구입 완료",
+      "image": "data/images/434d25cb2dd48067a300fb3603a0d82a.jpeg",
+      "slug": "434d25cb2dd48067a300fb3603a0d82a"
+    },
+    {
+      "id": "434d25cb2dd480b98649d0976d40b7eb",
+      "name": "KARIUDO vol.1 CHIMAIRA",
+      "maker": "タカラッシュ",
+      "status": "구입 완료",
+      "image": "data/images/434d25cb2dd480b98649d0976d40b7eb.jpeg",
+      "slug": "434d25cb2dd480b98649d0976d40b7eb"
+    },
+    {
+      "id": "434d25cb2dd48052a149ff235523ebd5",
+      "name": "KARIUDO vol.2 MEDUSA",
+      "maker": "タカラッシュ",
+      "status": "구입 완료",
+      "image": "data/images/434d25cb2dd48052a149ff235523ebd5.png",
+      "slug": "434d25cb2dd48052a149ff235523ebd5"
+    },
+    {
+      "id": "434d25cb2dd480e194a3daf875d48030",
+      "name": "KARIUDO vol.3 KRAKEN",
+      "maker": "タカラッシュ",
+      "status": "구입 완료",
+      "image": "data/images/434d25cb2dd480e194a3daf875d48030.png",
+      "slug": "434d25cb2dd480e194a3daf875d48030"
     }
   ]
 }
