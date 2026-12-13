@@ -285,6 +285,13 @@ async function main() {
   };
   fs.writeFileSync(JSON_PATH, JSON.stringify(output, null, 2) + '\n');
   console.log(`완료: data/to-review.json (${items.length}건)`);
+
+  // 메뉴 NEW 날짜(data/nav-new.json)는 덤: 무슨 일이 있어도 위 동기화의 성공을 깨지 않게 require까지 감싼다
+  try {
+    await require('./nav-new').updateNavNew();
+  } catch (err) {
+    console.error(`  경고: nav-new 실행 실패 — ${err.message}`);
+  }
 }
 
 main().catch((err) => {
