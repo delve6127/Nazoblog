@@ -6041,6 +6041,10 @@ function nzLightboxClose() {
     { label: '레몬빵?', href: '/lemonbread' },
     { label: '방명록', href: '/guestbook' }
   ];
+  // 메뉴 NEW (CSS는 body.nz-new-pick / body.nz-new-note에 걸림): 뽑기는 2026-12-31까지(보는 기기 시각 기준),
+  // 다락방 노트는 최신 공개 노트 게시일(data/nav-new.json, 봇이 6시간마다 갱신)로부터 4일 이내 — 노트 카드 NEW와 같은 기준
+  var NAV_NEW_PICK_END = new Date(2027, 0, 1).getTime();
+  var navNoteTs = 0;
 
   // 네비 로고 → 레몬 아이콘 (hydration으로 노드가 갈려도 재적용)
   function swapLogo() {
@@ -6140,6 +6144,22 @@ function nzLightboxClose() {
     document.body.classList.toggle('nz-review', path.indexOf('/nazotoki-reviews/') === 0);
     document.body.classList.toggle('nz-about', path.indexOf('/lemonbread') === 0);
     document.body.classList.toggle('nz-guide', path.indexOf('/what-is-nazo') === 0);
+    // toggle(이름, 조건)이어야 상태가 같을 때 속성이 안 바뀌어 아래 body 감시자와 무한 루프가 안 생김
+    document.body.classList.toggle('nz-new-pick', Date.now() < NAV_NEW_PICK_END);
+    document.body.classList.toggle('nz-new-note', !!navNoteTs && (Date.now() - navNoteTs) / 86400000 <= 4);
+  }
+
+  // 메뉴 NEW용 최신 노트 게시일: 페이지 로드당 1회. 실패하면 노트 NEW만 안 켜진다
+  function loadNavNew() {
+    fetch(NZ_ASSET_BASE + 'data/nav-new.json')
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d && d.note);
+        if (!m) return;
+        navNoteTs = new Date(+m[1], m[2] - 1, +m[3]).getTime(); // 로컬 자정 (노트 카드의 new Date("December 5, 2026")와 같은 기준)
+        ensureHomeClass();
+      })
+      .catch(function () {});
   }
 
   // 홈으로 가는 내부 링크는 항상 전체 로드 (SPA 복원 시 갤러리 커스텀이 누락되는 문제 방지)
@@ -6195,6 +6215,7 @@ function nzLightboxClose() {
   nzWhenHydrated(function () {
     runAll();
     watchBodyClass();
+    loadNavNew();
   });
   // SPA 이동 뒤 재적용 (새 내용이 들어온 시점에 공용 훅이 발신)
   document.addEventListener('nz:navigate', function () { runAll(); watchBodyClass(); });

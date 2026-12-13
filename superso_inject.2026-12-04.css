@@ -157,10 +157,13 @@ body.nz-ready .super-root { opacity: 1; }
   background: var(--nz-chip-hover);
   color: var(--nz-ink);
 }
-/* ── 메뉴의 '나조 뽑기'에 NEW 표시 (2026-12-11 오픈 알림) ──
-   shortcut: 날짜가 지나도 저절로 안 사라짐, 뗄 때는 이 블록만 지우면 됨 */
-.super-navbar__item[href="/nazo-pick"]::after,
-.nz-mobile-dropdown a[href="/nazo-pick"]::after {
+/* ── 메뉴 NEW 표시: body 클래스는 JS(전역 크롬 v2의 ensureHomeClass)가 붙인다 ──
+   nz-new-pick: '나조 뽑기' 2026-12-31까지 (2027-01-01부터 저절로 사라짐)
+   nz-new-note: '다락방 노트' 최신 공개 노트 게시일로부터 4일 이내 (data/nav-new.json) */
+body.nz-new-pick .super-navbar__item[href="/nazo-pick"]::after,
+body.nz-new-pick .nz-mobile-dropdown a[href="/nazo-pick"]::after,
+body.nz-new-note .super-navbar__item[href="/darakbang-note"]::after,
+body.nz-new-note .nz-mobile-dropdown a[href="/darakbang-note"]::after {
   content: 'NEW';
   display: inline-block;
   margin-left: 6px;
@@ -173,10 +176,11 @@ body.nz-ready .super-root { opacity: 1; }
   line-height: 1.3;
   vertical-align: 1px;
 }
-/* 휴대폰은 메뉴가 접혀 있어 NEW가 안 보이므로 ☰ 버튼에 빨간 점 (메뉴를 열면 숨김) */
+/* 휴대폰은 메뉴가 접혀 있어 NEW가 안 보이므로 메뉴에 NEW가 하나라도 있으면 ☰ 버튼에 빨간 점 (메뉴를 열면 숨김) */
 @media (max-width: 768px) {
   .nz-mobile-menu-btn { position: relative; }
-  .nz-mobile-menu-btn::after {
+  body.nz-new-pick .nz-mobile-menu-btn::after,
+  body.nz-new-note .nz-mobile-menu-btn::after {
     content: '';
     position: absolute;
     top: 3px;
