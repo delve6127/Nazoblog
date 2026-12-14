@@ -1,5 +1,5 @@
 {
-  "count": 118,
+  "count": 117,
   "items": [
     {
       "id": "32cd25cb2dd4803eb8a9ebc9c9e5b77b",
@@ -541,7 +541,7 @@
       "id": "410d25cb2dd48003ba4fd83d7934b9c0",
       "name": "最初からクライマックス謎解き-Dead-",
       "maker": "NAZO×NAZO劇団",
-      "status": "보유중",
+      "status": "플레이 완료",
       "image": "data/images/410d25cb2dd48003ba4fd83d7934b9c0.png",
       "slug": "410d25cb2dd48003ba4fd83d7934b9c0"
     },
@@ -573,7 +573,7 @@
       "id": "41ed25cb2dd48021afd0c086416667c5",
       "name": "CRYSTAL SKY",
       "maker": "ねずみの巣",
-      "status": "플레이 완료",
+      "status": "리뷰 작성 중",
       "image": "data/images/41ed25cb2dd48021afd0c086416667c5.jpeg",
       "slug": "41ed25cb2dd48021afd0c086416667c5"
     },
@@ -720,14 +720,6 @@
       "status": "보유중",
       "image": "data/images/41ed25cb2dd48018978eff80d0efad93.png",
       "slug": "41ed25cb2dd48018978eff80d0efad93"
-    },
-    {
-      "id": "41ed25cb2dd480918027cc0cc3626d4a",
-      "name": "リドラコレクション",
-      "maker": "リドラ",
-      "status": "플레이 완료",
-      "image": "data/images/41ed25cb2dd480918027cc0cc3626d4a.png",
-      "slug": "41ed25cb2dd480918027cc0cc3626d4a"
     },
     {
       "id": "41ed25cb2dd480949939ece5b04b1611",
