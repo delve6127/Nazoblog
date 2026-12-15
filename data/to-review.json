@@ -1,5 +1,5 @@
 {
-  "count": 117,
+  "count": 118,
   "items": [
     {
       "id": "32cd25cb2dd4803eb8a9ebc9c9e5b77b",
@@ -325,7 +325,7 @@
       "id": "399d25cb2dd480848f69dae162215f9b",
       "name": "CIRCLE",
       "maker": "MICHI",
-      "status": "보유중",
+      "status": "플레이 완료",
       "image": "data/images/399d25cb2dd480848f69dae162215f9b.jpeg",
       "slug": "circle"
     },
@@ -533,7 +533,7 @@
       "id": "410d25cb2dd4800b9be6e341bb6cc87b",
       "name": "最初からクライマックス謎解き-comic-",
       "maker": "NAZO×NAZO劇団",
-      "status": "보유중",
+      "status": "플레이 완료",
       "image": "data/images/410d25cb2dd4800b9be6e341bb6cc87b.png",
       "slug": "410d25cb2dd4800b9be6e341bb6cc87b"
     },
@@ -568,14 +568,6 @@
       "status": "보유중",
       "image": "data/images/41ed25cb2dd480e082d5e7732d022366.png",
       "slug": "41ed25cb2dd480e082d5e7732d022366"
-    },
-    {
-      "id": "41ed25cb2dd48021afd0c086416667c5",
-      "name": "CRYSTAL SKY",
-      "maker": "ねずみの巣",
-      "status": "리뷰 작성 중",
-      "image": "data/images/41ed25cb2dd48021afd0c086416667c5.jpeg",
-      "slug": "41ed25cb2dd48021afd0c086416667c5"
     },
     {
       "id": "41ed25cb2dd4802c921dd4425e83a89b",
@@ -685,7 +677,7 @@
       "id": "41ed25cb2dd480589c70c30ba50320ba",
       "name": "交",
       "maker": "Sheep Rhythm",
-      "status": "플레이 완료",
+      "status": "리뷰 작성 중",
       "image": "data/images/41ed25cb2dd480589c70c30ba50320ba.png",
       "slug": "41ed25cb2dd480589c70c30ba50320ba"
     },
@@ -936,6 +928,22 @@
       "status": "구입 완료",
       "image": "data/images/434d25cb2dd480e194a3daf875d48030.png",
       "slug": "434d25cb2dd480e194a3daf875d48030"
+    },
+    {
+      "id": "436d25cb2dd481069369ff068749d3b9",
+      "name": "ちいかわ ナゾトキ なんか小さくて謎めいたやつ",
+      "maker": "コウタミ",
+      "status": "보유중",
+      "image": "data/images/436d25cb2dd481069369ff068749d3b9.jpg",
+      "slug": "436d25cb2dd481069369ff068749d3b9"
+    },
+    {
+      "id": "436d25cb2dd4810baad0d138609b46d4",
+      "name": "ちいかわ とっておきのナゾトキ 消えたポシェットをさがせ!",
+      "maker": "コウタミ",
+      "status": "보유중",
+      "image": "data/images/436d25cb2dd4810baad0d138609b46d4.jpg",
+      "slug": "436d25cb2dd4810baad0d138609b46d4"
     }
   ]
 }
