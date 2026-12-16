@@ -6041,10 +6041,12 @@ function nzLightboxClose() {
     { label: '레몬빵?', href: '/lemonbread' },
     { label: '방명록', href: '/guestbook' }
   ];
-  // 메뉴 NEW (CSS는 body.nz-new-pick / body.nz-new-note에 걸림): 뽑기는 2026-12-31까지(보는 기기 시각 기준),
-  // 다락방 노트는 최신 공개 노트 게시일(data/nav-new.json, 봇이 6시간마다 갱신)로부터 4일 이내 — 노트 카드 NEW와 같은 기준
+  // 메뉴 NEW (CSS는 body.nz-new-pick / body.nz-new-note / body.nz-new-toreview에 걸림): 뽑기는 2026-12-31까지(보는 기기 시각 기준),
+  // 다락방 노트는 최신 공개 노트 게시일(data/nav-new.json, 봇이 6시간마다 갱신)로부터 4일 이내 — 노트 카드 NEW와 같은 기준,
+  // 리뷰 예정 목록은 같은 파일의 toReview(리뷰 예정 목록 최근 추가일)로부터 4일 이내
   var NAV_NEW_PICK_END = new Date(2027, 0, 1).getTime();
   var navNoteTs = 0;
+  var navToReviewTs = 0;
 
   // 네비 로고 → 레몬 아이콘 (hydration으로 노드가 갈려도 재적용)
   function swapLogo() {
@@ -6147,16 +6149,21 @@ function nzLightboxClose() {
     // toggle(이름, 조건)이어야 상태가 같을 때 속성이 안 바뀌어 아래 body 감시자와 무한 루프가 안 생김
     document.body.classList.toggle('nz-new-pick', Date.now() < NAV_NEW_PICK_END);
     document.body.classList.toggle('nz-new-note', !!navNoteTs && (Date.now() - navNoteTs) / 86400000 <= 4);
+    document.body.classList.toggle('nz-new-toreview', !!navToReviewTs && (Date.now() - navToReviewTs) / 86400000 <= 4);
   }
 
-  // 메뉴 NEW용 최신 노트 게시일: 페이지 로드당 1회. 실패하면 노트 NEW만 안 켜진다
+  // 메뉴 NEW용 최신 노트 게시일·리뷰 예정 추가일: 페이지 로드당 1회. 실패하면 그 NEW만 안 켜진다
   function loadNavNew() {
+    // 'YYYY-MM-DD' → 로컬 자정 (노트 카드의 new Date("December 5, 2026")와 같은 기준), 없거나 형식이 틀리면 0
+    function ymdTs(s) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+      return m ? new Date(+m[1], m[2] - 1, +m[3]).getTime() : 0;
+    }
     fetch(NZ_ASSET_BASE + 'data/nav-new.json')
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d && d.note);
-        if (!m) return;
-        navNoteTs = new Date(+m[1], m[2] - 1, +m[3]).getTime(); // 로컬 자정 (노트 카드의 new Date("December 5, 2026")와 같은 기준)
+        navNoteTs = ymdTs(d && d.note);
+        navToReviewTs = ymdTs(d && d.toReview);
         ensureHomeClass();
       })
       .catch(function () {});

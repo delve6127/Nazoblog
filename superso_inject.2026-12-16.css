@@ -160,30 +160,36 @@ body.nz-ready .super-root { opacity: 1; }
   background: var(--nz-chip-hover);
   color: var(--nz-ink);
 }
-/* ── 메뉴 NEW 표시: body 클래스는 JS(전역 크롬 v2의 ensureHomeClass)가 붙인다 ──
+/* ── 메뉴 "N" 표시: body 클래스는 JS(전역 크롬 v2의 ensureHomeClass)가 붙인다 ──
    nz-new-pick: '나조 뽑기' 2026-12-31까지 (2027-01-01부터 저절로 사라짐)
-   nz-new-note: '다락방 노트' 최신 공개 노트 게시일로부터 4일 이내 (data/nav-new.json) */
+   nz-new-note: '다락방 노트' 최신 공개 노트 게시일로부터 4일 이내 (data/nav-new.json)
+   nz-new-toreview: '리뷰 예정 목록'에 새 작품이 추가된 날(노션 생성 일시, '해보고 싶다' 제외)로부터 4일 이내 (data/nav-new.json의 toReview) */
 body.nz-new-pick .super-navbar__item[href="/nazo-pick"]::after,
 body.nz-new-pick .nz-mobile-dropdown a[href="/nazo-pick"]::after,
 body.nz-new-note .super-navbar__item[href="/darakbang-note"]::after,
-body.nz-new-note .nz-mobile-dropdown a[href="/darakbang-note"]::after {
-  content: 'NEW';
+body.nz-new-note .nz-mobile-dropdown a[href="/darakbang-note"]::after,
+body.nz-new-toreview .super-navbar__item[href="/to-review"]::after,
+body.nz-new-toreview .nz-mobile-dropdown a[href="/to-review"]::after {
+  content: 'N';
   display: inline-block;
-  margin-left: 6px;
-  padding: 2px 6px;
-  border-radius: 6px;
+  margin-left: 5px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
   background: var(--nz-new-badge);
   color: #fff;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 14px;
+  text-align: center;
   vertical-align: 1px;
 }
-/* 휴대폰은 메뉴가 접혀 있어 NEW가 안 보이므로 메뉴에 NEW가 하나라도 있으면 ☰ 버튼에 빨간 점 (메뉴를 열면 숨김) */
+/* 휴대폰은 메뉴가 접혀 있어 N이 안 보이므로 메뉴에 N이 하나라도 있으면 ☰ 버튼에 빨간 점 (메뉴를 열면 숨김) */
 @media (max-width: 860px) {
   .nz-mobile-menu-btn { position: relative; }
   body.nz-new-pick .nz-mobile-menu-btn::after,
-  body.nz-new-note .nz-mobile-menu-btn::after {
+  body.nz-new-note .nz-mobile-menu-btn::after,
+  body.nz-new-toreview .nz-mobile-menu-btn::after {
     content: '';
     position: absolute;
     top: 3px;
