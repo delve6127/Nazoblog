@@ -1,5 +1,5 @@
 {
-  "count": 118,
+  "count": 117,
   "items": [
     {
       "id": "32cd25cb2dd4803eb8a9ebc9c9e5b77b",
@@ -672,14 +672,6 @@
       "status": "보유중",
       "image": "data/images/41ed25cb2dd480ab909ae7ae5e38a3b8.png",
       "slug": "41ed25cb2dd480ab909ae7ae5e38a3b8"
-    },
-    {
-      "id": "41ed25cb2dd480589c70c30ba50320ba",
-      "name": "交",
-      "maker": "Sheep Rhythm",
-      "status": "리뷰 작성 중",
-      "image": "data/images/41ed25cb2dd480589c70c30ba50320ba.png",
-      "slug": "41ed25cb2dd480589c70c30ba50320ba"
     },
     {
       "id": "41ed25cb2dd480f59a37de5a00368615",
