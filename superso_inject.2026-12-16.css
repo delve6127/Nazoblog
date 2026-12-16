@@ -169,7 +169,8 @@ body.nz-new-pick .nz-mobile-dropdown a[href="/nazo-pick"]::after,
 body.nz-new-note .super-navbar__item[href="/darakbang-note"]::after,
 body.nz-new-note .nz-mobile-dropdown a[href="/darakbang-note"]::after,
 body.nz-new-toreview .super-navbar__item[href="/to-review"]::after,
-body.nz-new-toreview .nz-mobile-dropdown a[href="/to-review"]::after {
+body.nz-new-toreview .nz-mobile-dropdown a[href="/to-review"]::after,
+.nz-tr-ghead__new { /* 리뷰 예정 목록 묶음 제목의 N도 같은 모양 (글자는 JS가 넣음) */
   content: 'N';
   display: inline-block;
   margin-left: 5px;
@@ -1183,6 +1184,8 @@ a[href*="%EC%A0%90%EC%88%98-%EC%A1%B0%EC%A0%88%EC%9A%A9-%ED%8E%98%EC%9D%B4%EC%A7
   font-weight: 700;
   color: #6B6353;
 }
+/* 묶음에 추가 4일 이내 작품이 있을 때의 N: 모양은 위 "메뉴 N 표시" 규칙을 같이 쓰고, 여기서는 간격만 (제목 줄 gap 10px → 6px) */
+.nz-tr-ghead__new { margin-left: -4px; flex-shrink: 0; }
 .nz-tr-ghead__comment {
   font-family: var(--nz-font-hand);
   font-size: 19px;
@@ -1244,6 +1247,10 @@ a[href*="%EC%A0%90%EC%88%98-%EC%A1%B0%EC%A0%88%EC%9A%A9-%ED%8E%98%EC%9D%B4%EC%A7
   opacity: .4;
   object-fit: contain;
 }
+/* 추가된 지 4일 이내 작품: 썸네일 왼쪽 위 모서리에 NEW (2026-05 구현, 07-19 개편 때 빠졌던 것을 복원) */
+.nz-tr-thumb--new { position: relative; overflow: visible; }
+.nz-tr-thumb--new img { border-radius: 9px; } /* overflow를 풀었으므로 둥근 모서리를 사진에 직접 */
+.nz-tr-thumb .nz-tr-new { top: -6px; left: -6px; font-size: 9.5px !important; padding: 2px 6px !important; line-height: 1.3; }
 .nz-tr-row__body { flex: 1; min-width: 0; }
 .nz-tr-row__title {
   font-size: 15px;

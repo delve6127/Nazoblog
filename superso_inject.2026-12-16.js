@@ -535,6 +535,12 @@ function nzCardDate(card) {
       || nzParseDateEl(card.querySelector(NZ_CREATED_DATE_SEL));
 }
 
+// 'YYYY-MM-DD'(봇이 적는 한국 날짜) → 보는 기기의 그날 자정(ms). new Date('2026-12-14')는 UTC 자정으로 읽혀 9시간 밀리므로 직접 조립. 없거나 형식이 틀리면 0
+function nzYmdTs(s) {
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+  return m ? new Date(+m[1], m[2] - 1, +m[3]).getTime() : 0;
+}
+
 // ── 메인 페이지 마스트헤드 (v2): 타이틀 이미지 → 오뮤 태그라인 → 업데이트 → 담백 CTA ──
 var nzMastheadCountText = null;   // 마지막으로 계산한 카운트 문구 (재생성 시 즉시 사용)
 var nzMastheadUpdatedText = null; // 마지막 업데이트 문구
@@ -2849,7 +2855,8 @@ function nzLightboxClose() {
             status: it.status || '',
             img: it.image ? NZ_ASSET_BASE + it.image : '',
             created: i, // JSON은 생성일 오름차순 정렬이라 인덱스가 곧 들어온 순서
-            slug: it.slug || it.id || null
+            slug: it.slug || it.id || null,
+            added: nzYmdTs(it.added) // 봇이 아직 날짜를 안 적었으면 0 → NEW 없음
           };
         });
         trDataCache = { items: items, statusColor: TR_STATUS_COLOR };
@@ -2866,10 +2873,19 @@ function nzLightboxClose() {
       + '</button>';
   }
 
+  // 추가된 지 4일 이내인가 (메뉴 N·다른 NEW와 같은 기준). 카드 NEW와 묶음 제목 N이 같이 씀
+  // '해보고 싶다'는 제외: 메뉴 N(scripts/fetch-to-review.js의 NEW_STATUSES)이 안 켜지는데 목록에만 NEW가 붙으면 안 되므로
+  function isNewItem(item) {
+    return item.status !== '해보고 싶다' && !!item.added && (Date.now() - item.added) / 86400000 <= 4;
+  }
+
   function rowHtml(item) {
+    var isNew = isNewItem(item);
+    var newCls = isNew ? ' nz-tr-thumb--new' : '';
+    var newBadge = isNew ? '<span class="nz-new-badge nz-tr-new">NEW</span>' : '';
     var thumb = item.img
-      ? '<div class="nz-tr-thumb"><img src="' + esc(item.img) + '" alt="" loading="lazy"></div>'
-      : '<div class="nz-tr-thumb nz-tr-thumb--empty"><img src="' + LEMON_SRC + '" alt=""></div>';
+      ? '<div class="nz-tr-thumb' + newCls + '"><img src="' + esc(item.img) + '" alt="" loading="lazy">' + newBadge + '</div>'
+      : '<div class="nz-tr-thumb nz-tr-thumb--empty' + newCls + '"><img src="' + LEMON_SRC + '" alt="">' + newBadge + '</div>';
     return '<div class="nz-tr-row">'
       + thumb
       + '<div class="nz-tr-row__body"><div class="nz-tr-row__title">' + esc(item.title) + '</div>'
@@ -2930,6 +2946,8 @@ function nzLightboxClose() {
         + '<span class="nz-tr-ghead__dot" style="background:' + g.color + '"></span>'
         + '<span class="nz-tr-ghead__name">' + esc(g.st.key) + '</span>'
         + '<span class="nz-tr-ghead__n">' + total + '</span>'
+        // 새 작품은 묶음 맨 끝("더 보기" 안)에 있어 접힌 상태로는 안 보이므로 제목에서 알려 준다
+        + (g.items.some(isNewItem) ? '<span class="nz-tr-ghead__new" title="새로 추가된 작품이 있어요">N</span>' : '')
         + '<span class="nz-tr-ghead__comment">' + esc(g.st.comment) + '</span>'
         + '</div>'
         + '<div class="nz-tr-card collapsed' + (g.st.featured ? ' nz-tr-card--featured' : '') + '">'
@@ -6154,16 +6172,11 @@ function nzLightboxClose() {
 
   // 메뉴 NEW용 최신 노트 게시일·리뷰 예정 추가일: 페이지 로드당 1회. 실패하면 그 NEW만 안 켜진다
   function loadNavNew() {
-    // 'YYYY-MM-DD' → 로컬 자정 (노트 카드의 new Date("December 5, 2026")와 같은 기준), 없거나 형식이 틀리면 0
-    function ymdTs(s) {
-      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
-      return m ? new Date(+m[1], m[2] - 1, +m[3]).getTime() : 0;
-    }
     fetch(NZ_ASSET_BASE + 'data/nav-new.json')
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        navNoteTs = ymdTs(d && d.note);
-        navToReviewTs = ymdTs(d && d.toReview);
+        navNoteTs = nzYmdTs(d && d.note);
+        navToReviewTs = nzYmdTs(d && d.toReview);
         ensureHomeClass();
       })
       .catch(function () {});
