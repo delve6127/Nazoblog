@@ -246,6 +246,9 @@ async function main() {
   const rows = await fetchAllRows();
   console.log(`총 ${rows.length}행 조회 완료`);
 
+  // 메뉴 '리뷰 예정 목록' N용: 손에 들어온 작품만 센다 ('해보고 싶다'·'리뷰 완료'·빈 상태 제외)
+  const NEW_STATUSES = ['리뷰 작성 중', '플레이 완료', '플레이중', '보유중', '구입 완료'];
+  let newest = null;
   const items = [];
   for (const row of rows) {
     const rowId = row.id.replace(/-/g, '');
@@ -254,6 +257,7 @@ async function main() {
     const name = getTitle(props['나조토키 제목']);
     const maker = getMultiSelect(props['제작사']);
     const status = getSelect(props['상태']);
+    if (NEW_STATUSES.includes(status) && (!newest || row.created_time > newest)) newest = row.created_time;
 
     let image = null;
     const fileInfo = getFirstFile(props['사진']);
@@ -288,7 +292,8 @@ async function main() {
 
   // 메뉴 NEW 날짜(data/nav-new.json)는 덤: 무슨 일이 있어도 위 동기화의 성공을 깨지 않게 require까지 감싼다
   try {
-    await require('./nav-new').updateNavNew();
+    const nav = require('./nav-new');
+    await nav.updateNavNew({ toReview: nav.kstDate(newest) });
   } catch (err) {
     console.error(`  경고: nav-new 실행 실패 — ${err.message}`);
   }
