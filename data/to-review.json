@@ -927,7 +927,8 @@
       "maker": "コウタミ",
       "status": "보유중",
       "image": "data/images/436d25cb2dd481069369ff068749d3b9.jpg",
-      "slug": "436d25cb2dd481069369ff068749d3b9"
+      "slug": "436d25cb2dd481069369ff068749d3b9",
+      "added": "2026-12-14"
     },
     {
       "id": "436d25cb2dd4810baad0d138609b46d4",
@@ -935,7 +936,8 @@
       "maker": "コウタミ",
       "status": "보유중",
       "image": "data/images/436d25cb2dd4810baad0d138609b46d4.jpg",
-      "slug": "436d25cb2dd4810baad0d138609b46d4"
+      "slug": "436d25cb2dd4810baad0d138609b46d4",
+      "added": "2026-12-14"
     }
   ]
 }

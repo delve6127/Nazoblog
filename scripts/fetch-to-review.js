@@ -242,6 +242,14 @@ async function main() {
     console.log('slug-map.json 없음 — 행 ID를 슬러그로 사용');
   }
 
+  // nav-new는 덤: 못 불러와도 추가일(added)·메뉴 N만 빠지고 목록 동기화는 그대로 돈다
+  let nav = null;
+  try {
+    nav = require('./nav-new');
+  } catch (err) {
+    console.error(`  경고: nav-new 불러오기 실패 — 추가일 없이 진행 (${err.message})`);
+  }
+
   console.log('Notion DB 조회 중...');
   const rows = await fetchAllRows();
   console.log(`총 ${rows.length}행 조회 완료`);
@@ -270,7 +278,8 @@ async function main() {
       }
     }
 
-    items.push({ id: rowId, name, maker, status, image, slug: slugMap[rowId] || rowId });
+    // added(한국 날짜)는 목록 썸네일 NEW용. created_time은 안 바뀌므로 매번 같은 값이라 빈 커밋이 생기지 않음
+    items.push({ id: rowId, name, maker, status, image, slug: slugMap[rowId] || rowId, added: nav ? nav.kstDate(row.created_time) : null });
   }
 
   // DB에서 삭제된 행의 이미지 정리
@@ -290,12 +299,13 @@ async function main() {
   fs.writeFileSync(JSON_PATH, JSON.stringify(output, null, 2) + '\n');
   console.log(`완료: data/to-review.json (${items.length}건)`);
 
-  // 메뉴 NEW 날짜(data/nav-new.json)는 덤: 무슨 일이 있어도 위 동기화의 성공을 깨지 않게 require까지 감싼다
-  try {
-    const nav = require('./nav-new');
-    await nav.updateNavNew({ toReview: nav.kstDate(newest) });
-  } catch (err) {
-    console.error(`  경고: nav-new 실행 실패 — ${err.message}`);
+  // 메뉴 NEW 날짜(data/nav-new.json)는 덤: 무슨 일이 있어도 위 동기화의 성공을 깨지 않게 감싼다
+  if (nav) {
+    try {
+      await nav.updateNavNew({ toReview: nav.kstDate(newest) });
+    } catch (err) {
+      console.error(`  경고: nav-new 실행 실패 — ${err.message}`);
+    }
   }
 }
 
