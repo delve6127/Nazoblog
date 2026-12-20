@@ -1,11 +1,11 @@
 {
-  "count": 117,
+  "count": 116,
   "items": [
     {
       "id": "32cd25cb2dd4803eb8a9ebc9c9e5b77b",
       "name": "REDBOOK 2025 -TREASURE-",
       "maker": "Tumbleweed",
-      "status": "보유중",
+      "status": "플레이중",
       "image": "data/images/32cd25cb2dd4803eb8a9ebc9c9e5b77b.jpg",
       "slug": "redbook-2025-treasure",
       "added": "2026-03-23"
@@ -656,15 +656,6 @@
       "status": "보유중",
       "image": "data/images/41ed25cb2dd48015825bf664c27c7a91.jpeg",
       "slug": "41ed25cb2dd48015825bf664c27c7a91",
-      "added": "2026-11-21"
-    },
-    {
-      "id": "41ed25cb2dd480de972de4f45814f727",
-      "name": "バナナといったらネズミ？",
-      "maker": "ねずみの巣",
-      "status": "보유중",
-      "image": "data/images/41ed25cb2dd480de972de4f45814f727.jpeg",
-      "slug": "41ed25cb2dd480de972de4f45814f727",
       "added": "2026-11-21"
     },
     {
