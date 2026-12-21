@@ -1,5 +1,5 @@
 {
-  "count": 124,
+  "count": 125,
   "items": [
     {
       "id": "32cd25cb2dd4803eb8a9ebc9c9e5b77b",
@@ -1115,6 +1115,15 @@
       "status": "구입 완료",
       "image": "data/images/43dd25cb2dd48015a76dd23b1bb49391.png",
       "slug": "43dd25cb2dd48015a76dd23b1bb49391",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "43dd25cb2dd4800da5b2ec2f1cb8c2bf",
+      "name": "三つの密室の作り方",
+      "maker": "Far&Near",
+      "status": "구입 완료",
+      "image": "data/images/43dd25cb2dd4800da5b2ec2f1cb8c2bf.jpg",
+      "slug": "43dd25cb2dd4800da5b2ec2f1cb8c2bf",
       "added": "2026-12-21"
     }
   ]
