@@ -1,5 +1,5 @@
 {
-  "count": 116,
+  "count": 124,
   "items": [
     {
       "id": "32cd25cb2dd4803eb8a9ebc9c9e5b77b",
@@ -365,7 +365,7 @@
       "id": "399d25cb2dd480848f69dae162215f9b",
       "name": "CIRCLE",
       "maker": "MICHI",
-      "status": "플레이 완료",
+      "status": "리뷰 작성 중",
       "image": "data/images/399d25cb2dd480848f69dae162215f9b.jpeg",
       "slug": "circle",
       "added": "2026-07-11"
@@ -584,33 +584,6 @@
       "status": "보유중",
       "image": "data/images/410d25cb2dd48048a10cde943bad0496.jpg",
       "slug": "410d25cb2dd48048a10cde943bad0496",
-      "added": "2026-11-07"
-    },
-    {
-      "id": "410d25cb2dd480d2910cc03b2fbb59c4",
-      "name": "最初からクライマックス謎解き",
-      "maker": "NAZO×NAZO劇団",
-      "status": "리뷰 완료",
-      "image": "data/images/410d25cb2dd480d2910cc03b2fbb59c4.png",
-      "slug": "410d25cb2dd480d2910cc03b2fbb59c4",
-      "added": "2026-11-07"
-    },
-    {
-      "id": "410d25cb2dd4800b9be6e341bb6cc87b",
-      "name": "最初からクライマックス謎解き-comic-",
-      "maker": "NAZO×NAZO劇団",
-      "status": "리뷰 작성 중",
-      "image": "data/images/410d25cb2dd4800b9be6e341bb6cc87b.png",
-      "slug": "410d25cb2dd4800b9be6e341bb6cc87b",
-      "added": "2026-11-07"
-    },
-    {
-      "id": "410d25cb2dd48003ba4fd83d7934b9c0",
-      "name": "最初からクライマックス謎解き-Dead-",
-      "maker": "NAZO×NAZO劇団",
-      "status": "리뷰 완료",
-      "image": "data/images/410d25cb2dd48003ba4fd83d7934b9c0.png",
-      "slug": "410d25cb2dd48003ba4fd83d7934b9c0",
       "added": "2026-11-07"
     },
     {
@@ -995,7 +968,7 @@
       "id": "434d25cb2dd48067a300fb3603a0d82a",
       "name": "LAPLACE GAME",
       "maker": "タカラッシュ",
-      "status": "구입 완료",
+      "status": "보유중",
       "image": "data/images/434d25cb2dd48067a300fb3603a0d82a.jpeg",
       "slug": "434d25cb2dd48067a300fb3603a0d82a",
       "added": "2026-12-13"
@@ -1004,7 +977,7 @@
       "id": "434d25cb2dd480b98649d0976d40b7eb",
       "name": "KARIUDO vol.1 CHIMAIRA",
       "maker": "タカラッシュ",
-      "status": "구입 완료",
+      "status": "보유중",
       "image": "data/images/434d25cb2dd480b98649d0976d40b7eb.jpeg",
       "slug": "434d25cb2dd480b98649d0976d40b7eb",
       "added": "2026-12-13"
@@ -1013,7 +986,7 @@
       "id": "434d25cb2dd48052a149ff235523ebd5",
       "name": "KARIUDO vol.2 MEDUSA",
       "maker": "タカラッシュ",
-      "status": "구입 완료",
+      "status": "보유중",
       "image": "data/images/434d25cb2dd48052a149ff235523ebd5.png",
       "slug": "434d25cb2dd48052a149ff235523ebd5",
       "added": "2026-12-13"
@@ -1022,7 +995,7 @@
       "id": "434d25cb2dd480e194a3daf875d48030",
       "name": "KARIUDO vol.3 KRAKEN",
       "maker": "タカラッシュ",
-      "status": "구입 완료",
+      "status": "보유중",
       "image": "data/images/434d25cb2dd480e194a3daf875d48030.png",
       "slug": "434d25cb2dd480e194a3daf875d48030",
       "added": "2026-12-13"
@@ -1044,6 +1017,105 @@
       "image": "data/images/436d25cb2dd4810baad0d138609b46d4.jpg",
       "slug": "436d25cb2dd4810baad0d138609b46d4",
       "added": "2026-12-14"
+    },
+    {
+      "id": "43dd25cb2dd48006ac39f0ffeb58e362",
+      "name": "ぱすてるーむ",
+      "maker": "XEOXY",
+      "status": "구입 완료",
+      "image": "data/images/43dd25cb2dd48006ac39f0ffeb58e362.png",
+      "slug": "43dd25cb2dd48006ac39f0ffeb58e362",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "43dd25cb2dd48081beabe5d8f47a30f3",
+      "name": "OXA",
+      "maker": "AnotherVision",
+      "status": "구입 완료",
+      "image": "data/images/43dd25cb2dd48081beabe5d8f47a30f3.png",
+      "slug": "43dd25cb2dd48081beabe5d8f47a30f3",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "43dd25cb2dd4800ab8f9f683f6e7c06e",
+      "name": "RIDDLEFUL",
+      "maker": "あまつパイセン",
+      "status": "구입 완료",
+      "image": "data/images/43dd25cb2dd4800ab8f9f683f6e7c06e.png",
+      "slug": "43dd25cb2dd4800ab8f9f683f6e7c06e",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "43dd25cb2dd480f889a0cd41230e5136",
+      "name": "あああ あああ あああ",
+      "maker": "ああああああああ",
+      "status": "구입 완료",
+      "image": "data/images/43dd25cb2dd480f889a0cd41230e5136.png",
+      "slug": "43dd25cb2dd480f889a0cd41230e5136",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "43dd25cb2dd480469d46dd1fef6ae7b0",
+      "name": "ああああ ああ ああああ",
+      "maker": "ああああああああ",
+      "status": "구입 완료",
+      "image": "data/images/43dd25cb2dd480469d46dd1fef6ae7b0.png",
+      "slug": "43dd25cb2dd480469d46dd1fef6ae7b0",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "43dd25cb2dd480b4b671c6dec0700f83",
+      "name": "あああ あああああ ああああああ",
+      "maker": "ああああああああ",
+      "status": "구입 완료",
+      "image": "data/images/43dd25cb2dd480b4b671c6dec0700f83.png",
+      "slug": "43dd25cb2dd480b4b671c6dec0700f83",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "43dd25cb2dd480b9b1ffdd7c9e0e19ad",
+      "name": "あああああああ",
+      "maker": "ああああああああ",
+      "status": "구입 완료",
+      "image": "data/images/43dd25cb2dd480b9b1ffdd7c9e0e19ad.png",
+      "slug": "43dd25cb2dd480b9b1ffdd7c9e0e19ad",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "43dd25cb2dd48086ab34d5b88420f2e2",
+      "name": "World Hitchhiker",
+      "maker": "Calette",
+      "status": "구입 완료",
+      "image": "data/images/43dd25cb2dd48086ab34d5b88420f2e2.jpeg",
+      "slug": "43dd25cb2dd48086ab34d5b88420f2e2",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "43dd25cb2dd4801085a8e8bfb0be107e",
+      "name": "OPEN",
+      "maker": "ねずみの巣",
+      "status": "구입 완료",
+      "image": "data/images/43dd25cb2dd4801085a8e8bfb0be107e.webp",
+      "slug": "43dd25cb2dd4801085a8e8bfb0be107e",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "43dd25cb2dd48006891ed050038e6f63",
+      "name": "ヒラメキシークワーズ",
+      "maker": "CrazyLemon",
+      "status": "구입 완료",
+      "image": "data/images/43dd25cb2dd48006891ed050038e6f63.png",
+      "slug": "43dd25cb2dd48006891ed050038e6f63",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "43dd25cb2dd48015a76dd23b1bb49391",
+      "name": "CMY",
+      "maker": "CrazyLemon",
+      "status": "구입 완료",
+      "image": "data/images/43dd25cb2dd48015a76dd23b1bb49391.png",
+      "slug": "43dd25cb2dd48015a76dd23b1bb49391",
+      "added": "2026-12-21"
     }
   ]
 }
