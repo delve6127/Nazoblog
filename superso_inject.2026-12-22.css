@@ -2275,6 +2275,9 @@ a.nz2-chip--link:hover { color: var(--nz-ink) !important; }
     width: 100vw;
     margin-left: calc(50% - 50vw);
   }
+  /* 100vw는 세로 스크롤 막대 폭까지 세므로, 막대가 늘 보이는 PC에서 홈이 그만큼 옆으로 밀렸다 → 넘친 폭만 잘라 냄.
+     hidden이 아니라 clip: 세로 스크롤·sticky에 영향 없음 (2026-12-22) */
+  .nz-home .super-content { overflow-x: clip; }
 
   /* Super 컨테이너 폭 해제 (메인만) */
   .nz-home .super-content,
@@ -3456,6 +3459,23 @@ a.nz4-nav-card:hover { border-color: #C9BE9F; }
   }
   .super-content.parent-page__darakbang-note .nz-dn-date {
     font-size: 13px;
+  }
+  /* 머리글 한 줄: 태그·날짜·목록 버튼 글자가 두 줄로 끊기지 않게. 자리가 모자라면 버튼이 통째로 다음 줄 왼쪽으로 (2026-12-22)
+     오른쪽 끝 정렬은 버튼의 margin-left 대신 날짜의 margin-right가 맡는다 (줄이 바뀌었을 때 버튼만 오른쪽에 뜨지 않게) */
+  .super-content.parent-page__darakbang-note .nz-dn-head {
+    flex-wrap: wrap;
+    gap: 8px 6px;
+  }
+  .super-content.parent-page__darakbang-note .nz-dn-badge,
+  .super-content.parent-page__darakbang-note .nz-dn-date,
+  .super-content.parent-page__darakbang-note .nz-dn-listbtn {
+    white-space: nowrap;
+  }
+  .super-content.parent-page__darakbang-note .nz-dn-date {
+    margin-right: auto;
+  }
+  .super-content.parent-page__darakbang-note .nz-dn-date + .nz-dn-listbtn {
+    margin-left: 0;
   }
   .super-content.page__nazo-pick .nz-dn-listbtn,
   .super-content.parent-page__darakbang-note .nz-dn-listbtn {
