@@ -5032,7 +5032,15 @@ function nzLightboxClose() {
   /* ---------- 화면 (시안 template.html의 구성을 옮김. 클래스는 nz-pk- 접두어, 데이터는 전부 textContent) ---------- */
   var SITE = '/nazotoki-reviews/';
   var LEMON = NZ_ASSET_BASE + 'assets/lemon.png';
-  var HEAD = 3, MORE = 3;
+  var HEAD = 3, MORE = 5;     // 처음 3편, "더 보기"를 누를 때마다 5편씩 (2026-12-23 몬빵 결정)
+  var RANK_MIN = 6;           // 조건에 맞는 작품이 적어도 가까운 순서로 이만큼은 보여 준다
+  // 조건을 하나까지만, 크게는 아니게 벗어난 작품 = "거의 맞는" 작품
+  function isNear(x) { return x.misses <= 1 && !x.far.time && !x.far.budget; }
+  // 추천순 목록: 앞 6편은 시리즈마다 한 편씩, 그 뒤에 나머지 "거의 맞는" 작품을 같은 시리즈까지 전부 점수 순으로 잇는다
+  function rankList(res) {
+    var head = res.picks.slice(0, RANK_MIN);
+    return head.concat(res.scored.filter(function (x) { return isNear(x) && head.indexOf(x) < 0; }));
+  }
   // 가안(몬빵 확인 전): 데이터를 못 받았을 때의 안내
   var FAIL_TEXT = '리뷰 데이터를 불러오지 못했어요. 잠시 뒤에 새로 고침해 주세요.';
   var DICE = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="5.2" cy="5.2" r="1.15" fill="currentColor"/><circle cx="8" cy="8" r="1.15" fill="currentColor"/><circle cx="10.8" cy="10.8" r="1.15" fill="currentColor"/></svg>';
@@ -5098,7 +5106,7 @@ function nzLightboxClose() {
 
   function start(root, D) {
     var q = function (s) { return root.querySelector(s); };
-    var state = { step: 0, ans: {}, editing: false, more: false, mode: 'rank', drawn: [] };
+    var state = { step: 0, ans: {}, editing: false, more: 0, mode: 'rank', drawn: [] };
     var last = null; // 마지막으로 계산한 추천 결과
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var quizEl = q('.nz-pk-quiz'), resultEl = q('.nz-pk-result'), shuffleEl = q('.nz-pk-shuffle');
@@ -5273,17 +5281,18 @@ function nzLightboxClose() {
         redrawBtn.disabled = redrawTop.disabled = pool.list.length <= 3;
         moreBtn.hidden = true;
       } else {
-        last.picks.slice(0, HEAD + (state.more ? MORE : 0)).forEach(function (x, i) { picksEl.appendChild(card(x, i)); });
+        var list = rankList(last), shown = HEAD + state.more * MORE;
+        list.slice(0, shown).forEach(function (x, i) { picksEl.appendChild(card(x, i)); });
         // 편수는 조건을 하나까지만, 크게는 아니게 벗어난 작품만 센다(랜덤순의 "거의 맞는"과 같은 기준). 둘 이상 벗어난 작품까지 세면 "거의 맞는"이 과장이 된다
         // 순서는 조건 맞춤 + 평가라서 "평가가 높은 순서"라고만 쓰면 등급 딱지가 뒤집혀 보이는 카드와 어긋난다 → "잘 맞고 평가가 높은 순서"
         var exact = function (x) { return !x.misses; };
-        var near = last.scored.filter(function (x) { return x.misses <= 1 && !x.far.time && !x.far.budget; }).length;
+        var near = last.scored.filter(isNear).length;
         noteEl.textContent = !last.picks.some(exact) ? '조건에 다 맞는 작품이 없어서, 가장 가까운 순서로 보여 드려요.'
           : near < 3 ? '조건에 맞는 작품이 적어서, 가장 가까운 순서로 보여 드려요.'
           : '조건에 ' + (last.scored.every(exact) ? '다' : '거의') + ' 맞는 ' + near + '편 중 잘 맞고 평가가 높은 순서예요.';
-        var rest = Math.min(MORE, last.picks.length - HEAD);
-        moreBtn.hidden = state.more || rest <= 0;
-        q('.nz-pk-more__label').textContent = '다른 후보 ' + rest + '개 더 보기';
+        var left = list.length - shown, next = Math.min(MORE, left);
+        moreBtn.hidden = left <= 0;
+        q('.nz-pk-more__label').textContent = '다른 후보 ' + next + '개 더 보기' + (left > next ? ' (' + left + '편 남음)' : '');
         redrawBtn.hidden = redrawTop.hidden = true;
       }
       if (animate && !reduce) Array.prototype.forEach.call(picksEl.children, function (c, i) {
@@ -5291,7 +5300,7 @@ function nzLightboxClose() {
       });
     }
     function showResult(first) {
-      state.more = false; state.drawn = [];
+      state.more = 0; state.drawn = [];
       quizEl.hidden = true;
       function reveal() {
         shuffleTimer = null;
@@ -5309,7 +5318,7 @@ function nzLightboxClose() {
       b.addEventListener('click', function () {
         var mode = b.getAttribute('data-mode');
         if (state.mode === mode) return;
-        state.mode = mode; state.more = false; renderResult(true);
+        state.mode = mode; state.more = 0; renderResult(true);
       });
     });
     function redraw(btn) {
@@ -5325,10 +5334,10 @@ function nzLightboxClose() {
       var top = modesEl.getBoundingClientRect().top - navOffset();
       if (top < 0) window.scrollTo(0, window.pageYOffset + top - 12);
     });
-    moreBtn.addEventListener('click', function () { state.more = true; renderResult(false); });
+    moreBtn.addEventListener('click', function () { state.more += 1; renderResult(false); });
     q('.nz-pk-buy').addEventListener('click', function () { track('pick-buy'); });
     q('.nz-pk-again').addEventListener('click', function () {
-      state = { step: 0, ans: {}, editing: false, more: false, mode: 'rank', drawn: [] };
+      state = { step: 0, ans: {}, editing: false, more: 0, mode: 'rank', drawn: [] };
       showQuestion(); qTitle.focus({ preventScroll: true });
     });
 
