@@ -1,11 +1,11 @@
 {
-  "count": 125,
+  "count": 124,
   "items": [
     {
       "id": "32cd25cb2dd4803eb8a9ebc9c9e5b77b",
       "name": "REDBOOK 2025 -TREASURE-",
       "maker": "Tumbleweed",
-      "status": "플레이중",
+      "status": "플레이 완료",
       "image": "data/images/32cd25cb2dd4803eb8a9ebc9c9e5b77b.jpg",
       "slug": "redbook-2025-treasure",
       "added": "2026-03-23"
@@ -1109,19 +1109,10 @@
       "added": "2026-12-21"
     },
     {
-      "id": "441d25cb2dd4805d9a41dafb87d152d5",
-      "name": "ねことカレンダーと24の謎 (26.12 花 추정)",
-      "maker": "SCRAP - Mystery For You",
-      "status": "리뷰 작성 중",
-      "image": "data/images/441d25cb2dd4805d9a41dafb87d152d5.jpg",
-      "slug": "441d25cb2dd4805d9a41dafb87d152d5",
-      "added": "2026-12-26"
-    },
-    {
       "id": "442d25cb2dd480888e31f8d59727e6d1",
       "name": "ひらめけ！　十二支争奪再戦！ (26.12 月 추정)",
       "maker": "SCRAP - Mystery For You",
-      "status": "플레이 완료",
+      "status": "리뷰 작성 중",
       "image": "data/images/442d25cb2dd480888e31f8d59727e6d1.jpg",
       "slug": "442d25cb2dd480888e31f8d59727e6d1",
       "added": "2026-12-26"
