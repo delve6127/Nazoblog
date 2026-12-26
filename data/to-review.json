@@ -641,15 +641,6 @@
       "added": "2026-11-21"
     },
     {
-      "id": "41ed25cb2dd480b787add99311c843e3",
-      "name": "INTO THE TWIN TOWER",
-      "maker": "Tumbleweed",
-      "status": "리뷰 작성 중",
-      "image": "data/images/41ed25cb2dd480b787add99311c843e3.jpeg",
-      "slug": "41ed25cb2dd480b787add99311c843e3",
-      "added": "2026-11-21"
-    },
-    {
       "id": "41ed25cb2dd4804f9246f514e2a71fc7",
       "name": "それでは、最終解答を提出してください。",
       "maker": "リドラ, ねずみの巣",
@@ -1121,9 +1112,18 @@
       "id": "441d25cb2dd4805d9a41dafb87d152d5",
       "name": "ねことカレンダーと24の謎 (26.12 花 추정)",
       "maker": "SCRAP - Mystery For You",
-      "status": "플레이 완료",
+      "status": "리뷰 작성 중",
       "image": "data/images/441d25cb2dd4805d9a41dafb87d152d5.jpg",
       "slug": "441d25cb2dd4805d9a41dafb87d152d5",
+      "added": "2026-12-26"
+    },
+    {
+      "id": "442d25cb2dd480888e31f8d59727e6d1",
+      "name": "ひらめけ！　十二支争奪再戦！ (26.12 月 추정)",
+      "maker": "SCRAP - Mystery For You",
+      "status": "플레이 완료",
+      "image": "data/images/442d25cb2dd480888e31f8d59727e6d1.jpg",
+      "slug": "442d25cb2dd480888e31f8d59727e6d1",
       "added": "2026-12-26"
     }
   ]
