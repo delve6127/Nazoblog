@@ -1,5 +1,5 @@
 {
-  "count": 127,
+  "count": 125,
   "items": [
     {
       "id": "32cd25cb2dd4803eb8a9ebc9c9e5b77b",
@@ -362,15 +362,6 @@
       "added": "2026-07-11"
     },
     {
-      "id": "399d25cb2dd480848f69dae162215f9b",
-      "name": "CIRCLE",
-      "maker": "MICHI",
-      "status": "리뷰 작성 중",
-      "image": "data/images/399d25cb2dd480848f69dae162215f9b.jpeg",
-      "slug": "circle",
-      "added": "2026-07-11"
-    },
-    {
       "id": "39dd25cb2dd48055ae33ce9d2b1f6d12",
       "name": "ORBIT",
       "maker": "ナゾトキアドベンチャー",
@@ -653,7 +644,7 @@
       "id": "41ed25cb2dd480b787add99311c843e3",
       "name": "INTO THE TWIN TOWER",
       "maker": "Tumbleweed",
-      "status": "플레이 완료",
+      "status": "리뷰 작성 중",
       "image": "data/images/41ed25cb2dd480b787add99311c843e3.jpeg",
       "slug": "41ed25cb2dd480b787add99311c843e3",
       "added": "2026-11-21"
@@ -1125,15 +1116,6 @@
       "image": "data/images/43dd25cb2dd4800da5b2ec2f1cb8c2bf.jpg",
       "slug": "43dd25cb2dd4800da5b2ec2f1cb8c2bf",
       "added": "2026-12-21"
-    },
-    {
-      "id": "441d25cb2dd480edb98fd3b0a2788e99",
-      "name": "財布を拾うと頭の中に天使と悪魔が出てくることってありますよね (26.12 雪)",
-      "maker": "SCRAP - Mystery For You",
-      "status": "플레이 완료",
-      "image": "data/images/441d25cb2dd480edb98fd3b0a2788e99.jpg",
-      "slug": "441d25cb2dd480edb98fd3b0a2788e99",
-      "added": "2026-12-26"
     },
     {
       "id": "441d25cb2dd4805d9a41dafb87d152d5",
