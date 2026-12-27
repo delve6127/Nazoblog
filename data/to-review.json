@@ -5,7 +5,7 @@
       "id": "32cd25cb2dd4803eb8a9ebc9c9e5b77b",
       "name": "REDBOOK 2025 -TREASURE-",
       "maker": "Tumbleweed",
-      "status": "플레이 완료",
+      "status": "리뷰 작성 중",
       "image": "data/images/32cd25cb2dd4803eb8a9ebc9c9e5b77b.jpg",
       "slug": "redbook-2025-treasure",
       "added": "2026-03-23"
@@ -392,7 +392,7 @@
       "id": "3a5d25cb2dd480a99531ce23770f9391",
       "name": "ジョジョの奇妙な悪夢からの脱出 謎付きクリアファイルセット",
       "maker": "SCRAP",
-      "status": "보유중",
+      "status": "플레이 완료",
       "image": "data/images/3a5d25cb2dd480a99531ce23770f9391.jpeg",
       "slug": "ジョジョの奇妙な悪夢からの脱出-謎付きクリアファイルセット",
       "added": "2026-07-22"
@@ -725,7 +725,7 @@
       "id": "41ed25cb2dd480e1bf43e0b526539558",
       "name": "OBENTO",
       "maker": "NazoLock",
-      "status": "보유중",
+      "status": "플레이 완료",
       "image": "data/images/41ed25cb2dd480e1bf43e0b526539558.png",
       "slug": "41ed25cb2dd480e1bf43e0b526539558",
       "added": "2026-11-21"
@@ -734,7 +734,7 @@
       "id": "41ed25cb2dd48018978eff80d0efad93",
       "name": "Sandwich",
       "maker": "NazoLock",
-      "status": "보유중",
+      "status": "플레이 완료",
       "image": "data/images/41ed25cb2dd48018978eff80d0efad93.png",
       "slug": "41ed25cb2dd48018978eff80d0efad93",
       "added": "2026-11-21"
@@ -1109,13 +1109,13 @@
       "added": "2026-12-21"
     },
     {
-      "id": "442d25cb2dd480888e31f8d59727e6d1",
-      "name": "ひらめけ！　十二支争奪再戦！ (26.12 月 추정)",
-      "maker": "SCRAP - Mystery For You",
-      "status": "리뷰 작성 중",
-      "image": "data/images/442d25cb2dd480888e31f8d59727e6d1.jpg",
-      "slug": "442d25cb2dd480888e31f8d59727e6d1",
-      "added": "2026-12-26"
+      "id": "443d25cb2dd480cfa1ade7d1e7b4e8c7",
+      "name": "進撃の巨人 謎箱",
+      "maker": "SCRAP",
+      "status": "플레이 완료",
+      "image": "data/images/443d25cb2dd480cfa1ade7d1e7b4e8c7.jpg",
+      "slug": "443d25cb2dd480cfa1ade7d1e7b4e8c7",
+      "added": "2026-12-27"
     }
   ]
 }
