@@ -1,15 +1,6 @@
 {
-  "count": 124,
+  "count": 121,
   "items": [
-    {
-      "id": "32cd25cb2dd4803eb8a9ebc9c9e5b77b",
-      "name": "REDBOOK 2025 -TREASURE-",
-      "maker": "Tumbleweed",
-      "status": "리뷰 작성 중",
-      "image": "data/images/32cd25cb2dd4803eb8a9ebc9c9e5b77b.jpg",
-      "slug": "redbook-2025-treasure",
-      "added": "2026-03-23"
-    },
     {
       "id": "32cd25cb2dd4803eb376d4eb15ad78e9",
       "name": "Xワード",
@@ -722,24 +713,6 @@
       "added": "2026-11-21"
     },
     {
-      "id": "41ed25cb2dd480e1bf43e0b526539558",
-      "name": "OBENTO",
-      "maker": "NazoLock",
-      "status": "플레이 완료",
-      "image": "data/images/41ed25cb2dd480e1bf43e0b526539558.png",
-      "slug": "41ed25cb2dd480e1bf43e0b526539558",
-      "added": "2026-11-21"
-    },
-    {
-      "id": "41ed25cb2dd48018978eff80d0efad93",
-      "name": "Sandwich",
-      "maker": "NazoLock",
-      "status": "플레이 완료",
-      "image": "data/images/41ed25cb2dd48018978eff80d0efad93.png",
-      "slug": "41ed25cb2dd48018978eff80d0efad93",
-      "added": "2026-11-21"
-    },
-    {
       "id": "41ed25cb2dd480949939ece5b04b1611",
       "name": "Record 謎付きクリアファイル（クラシック編）",
       "maker": "AnotherVision",
@@ -1112,7 +1085,7 @@
       "id": "443d25cb2dd480cfa1ade7d1e7b4e8c7",
       "name": "進撃の巨人 謎箱",
       "maker": "SCRAP",
-      "status": "플레이 완료",
+      "status": "리뷰 작성 중",
       "image": "data/images/443d25cb2dd480cfa1ade7d1e7b4e8c7.jpg",
       "slug": "443d25cb2dd480cfa1ade7d1e7b4e8c7",
       "added": "2026-12-27"
