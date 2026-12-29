@@ -1,5 +1,5 @@
 {
-  "count": 121,
+  "count": 119,
   "items": [
     {
       "id": "32cd25cb2dd4803eb376d4eb15ad78e9",
@@ -378,15 +378,6 @@
       "image": "data/images/3a2d25cb2dd480c0812ad22ff10cbeb9.jpeg",
       "slug": "ソードアートオンライン-浮遊城アインクラッド第72層からの脱出-持ち帰り謎",
       "added": "2026-07-19"
-    },
-    {
-      "id": "3a5d25cb2dd480a99531ce23770f9391",
-      "name": "ジョジョの奇妙な悪夢からの脱出 謎付きクリアファイルセット",
-      "maker": "SCRAP",
-      "status": "플레이 완료",
-      "image": "data/images/3a5d25cb2dd480a99531ce23770f9391.jpeg",
-      "slug": "ジョジョの奇妙な悪夢からの脱出-謎付きクリアファイルセット",
-      "added": "2026-07-22"
     },
     {
       "id": "3ddd25cb2dd480d49a6ff2ad01d9b807",
@@ -1080,15 +1071,6 @@
       "image": "data/images/43dd25cb2dd4800da5b2ec2f1cb8c2bf.jpg",
       "slug": "43dd25cb2dd4800da5b2ec2f1cb8c2bf",
       "added": "2026-12-21"
-    },
-    {
-      "id": "443d25cb2dd480cfa1ade7d1e7b4e8c7",
-      "name": "進撃の巨人 謎箱",
-      "maker": "SCRAP",
-      "status": "리뷰 작성 중",
-      "image": "data/images/443d25cb2dd480cfa1ade7d1e7b4e8c7.jpg",
-      "slug": "443d25cb2dd480cfa1ade7d1e7b4e8c7",
-      "added": "2026-12-27"
     }
   ]
 }
