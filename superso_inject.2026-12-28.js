@@ -570,6 +570,16 @@ function nzCardDate(card) {
       || nzParseDateEl(card.querySelector(NZ_CREATED_DATE_SEL));
 }
 
+// 홈의 노트 상자나 노트 목록이 읽은 최신 게시일을 메뉴 N에도 바로 알린다.
+// 봇(data/nav-new.json)은 6시간마다라 그 전에 올린 글은 메뉴 N이 늦게 켜졌다 (2026-12-31)
+function nzNoteSeen(ts) {
+  if (!(ts > 0)) return;
+  try {
+    if (ts > (+sessionStorage.getItem('nz_note_ts') || 0)) sessionStorage.setItem('nz_note_ts', String(ts));
+  } catch (e) {}
+  if (window.nzNavNoteSeen) window.nzNavNoteSeen(ts);
+}
+
 // 'YYYY-MM-DD'(봇이 적는 한국 날짜) → 보는 기기의 그날 자정(ms). new Date('2026-12-14')는 UTC 자정으로 읽혀 9시간 밀리므로 직접 조립. 없거나 형식이 틀리면 0
 function nzYmdTs(s) {
   var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
@@ -2058,7 +2068,7 @@ function nzLightboxClose() {
     if (notesFetched) return;
     notesFetched = true;
     // 노트 목록 페이지 HTML(약 200KB)을 홈마다 받지 않도록 세션 동안 결과만 보관 (노트 목록 썸네일과 같은 방식)
-    var NOTES_KEY = 'nz_home_notes_v1';
+    var NOTES_KEY = 'nz_home_notes_v2'; // v2: 날짜까지 보고 정렬 (2026-12-31)
     var cached = null;
     try { cached = JSON.parse(sessionStorage.getItem(NOTES_KEY)); } catch (e) {}
     if (Array.isArray(cached)) { renderNotes(cached); return; }
@@ -2083,10 +2093,12 @@ function nzLightboxClose() {
           if (category === '공개') category = '';
           var dateText = '';
           var isNew = false;
+          var ts = 0;
           var dateCell = tr.querySelector('td.date, .date');
           if (dateCell) {
             var parsed = new Date(dateCell.textContent.trim());
             if (!isNaN(parsed.getTime())) {
+              ts = parsed.getTime();
               dateText = parsed.getFullYear() + '.' + ('0' + (parsed.getMonth() + 1)).slice(-2);
               isNew = (Date.now() - parsed.getTime()) / 86400000 <= 4; // 리뷰와 동일 기준
             }
@@ -2095,12 +2107,12 @@ function nzLightboxClose() {
             title: title,
             href: link.getAttribute('href'),
             meta: [dateText, category].filter(Boolean).join(' · '),
-            sortKey: dateText || '',
+            ts: ts,
             isNew: isNew
           });
         });
-        // 최신순 상위 3개
-        items.sort(function (a, b) { return b.sortKey.localeCompare(a.sortKey); });
+        // 최신순 상위 3개 (화면엔 연·월만 나오지만 정렬은 날짜까지: 같은 달 글끼리 순서가 뒤집혔었다)
+        items.sort(function (a, b) { return b.ts - a.ts; });
         items = items.slice(0, 3);
         try { sessionStorage.setItem(NOTES_KEY, JSON.stringify(items)); } catch (e) {}
         renderNotes(items);
@@ -2110,6 +2122,7 @@ function nzLightboxClose() {
 
   function renderNotes(items) {
     notesItems = items;
+    if (items[0]) nzNoteSeen(items[0].ts);
     var targets = document.querySelectorAll('.nz2-notes-target');
     if (!targets.length) return;
     var emptyHtml =
@@ -2800,6 +2813,7 @@ function nzLightboxClose() {
     if (items === null) return;
     var article = document.querySelector('article.notion-root');
     if (!article) return;
+    if (items[0]) nzNoteSeen(items[0].ts);
     var wrap = buildWrap(items);
     article.insertBefore(wrap, article.firstChild);
     wrap.querySelectorAll('.nz-dl-card').forEach(function (card) {
@@ -6472,9 +6486,14 @@ function nzLightboxClose() {
   ];
   // 메뉴 NEW (CSS는 body.nz-new-pick / body.nz-new-note / body.nz-new-toreview에 걸림): 뽑기는 2026-12-31까지(보는 기기 시각 기준),
   // 다락방 노트는 최신 공개 노트 게시일(data/nav-new.json, 봇이 6시간마다 갱신)로부터 4일 이내 — 노트 카드 NEW와 같은 기준,
+  // 봇보다 먼저 홈·노트 목록에서 새 글을 보면 그때 바로 켜진다(nzNoteSeen),
   // 리뷰 예정 목록은 같은 파일의 toReview(리뷰 예정 목록 최근 추가일)로부터 4일 이내
   var NAV_NEW_PICK_END = new Date(2027, 0, 1).getTime();
   var navNoteTs = 0;
+  try { navNoteTs = +sessionStorage.getItem('nz_note_ts') || 0; } catch (e) {} // 이번 방문에서 이미 본 최신 노트 날짜
+  window.nzNavNoteSeen = function (ts) {
+    if (ts > navNoteTs) { navNoteTs = ts; if (document.body) ensureHomeClass(); }
+  };
   var navToReviewTs = 0;
 
   // 네비 로고 → 레몬 아이콘 (hydration으로 노드가 갈려도 재적용)
@@ -6586,7 +6605,7 @@ function nzLightboxClose() {
     fetch(NZ_ASSET_BASE + 'data/nav-new.json')
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        navNoteTs = nzYmdTs(d && d.note);
+        navNoteTs = Math.max(navNoteTs, nzYmdTs(d && d.note) || 0);
         navToReviewTs = nzYmdTs(d && d.toReview);
         ensureHomeClass();
       })
