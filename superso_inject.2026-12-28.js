@@ -328,6 +328,8 @@ function waitAndHideLoader(prevTitle) {
       if (ready) ready = document.querySelector('.nz-like-wrap');
       // 용어집은 nz-gl 재구성까지 끝나야 공개 (원본 문단이 잠깐 보이는 것 방지)
       if (ready && path.replace(/\/$/, '') === '/darakbang-note/nazo-glossary') ready = document.querySelector('.nz-gl-root');
+      // 연말결산은 nz-rc 장식까지 끝나야 공개
+      if (ready && path.replace(/\/$/, '') === '/darakbang-note/recap-2026') ready = document.querySelector('.nz-rc-done');
       // 100작 지도는 데이터를 받아 차트를 그린 뒤(실패 안내 포함) 공개
       if (ready && path.replace(/\/$/, '') === '/darakbang-note/100nazo-chart') ready = document.querySelector('.nz-map-root[data-ready]');
     } else if (isAbout) {
@@ -4332,6 +4334,361 @@ function nzLightboxClose() {
 
   nzWhenHydrated(function () { tryRender(); });
   document.addEventListener('nz:navigate', function () { tryRender(); });
+})();
+
+/* ============================================================
+ *  nz-rc — 연말결산 전용 장식 (slug: /darakbang-note/recap-2026)
+ *  nz-dn(공통 노트 장식)이 먼저 돈 뒤 그 위에 얹는다. 글은 고치지 않고 모양만 바꾼다.
+ *  노션의 "(목차)", "(… 버튼)" 자리 표시는 숨기고 그 자리에 진짜 목차와 버튼을 그린다.
+ * ============================================================ */
+(function () {
+  'use strict';
+
+  var LEMON = NZ_ASSET_BASE + 'assets/lemon.png';
+
+  function isRecapPage() {
+    return location.pathname.replace(/\/$/, '') === '/darakbang-note/recap-2026';
+  }
+  function txt(el) { return el.textContent.trim(); }
+  function make(cls, html) {
+    var d = document.createElement('div');
+    d.className = cls;
+    d.innerHTML = html;
+    return d;
+  }
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  // 이동 표적: 원래 id가 없으면 하나 붙인다
+  function anchorId(el, name) {
+    if (!el.id) el.id = name;
+    el.setAttribute('data-rc-anchor', '');
+    return el.id;
+  }
+  // 이어진 문단을 한 상자로 보이게 처음·끝 표시
+  function markRun(list, kind) {
+    list.forEach(function (p, i) {
+      p.setAttribute('data-rc', kind);
+      if (i === 0) p.setAttribute('data-rc-first', '');
+      if (i === list.length - 1) p.setAttribute('data-rc-last', '');
+    });
+  }
+
+  // ── 목차 ──
+  function buildToc(art, kids) {
+    var heads = [];
+    kids.forEach(function (el) {
+      if (el.matches('h2.notion-heading')) heads.push([el, txt(el)]);
+      else if (el.matches('.notion-toggle')) {
+        var h = el.querySelector('.notion-toggle__summary h2');
+        if (h) heads.push([el, txt(h)]);
+      }
+    });
+    if (heads.length < 2) return;
+    var toc = make('nz-rc-toc', '<div class="nz-rc-toc__head"><span>목차</span></div>' + heads.map(function (h, i) {
+      return '<a href="#' + anchorId(h[0], 'rc-sec-' + (i + 1)) + '"><span class="nz-rc-toc__num">' + ('0' + (i + 1)).slice(-2) +
+        '</span><span>' + esc(h[1]) + '</span><span class="nz-rc-toc__dots"></span></a>';
+    }).join(''));
+    var spot = kids.filter(function (el) { return el.tagName === 'P' && /^\(\s*목차\s*\)$/.test(txt(el)); })[0];
+    if (spot) spot.classList.add('nz-rc-hide');
+    art.insertBefore(toc, spot || heads[0][0]);
+  }
+
+  // ── 버튼 ──
+  function cta(art, before, href, label) {
+    art.insertBefore(make('nz-rc-cta', '<a href="' + href + '"><img src="' + LEMON + '" alt="">' + label + '</a>'), before);
+  }
+  function buildCtas(art, kids) {
+    kids.forEach(function (el) {
+      if (el.tagName !== 'P' || el.querySelector('a')) return;
+      var t = txt(el);
+      if (/^\(.*입문작.*버튼\s*\)$/.test(t)) {
+        el.classList.add('nz-rc-hide');
+        cta(art, el, '/darakbang-note/entrybest5', '입문작 5선 글 보러 가기');
+      } else if (t.indexOf('100작 차트 페이지') !== -1) {
+        cta(art, el.nextSibling, '/darakbang-note/100nazo-chart', '나조 100작 차트 보러 가기');
+      }
+    });
+  }
+
+  // ── 숫자 카드: 숫자는 크게, 단위는 작게 ──
+  function buildNumbers(art) {
+    art.querySelectorAll(':scope > .notion-column-list .notion-callout__content').forEach(function (c) {
+      var h = c.querySelector('h3');
+      var p = c.querySelector('p.notion-text');
+      if (h && !h.children.length) h.innerHTML = esc(h.textContent).replace(/\d[\d,.]*\d|\d/g, function (n) { return '<span class="nz-rc-num">' + n + '</span>'; });
+      if (p) p.setAttribute('data-rc', 'label');
+    });
+  }
+
+  // ── 수상작 카드 (토글 안 콜아웃) ──
+  function decorateWinner(callout, badge) {
+    if (callout.getAttribute('data-rc-badge')) return;
+    var content = callout.querySelector('.notion-callout__content');
+    var h = content && content.querySelector('h2, h3');
+    if (!h) return;
+    callout.setAttribute('data-rc-badge', badge);
+    callout.classList.add('nz-dn-card');
+    var sep = h.innerHTML.match(/\s[-—–]\s(?![^<]*>)/);
+    if (sep) {
+      h.innerHTML = h.innerHTML.slice(0, sep.index) + ' <span class="nz-dn-card__sub">' +
+        h.innerHTML.slice(sep.index + sep[0].length) + '</span>';
+    }
+    var ps = Array.prototype.filter.call(content.querySelectorAll('p.notion-text'), txt);
+    if (ps[0]) ps[0].classList.add('nz-dn-card__meta');
+    ps.forEach(function (p) {
+      if (txt(p).indexOf('리뷰 전문 보기') !== -1) p.classList.add('nz-dn-card__go');
+      else if (txt(p).indexOf('이런 분께') === 0) p.setAttribute('data-rc', 'for');
+    });
+    var img = content.querySelector('.notion-image');
+    if (img && ps[1]) {
+      img.classList.add('nz-dn-card__img');
+      content.insertBefore(img, ps[1]);
+    }
+  }
+
+  // ── 어워즈: 부문 번호, 기준·후보 상자, 공개 버튼 ──
+  function buildAwards(art, kids) {
+    var h3 = null, info = [], awards = [];
+    kids.forEach(function (el) {
+      if (el.matches('h2.notion-heading')) h3 = null;
+      else if (el.matches('h3.notion-heading')) { h3 = el; info = []; }
+      else if (h3 && el.tagName === 'P' && /^(기준|후보)\s/.test(txt(el)) && el.querySelector('strong')) info.push(el);
+      else if (h3 && el.matches('.notion-toggle') && !el.querySelector('.notion-toggle__summary h2')) {
+        awards.push({ h: h3, toggle: el, name: txt(h3) });
+        markRun(info, 'info');
+        h3 = null;
+      }
+    });
+    awards.forEach(function (a, i) {
+      a.h.setAttribute('data-rc-n', i + 1);
+      a.toggle.setAttribute('data-rc', 'award');
+      if (i === awards.length - 1) a.toggle.setAttribute('data-rc-grand', '');
+      var c = a.toggle.querySelector('.notion-callout');
+      if (c) decorateWinner(c, a.name);
+      a.toggle.setAttribute('data-rc-name', a.name);
+    });
+    if (awards.length < 2) return;
+    var before = awards[0].h;
+    if (before.previousElementSibling && before.previousElementSibling.matches('.notion-heading__anchor')) before = before.previousElementSibling;
+    art.insertBefore(make('nz-rc-jump', awards.map(function (a, i) {
+      return '<a href="#' + anchorId(a.h, 'rc-award-' + (i + 1)) + '"><b>' + (i + 1) + '</b>' + esc(a.name) + '</a>';
+    }).join('')), before);
+  }
+
+  // ── 표 ──
+  function buildTables(art) {
+    art.querySelectorAll('table').forEach(function (t) {
+      if (t.getAttribute('data-rc-table') || !t.rows.length) return;
+      var head = Array.prototype.map.call(t.rows[0].cells, txt);
+      var kind = head[0] === '부문' ? 'awards' : head[0] === '순위' ? 'mate' : 'stat';
+      t.setAttribute('data-rc-table', kind);
+      Array.prototype.slice.call(t.rows, 1).forEach(function (r) {
+        if (kind === 'mate') {
+          var n = txt(r.cells[0]);
+          if (/^\d+$/.test(n)) r.cells[0].innerHTML = '<span class="nz-rc-rank">' + n + '</span>';
+        }
+        if (kind !== 'stat') return;
+        head.forEach(function (name, i) {
+          // 막대의 끝: 만족도는 5점, 상관계수는 1, "27편 중"은 그 편수
+          var of = name.match(/(\d+)편 중/);
+          var max = /평균 만족도/.test(name) ? 5 : /상관계수/.test(name) ? 1 : of ? +of[1] : 0;
+          var v = r.cells[i] && parseFloat(txt(r.cells[i]));
+          if (!max || !(v >= 0)) return;
+          r.cells[i].setAttribute('data-rc-bar', '');
+          r.cells[i].style.setProperty('--rc-v', Math.min(100, v / max * 100) + '%');
+        });
+      });
+    });
+  }
+
+  // ── 수상작 표: 부문 이름이 같은 수상작 카드의 사진을 작게 가져와 붙인다 ──
+  function buildThumbs(art) {
+    var cards = {};
+    art.querySelectorAll('.notion-toggle[data-rc-name]').forEach(function (t) { cards[t.getAttribute('data-rc-name')] = t; });
+    art.querySelectorAll('table[data-rc-table="awards"]').forEach(function (t) {
+      Array.prototype.slice.call(t.rows, 1).forEach(function (r) {
+        var card = r.cells.length > 1 && cards[txt(r.cells[0])];
+        var img = card && card.querySelector('.notion-callout .notion-image img');
+        if (!img || r.hasAttribute('data-rc-thumb')) return;
+        var pic = img.cloneNode(false);
+        ['id', 'class', 'style', 'width', 'height', 'loading'].forEach(function (a) { pic.removeAttribute(a); });
+        pic.setAttribute('sizes', '160px');
+        pic.alt = '';
+        var link = r.querySelector('a[href]');
+        var box = document.createElement(link ? 'a' : 'span');
+        box.className = 'nz-rc-thumb';
+        if (link) { box.href = link.getAttribute('href'); box.setAttribute('aria-hidden', 'true'); box.tabIndex = -1; }
+        box.appendChild(pic);
+        r.cells[1].insertBefore(box, r.cells[1].firstChild);
+        r.setAttribute('data-rc-thumb', '');
+      });
+    });
+  }
+
+  // ── 나조 메이트 순위: 줄에 걸린 리뷰 링크로 그 리뷰의 커버(nazo_data.json)를 찾아 순위 칸에 붙인다 ──
+  function slugOf(u) { return (u || '').split(/[?#]/)[0].replace(/\/$/, '').split('/').pop(); }
+  function buildMatePics(root) {
+    var tables = root.querySelectorAll('table[data-rc-table="mate"]');
+    if (!tables.length) return;
+    loadNazoData(function () {
+      var covers = {};
+      Object.keys(SORT_DATA).forEach(function (k) { if (SORT_DATA[k] && SORT_DATA[k].cover) covers[slugOf(SORT_DATA[k].url)] = SORT_DATA[k].cover; });
+      tables.forEach(function (t) {
+        Array.prototype.slice.call(t.rows, 1).forEach(function (r) {
+          var link = r.querySelector('td a[href]:not(.nz-rc-mate)');
+          var src = link && covers[slugOf(link.getAttribute('href'))];
+          if (!src || r.hasAttribute('data-rc-pic')) return;
+          var box = document.createElement('a'), pic = document.createElement('img');
+          box.className = 'nz-rc-mate';
+          box.href = link.getAttribute('href');
+          box.setAttribute('aria-hidden', 'true');
+          box.tabIndex = -1;
+          pic.alt = '';
+          pic.onerror = function () { box.remove(); r.removeAttribute('data-rc-pic'); };
+          pic.src = src + '?width=256';
+          box.appendChild(pic);
+          r.cells[0].appendChild(box);
+          r.setAttribute('data-rc-pic', '');
+        });
+      });
+    });
+  }
+
+  // ── 숫자 표 → 그림. 원래 표는 숨기기만 하고 숫자는 표에서 읽는다 ──
+  function statTable(el) {
+    var t = el.matches('table') ? el : el.querySelector('table[data-rc-table="stat"]');
+    return !t || el.matches('.notion-toggle') || !t.rows.length ? null : t;
+  }
+  // "27편 중 …" 표: 네모를 그 편수만큼 한 줄로 깔고 해당하는 만큼 노랗게 칠한다
+  function buildWaffle(art, kids) {
+    kids.forEach(function (el) {
+      var t = statTable(el);
+      if (!t) return;
+      var head = Array.prototype.map.call(t.rows[0].cells, txt);
+      var col = -1, total = 0;
+      head.forEach(function (name, i) {
+        var m = name.match(/(\d+)편 중/);
+        if (m && col < 0) { col = i; total = +m[1]; }
+      });
+      if (col < 1 || !total || total > 60) return;
+      var items = Array.prototype.slice.call(t.rows, 1).map(function (r) {
+        var v = Array.prototype.map.call(r.cells, txt), n = parseInt(v[col], 10);
+        if (!(n >= 0)) return '';
+        var cells = '';
+        for (var i = 0; i < total; i++) cells += i < n ? '<i class="on"></i>' : '<i></i>';
+        var sub = v.map(function (x, i) { return i && i !== col ? esc(head[i]) + ' <b>' + esc(x) + '</b>' : ''; }).filter(Boolean).join(' · ');
+        return '<div><div class="nz-rc-waffle__head"><span>' + esc(v[0]) + '</span><b>' + esc(v[col]) + '</b></div>' +
+          '<div class="nz-rc-waffle__grid" aria-hidden="true">' + cells + '</div>' +
+          (sub ? '<div class="nz-rc-waffle__sub">' + sub + '</div>' : '') + '</div>';
+      });
+      if (items.indexOf('') !== -1) return;
+      art.insertBefore(make('nz-rc-waffle', '<div class="nz-rc-waffle__title">' + esc(head[col]) + '</div><div class="nz-rc-waffle__list">' + items.join('') + '</div>'), el);
+      el.classList.add('nz-rc-hide');
+    });
+  }
+  // "평균 만족도" 칸이 있는 표: 5점 만점 높이의 세로 막대로 세운다 (0점부터 시작)
+  function buildColumns(art, kids) {
+    kids.forEach(function (el) {
+      var t = statTable(el);
+      if (!t) return;
+      var head = Array.prototype.map.call(t.rows[0].cells, txt);
+      var col = head.indexOf('평균 만족도');
+      if (col < 1 || t.rows.length < 3 || t.rows.length > 7) return;
+      var items = Array.prototype.slice.call(t.rows, 1).map(function (r) {
+        var v = Array.prototype.map.call(r.cells, txt), n = parseFloat(v[col]);
+        if (!(n >= 0 && n <= 5)) return '';
+        var sub = v.map(function (x, i) { return i && i !== col ? '<div class="nz-rc-cols__sub">' + esc(head[i]) + ' <b>' + esc(x) + '</b></div>' : ''; }).join('');
+        return '<div><div class="nz-rc-cols__plot"><b>' + esc(v[col]) + '</b><i style="--rc-v:' + (n * 20) + '"></i></div>' +
+          '<div class="nz-rc-cols__name">' + esc(v[0]) + '</div>' + sub + '</div>';
+      });
+      if (items.indexOf('') !== -1) return;
+      art.insertBefore(make('nz-rc-cols', '<div class="nz-rc-cols__title">' + esc(head[col]) + '</div><div class="nz-rc-cols__list">' + items.join('') + '</div>'), el);
+      el.classList.add('nz-rc-hide');
+    });
+  }
+
+  // ── "노힌트 클리어 비율: 앞 절반(…) 63% → 뒤 절반(…) 85%" → 막대 두 줄 ──
+  function buildGrowth(art, kids) {
+    kids.forEach(function (p) {
+      if (p.tagName !== 'P') return;
+      var m = txt(p).match(/^(.*비율)\s*:\s*(.+?)\s*(\d+)%\s*→\s*(.+?)\s*(\d+)%$/);
+      if (!m) return;
+      var row = function (label, v) {
+        return '<div class="nz-rc-grow__row"><span>' + esc(label) + '</span><span class="nz-rc-grow__bar" style="--rc-v:' + v + '%"></span><b>' + v + '%</b></div>';
+      };
+      art.insertBefore(make('nz-rc-grow', '<div class="nz-rc-grow__title">' + esc(m[1]) + '</div>' + row(m[2], m[3]) + row(m[4], m[5])), p);
+      p.classList.add('nz-rc-hide');
+    });
+  }
+
+  function buildLetter(kids) {
+    var on = false, run = [];
+    kids.forEach(function (p) {
+      if (p.tagName !== 'P' || !txt(p)) return;
+      if (txt(p).indexOf('독자 분들께') === 0) on = true;
+      if (on) run.push(p);
+    });
+    markRun(run, 'letter');
+  }
+
+  // ── 꽃종이: 마지막 부문을 펼칠 때 ──
+  function confetti() {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (document.querySelector('.nz-rc-confetti')) return;
+    var colors = ['#FFD953', '#F2B632', '#9CC06B', '#E98A6D', '#FFF0B0'], html = '';
+    for (var i = 0; i < 46; i++) {
+      html += '<i style="left:' + (Math.random() * 100) + '%;background:' + colors[i % 5] + ';animation-delay:' + (Math.random() * .7).toFixed(2) +
+        's;--dx:' + Math.round(Math.random() * 160 - 80) + 'px;--r:' + Math.round(Math.random() * 1080 - 540) + 'deg"></i>';
+    }
+    var layer = make('nz-rc-confetti', html);
+    layer.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(layer);
+    setTimeout(function () { layer.remove(); }, 3400);
+  }
+
+  // 펼칠 때 안쪽이 새로 그려져도 다시 꾸민다
+  document.addEventListener('click', function (e) {
+    var sum = e.target.closest && e.target.closest('.nz-rc .notion-toggle__summary');
+    if (!sum) return;
+    var tg = sum.parentElement;
+    setTimeout(function () {
+      var c = tg.querySelector('.notion-callout');
+      if (c && tg.getAttribute('data-rc-name')) decorateWinner(c, tg.getAttribute('data-rc-name'));
+      buildTables(tg);
+      buildMatePics(tg);
+      if (tg.hasAttribute('data-rc-grand') && tg.classList.contains('open')) confetti();
+    }, 40);
+  });
+
+  function decorate() {
+    var art = document.querySelector('article.notion-root');
+    // nz-dn(공통 장식)이 먼저 완료되어야 함
+    if (!art || !document.querySelector('.nz-dn-head') || !art.classList.contains('nz-dn-article')) return false;
+    if (art.classList.contains('nz-rc-done')) return true;
+    art.classList.add('nz-rc', 'nz-rc-done');
+    document.body.classList.add('nz-rc-page');
+    var kids = Array.prototype.slice.call(art.children);
+    kids.forEach(function (el) {
+      if (el.matches('.notion-toggle') && el.querySelector('.notion-toggle__summary h2')) el.setAttribute('data-rc', 'extra');
+    });
+    [buildToc, buildCtas, buildNumbers, buildAwards, buildTables, buildThumbs, buildMatePics, buildWaffle, buildColumns, buildGrowth].forEach(function (f) {
+      // 한 부품이 실패해도 나머지는 그린다
+      try { f(art, kids); } catch (e) { console.error('[나조토키] 연말결산 장식 오류', e); }
+    });
+    buildLetter(kids);
+    return true;
+  }
+
+  var timer = null;
+  function start() {
+    clearInterval(timer);
+    if (!isRecapPage()) { document.body.classList.remove('nz-rc-page'); return; }
+    var began = Date.now();
+    timer = setInterval(function () {
+      if (!isRecapPage() || decorate() || Date.now() - began > 10000) clearInterval(timer);
+    }, 100);
+  }
+  nzWhenHydrated(start);
+  document.addEventListener('nz:navigate', start);
 })();
 
 /* ============================================================

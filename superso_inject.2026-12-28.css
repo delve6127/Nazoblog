@@ -4334,6 +4334,387 @@ html:has(.nz-gl-root) { scroll-behavior: smooth; }
 }
 .super-content.parent-page__darakbang-note .nz-gl-badge--plain { background: #ECE7DB; color: #5C554A; }
 
+/* ============================================================
+ *  nz-rc — 연말결산 전용 (slug: recap-2026)
+ *  nz-dn(공통 노트 장식) 위에 얹는다. 색·글꼴은 기존 토큰과 nz-mfy 부품을 따른다.
+ *  Super가 펼칠 때 class를 다시 쓰는 토글에는 class 대신 data-rc-* 를 붙인다.
+ * ============================================================ */
+html:has(body.nz-rc-page) { scroll-behavior: smooth; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-hide { display: none !important; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc > .notion-image img {
+  border-radius: 16px; border: 1px solid #E8E0C8; max-width: 100%; height: auto;
+}
+
+/* ── 제목 ── */
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc-anchor],
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .notion-heading__anchor { scroll-margin-top: 84px; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc > h2.notion-heading {
+  width: fit-content; font-size: 25px !important; margin: 58px 0 6px -6px !important; padding: 0 6px;
+  background: linear-gradient(180deg, transparent 62%, #FFDD55 62%);
+}
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc > h3.notion-heading { font-size: 21px !important; margin-top: 38px !important; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc > h3.notion-heading[data-rc-n] {
+  display: flex; align-items: center; gap: 12px; margin-top: 52px !important; font-size: 23px !important;
+}
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc > h3[data-rc-n]::before {
+  content: attr(data-rc-n); flex: none; width: 38px; height: 38px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: #FFD953; color: #4A4130; font-family: var(--nz-font-display); font-size: 18px;
+}
+
+/* ── 목차 ── */
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-toc {
+  margin: 34px 0 0; padding: 24px 28px 26px; background: #FFFDF6; border: 1px solid #E8E0C8; border-radius: 18px;
+}
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-toc__head { font-family: var(--nz-font-display); font-size: 19px; color: #453E2D; margin-bottom: 16px; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-toc__head span { background: linear-gradient(180deg, transparent 62%, #FFDD55 62%); padding: 0 5px; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-toc a {
+  display: flex; align-items: baseline; gap: 12px; padding: 6px 0; font-size: 16px; font-weight: 500; color: #55503C; text-decoration: none;
+}
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-toc a:hover { color: #A3802A; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-toc__num { flex: none; font-family: var(--nz-font-display); font-size: 13.5px; color: #C6A94E; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-toc__dots { flex: 1; border-bottom: 2px dotted #DDD0A8; transform: translateY(-4px); }
+
+/* ── 부문 바로가기 ── */
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-jump a {
+  display: inline-flex; align-items: center; gap: 7px; padding: 7px 15px 7px 8px; border-radius: 999px;
+  background: #FFFDF6; border: 1px solid #DCD2BA; color: #5C554A; font-size: 14px; font-weight: 500; text-decoration: none;
+}
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-jump a:hover { background: #FFF6D8; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-jump b {
+  width: 22px; height: 22px; border-radius: 50%; background: #FFE58A; color: #4A4130; font: 400 12.5px/22px var(--nz-font-display); text-align: center;
+}
+
+/* ── 버튼 ── */
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-cta { margin: 26px 0 0; text-align: center; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-cta a {
+  display: inline-block; padding: 13px 32px; border-radius: 999px; background: #F6EFD8; border: 1px solid #E5DBB9; box-shadow: 0 2px 0 #D9CFA8;
+  font-family: var(--nz-font-display); font-size: 17px; color: #4A4130; text-decoration: none;
+}
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-cta a:hover { background: #EFE6C8; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-cta img { display: inline-block; width: 20px; height: 20px; margin-right: 8px; vertical-align: -4px; }
+
+/* ── 숫자 카드 ── */
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc > .notion-column-list {
+  display: grid !important; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0 0 !important; padding: 0 !important;
+}
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc > .notion-column-list > .notion-column { width: auto !important; min-width: 0; margin: 0 !important; padding: 0 !important; display: flex; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc > .notion-column-list .notion-callout {
+  display: block !important; flex: 1; width: 100%; box-sizing: border-box; margin: 0 !important; padding: 24px 26px 26px !important;
+  background: #FFFDF6 !important; border: 1px solid #E8E0C8 !important; border-radius: 18px !important; box-shadow: none !important;
+}
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc > .notion-column-list .notion-callout__icon { display: none !important; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc > .notion-column-list .notion-callout__content { display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc > .notion-column-list h3.notion-heading {
+  font-family: var(--nz-font-display) !important; font-weight: 400 !important; font-size: 21px !important; line-height: 1.2 !important; color: #6B6448 !important; margin: 0 !important;
+}
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-num { font-weight: 400; font-size: 40px; color: #3D372E; letter-spacing: -.5px; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc > .notion-column-list p.notion-text { font-size: 14.5px !important; line-height: 1.8 !important; color: #6B6448 !important; margin: 12px 0 0 !important; max-width: none; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc > .notion-column-list p.notion-text[data-rc="label"] {
+  margin: 8px 0 0 !important; padding: 0 0 14px !important; border-bottom: 2px dotted #DDD0A8; font-size: 15px !important; font-weight: 700; color: #8A6D00 !important;
+}
+
+/* ── 부문 기준·후보 ── */
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc > p.notion-text[data-rc="info"] {
+  margin: 0 !important; padding: 7px 22px 7px 80px !important; position: relative; max-width: none; background: #F8F2DF;
+  font-size: 15px !important; line-height: 1.75 !important; color: #55503C !important;
+}
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc > p[data-rc="info"][data-rc-first] { margin-top: 20px !important; padding-top: 17px !important; border-radius: 16px 16px 0 0; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc > p[data-rc="info"][data-rc-last] { padding-bottom: 17px !important; border-radius: 0 0 16px 16px; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc > p[data-rc="info"][data-rc-first][data-rc-last] { border-radius: 16px; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc > p[data-rc="info"] > strong:first-child,
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc > p[data-rc="info"] > :first-child > strong:first-child {
+  position: absolute; left: 22px; padding: 1px 10px; border-radius: 999px; background: #FFFDF6; border: 1px solid #E5DBB9;
+  font-family: var(--nz-font-display); font-weight: 400; font-size: 13px; line-height: 22px; color: #8A6D00;
+}
+
+/* ── 수상작 공개하기 ── */
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .notion-toggle[data-rc="award"] { margin: 16px 0 0 !important; padding: 0 !important; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc="award"] > .notion-toggle__summary {
+  display: flex !important; align-items: center; justify-content: center; gap: 10px; margin: 0 !important; padding: 15px 20px !important; cursor: pointer;
+  background: #FFF4C9; border: 2px dashed #E6C34A; border-radius: 16px; font-family: var(--nz-font-display); font-size: 18px; color: #4A4130; transition: background .15s;
+}
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc="award"] > .notion-toggle__summary * { font-family: inherit; font-size: inherit; color: inherit; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc="award"] > .notion-toggle__summary:hover { background: #FFE98F; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc] > .notion-toggle__summary .notion-toggle__trigger { display: none !important; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc] > .notion-toggle__summary::after {
+  content: ''; flex: none; width: 8px; height: 8px; border: solid #A3802A; border-width: 0 2.5px 2.5px 0; transform: translateY(-3px) rotate(45deg); transition: transform .2s;
+}
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc].open > .notion-toggle__summary::after { transform: translateY(2px) rotate(225deg); }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc="award"].open > .notion-toggle__summary { padding: 9px 20px !important; font-size: 15px; background: transparent; border: 1px solid #E5DBB9; color: #8A7A4C; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc="award"][data-rc-grand]:not(.open) > .notion-toggle__summary { background: #FFD953; border-style: solid; padding: 20px !important; font-size: 21px; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc] > .notion-toggle__content { margin: 0 !important; padding: 0 !important; }
+
+/* ── 수상작 카드 ── */
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc="award"] .notion-callout.nz-dn-card {
+  position: relative; overflow: visible; margin: 32px 0 0 !important; padding: 34px 30px 24px !important;
+  background: #FFFBEC !important; border: 2px solid #ECCA4E !important; border-radius: 18px !important;
+}
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc="award"] .nz-dn-card::before {
+  content: attr(data-rc-badge); position: absolute; top: -16px; left: 26px; padding: 5px 16px; border-radius: 999px;
+  background: #FFD953; font-family: var(--nz-font-display); font-size: 14.5px; line-height: 21px; color: #4A4130;
+}
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc="award"] .nz-dn-card .notion-heading { font-size: 24px !important; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc="award"] .nz-dn-card__sub { display: block; margin-top: 4px; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc="award"] .nz-dn-card p.notion-text[data-rc="for"] {
+  margin: 16px 0 0 !important; padding: 12px 16px !important; border-radius: 12px; background: #F8F0D3; font-size: 14.5px !important; clear: none; overflow: hidden;
+}
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc="for"] strong { display: block; color: #8A6D00; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc-grand] .notion-callout.nz-dn-card {
+  background: linear-gradient(180deg, #FFF0B0, #FFFBEC 160px) !important; border-width: 3px !important;
+}
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc-grand] .nz-dn-card .notion-heading { font-size: 32px !important; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc-grand] .nz-dn-card__sub { font-size: 18px !important; }
+/* 이름표 뒤 빈칸이 줄 앞에 남지 않게 */
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc p[data-rc="info"], .super-content.parent-page__darakbang-note article.notion-root.nz-rc p[data-rc="for"] { white-space: normal !important; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc="award"] .nz-dn-card__img img { height: auto !important; }
+@keyframes nz-rc-pop { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc="award"].open .nz-dn-card { animation: nz-rc-pop .4s ease-out; }
+
+/* ── 표 ── */
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table] {
+  width: 100% !important; margin: 14px 0 0 !important; table-layout: auto; border-collapse: separate !important; border-spacing: 0;
+  background: #FFFDF6; border: 1px solid #E8E0C8 !important; border-radius: 16px; overflow: hidden;
+}
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table] td,
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table] th {
+  width: auto !important; min-width: 0 !important; max-width: none !important; padding: 12px 16px !important; vertical-align: middle;
+  border: 0 !important; border-top: 1px solid #EFE7D2 !important; background: transparent !important;
+  font-size: 15px !important; line-height: 1.55 !important; color: #4A4335 !important; white-space: normal !important;
+}
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table] td * { white-space: normal !important; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table] tr:first-child > * {
+  border-top: 0 !important; background: #F6EFD8 !important; font-family: var(--nz-font-display) !important; font-weight: 400 !important; font-size: 14.5px !important; color: #6B6448 !important;
+}
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table] tr:first-child * { font-family: inherit !important; font-weight: inherit !important; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="awards"] tr:not(:first-child) > :nth-child(1) { color: #8A6D00 !important; font-size: 14px !important; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="awards"] tr:not(:first-child) > :nth-child(2) { font-weight: 700; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="awards"] tr:last-child > * { background: #FFF4C9 !important; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc table td[data-rc-bar]::after {
+  content: ''; display: block; height: 7px; margin-top: 5px; border-radius: 99px;
+  background: linear-gradient(#FFD953, #FFD953) left / var(--rc-v) 100% no-repeat #EFE7D2;
+}
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="mate"] tr:not(:first-child) > :first-child { width: 58px !important; text-align: center; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-rank {
+  display: inline-block; width: 30px; height: 30px; border-radius: 50%; background: #F6EFD8; font: 400 15px/30px var(--nz-font-display); text-align: center; color: #6B6448;
+}
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc tr:nth-child(2) .nz-rc-rank { background: #FFD953; color: #4A4130; }
+
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table] td { word-break: keep-all; overflow-wrap: anywhere; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table] td > * { padding: 0 !important; min-height: 0 !important; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="mate"] tr:first-child > :first-child { white-space: nowrap !important; }
+
+/* ── 노힌트 비율 막대 ── */
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-grow { margin: 20px 0 0; padding: 22px 26px 24px; background: #FFFDF6; border: 1px solid #E8E0C8; border-radius: 18px; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-grow__title { font-family: var(--nz-font-display); font-size: 17px; color: #4A4130; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-grow__row { display: grid; grid-template-columns: 190px 1fr 62px; align-items: center; gap: 14px; margin-top: 14px; font-size: 14.5px; color: #6B6448; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-grow__bar { height: 18px; border-radius: 99px; background: linear-gradient(#EBD489, #EBD489) left / var(--rc-v) 100% no-repeat #F3ECD8; overflow: hidden; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-grow__row:last-child .nz-rc-grow__bar { background-image: linear-gradient(#FFD03A, #FFD03A); }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-grow__row b { font-family: var(--nz-font-display); font-weight: 400; font-size: 24px; color: #3D372E; text-align: right; }
+
+/* ── 특별 부록 ── */
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .notion-toggle[data-rc="extra"] { margin: 34px 0 0 !important; padding: 20px 28px !important; background: #F8F2DF; border-radius: 18px; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc="extra"] > .notion-toggle__summary { display: flex !important; align-items: center; justify-content: space-between; gap: 14px; margin: 0 !important; padding: 0 !important; cursor: pointer; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc="extra"] > .notion-toggle__summary .notion-heading { font-family: var(--nz-font-display) !important; font-weight: 400 !important; font-size: 22px !important; line-height: 1.4 !important; color: #3D372E !important; margin: 0 !important; padding: 0 !important; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc="extra"] > .notion-toggle__summary > :not(.notion-heading):not(:has(.notion-heading)) { display: none !important; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc="extra"] > .notion-toggle__summary > * { flex: 1; margin: 0 !important; padding: 0 !important; text-align: left; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc="extra"] table[data-rc-table] { margin-top: 18px !important; }
+
+/* ── 맺음 편지 ── */
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc > p.notion-text[data-rc="letter"] {
+  margin: 0 !important; padding: 4px 30px !important; max-width: none; text-align: center; background: #FFF8DD;
+  font-family: var(--nz-font-hand) !important; font-size: 20px !important; line-height: 1.75 !important; color: #8A6D00 !important;
+}
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc > p[data-rc="letter"][data-rc-first] { margin-top: 26px !important; padding-top: 26px !important; border-radius: 18px 18px 0 0; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc > p[data-rc="letter"][data-rc-last] { padding-bottom: 26px !important; border-radius: 0 0 18px 18px; }
+
+/* ── 꽃종이 (올해의 나조토키를 펼칠 때 한 번) ── */
+.nz-rc-confetti { position: fixed; inset: 0; z-index: 9999; pointer-events: none; overflow: hidden; }
+.nz-rc-confetti i { position: absolute; top: -24px; width: 9px; height: 14px; border-radius: 2px; animation: nz-rc-fall 2.4s ease-in forwards; }
+@keyframes nz-rc-fall { to { transform: translate(var(--dx), 108vh) rotate(var(--r)); } }
+
+@media (max-width: 768px) {
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc > h2.notion-heading { font-size: 21px !important; margin-top: 46px !important; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc > h3.notion-heading { font-size: 18.5px !important; margin-top: 30px !important; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc > h3.notion-heading[data-rc-n] { font-size: 20px !important; margin-top: 42px !important; gap: 9px; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc > h3[data-rc-n]::before { width: 31px; height: 31px; font-size: 15.5px; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-toc { padding: 18px 18px 16px; margin-top: 26px; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-toc a { font-size: 14.5px; gap: 10px; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-toc__dots { display: none; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-jump a { font-size: 13px; padding: 5px 12px 5px 6px; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-cta a { display: block; padding: 13px 14px; font-size: 16px; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc > .notion-column-list { grid-template-columns: 1fr; gap: 14px; margin-top: 14px !important; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc > .notion-column-list .notion-callout { padding: 18px 18px 20px !important; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc > .notion-column-list h3.notion-heading { font-size: 18px !important; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-num { font-size: 34px; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc > .notion-column-list p.notion-text { font-size: 14px !important; margin-top: 10px !important; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc > p.notion-text[data-rc="info"] { padding: 6px 16px 6px 68px !important; font-size: 14px !important; margin-top: 0 !important; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc > p[data-rc="info"][data-rc-first] { margin-top: 16px !important; padding-top: 14px !important; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc > p[data-rc="info"][data-rc-last] { padding-bottom: 14px !important; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc > p[data-rc="info"] > strong:first-child,
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc > p[data-rc="info"] > :first-child > strong:first-child { left: 14px; font-size: 12.5px; padding: 0 9px; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc="award"] > .notion-toggle__summary { font-size: 17px; padding: 14px !important; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc="award"][data-rc-grand]:not(.open) > .notion-toggle__summary { font-size: 19px; padding: 18px !important; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc="award"] .notion-callout.nz-dn-card { margin-top: 28px !important; padding: 28px 16px 18px !important; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc="award"] .nz-dn-card::before { left: 14px; font-size: 13.5px; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc="award"] .nz-dn-card .notion-heading { font-size: 20px !important; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc-grand] .nz-dn-card .notion-heading { font-size: 27px !important; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc-grand] .nz-dn-card__sub { font-size: 15.5px !important; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc="award"] .nz-dn-card p.notion-text[data-rc="for"] { font-size: 14px !important; clear: both; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table] td,
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table] th { padding: 10px 9px !important; font-size: 13.5px !important; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table] tr:first-child > * { font-size: 12.5px !important; line-height: 1.4 !important; }
+  /* 폰: 요약표와 BEST 5는 한 줄이 작은 카드 */
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="awards"],
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="awards"] tbody,
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="mate"],
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="mate"] tbody { display: block; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="awards"] tr:first-child,
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="mate"] tr:first-child { display: none; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="awards"] tr,
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="mate"] tr { display: grid; padding: 11px 14px; border-top: 1px solid #EFE7D2; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="awards"] tr:nth-child(2),
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="mate"] tr:nth-child(2) { border-top: 0; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="awards"] tr { grid-template-columns: 1fr auto; column-gap: 12px; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="awards"] tr:last-child { background: #FFF4C9; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="mate"] tr { grid-template-columns: 38px 1fr; column-gap: 8px; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="awards"] tr > *,
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="mate"] tr > * { display: block; border: 0 !important; padding: 0 !important; background: transparent !important; grid-column: 1; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="awards"] tr > :nth-child(1) { font-size: 12.5px !important; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="awards"] tr > :nth-child(2) { font-size: 15px !important; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="awards"] tr > :nth-child(3) { font-size: 13px !important; color: #8B8467 !important; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="awards"] tr > :nth-child(4) { grid-column: 2; grid-row: 1 / 4; align-self: center; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="mate"] tr:not(:first-child) > :nth-child(1) { width: auto !important; text-align: left; grid-row: 1 / 3; align-self: center; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="mate"] tr > :nth-child(n+2) { grid-column: 2; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-grow { padding: 18px; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-grow__row { grid-template-columns: 1fr 52px; gap: 4px 10px; font-size: 13.5px; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-grow__row > span:first-child { grid-column: 1 / 3; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-grow__row b { font-size: 20px; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc .notion-toggle[data-rc="extra"] { padding: 17px 16px !important; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc="extra"] > .notion-toggle__summary .notion-heading { font-size: 17.5px !important; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc > p.notion-text[data-rc="letter"] { font-size: 17.5px !important; padding: 4px 18px !important; margin-top: 0 !important; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc > p[data-rc="letter"][data-rc-first] { margin-top: 20px !important; padding-top: 20px !important; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc > p[data-rc="letter"][data-rc-last] { padding-bottom: 20px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(body.nz-rc-page) { scroll-behavior: auto; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc="award"].open .nz-dn-card { animation: none; }
+}
+
+/* 디테일: 줄바꿈, 상자 속 상자 줄이기, 숫자 가운데 맞춤 */
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc p[data-rc="info"],
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc p[data-rc="label"],
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc p[data-rc="letter"],
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-dn-card p.notion-text,
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-dn-card .notion-heading,
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table] td * { word-break: keep-all !important; overflow-wrap: anywhere; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc p[data-rc="info"] a { display: inline-block; max-width: 100%; line-height: 1.5; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc p[data-rc] { text-wrap: pretty; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc > p[data-rc="info"] > strong:first-child,
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc > p[data-rc="info"] > :first-child > strong:first-child { padding-top: 3px; padding-bottom: 0; line-height: 21px; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc > h3[data-rc-n]::before { box-sizing: border-box; padding-top: 3px; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-jump b { line-height: 24px; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-rank { line-height: 33px; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc > .notion-column-list p.notion-text[data-rc="label"] { padding-left: 2px !important; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .notion-toggle[data-rc="award"] { margin-top: 10px !important; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc="award"].open > .notion-toggle__summary { border: 0; padding: 10px 20px 0 !important; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc="award"].open .notion-callout.nz-dn-card { margin-top: 26px !important; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc="award"] .nz-dn-card p.notion-text[data-rc="for"] { padding: 14px 2px 0 !important; background: none; border-radius: 0; border-top: 2px dotted #E3D29A; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc-grand] .notion-callout.nz-dn-card { background: #FFF6D3 !important; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-grow__bar { background: #F3ECD8; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-grow__row:last-child .nz-rc-grow__bar { background-image: none; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-grow__bar::before { content: ''; display: block; width: var(--rc-v); height: 100%; border-radius: 99px; background: #EBD489; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-grow__row:last-child .nz-rc-grow__bar::before { background: #FFD03A; }
+@media (max-width: 768px) {
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-jump { display: grid; grid-template-columns: 1fr 1fr; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-jump a:last-child:nth-child(odd) { grid-column: 1 / 3; justify-content: center; background: #FFF4C9; border-color: #E6C34A; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc [data-rc="award"].open .notion-callout.nz-dn-card { margin-top: 24px !important; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="stat"] tr:first-child > :first-child:nth-last-child(4) ~ *,
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="stat"] tr:first-child > :first-child:nth-last-child(4) ~ * * { white-space: nowrap !important; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="stat"] td,
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="stat"] th { padding-left: 8px !important; padding-right: 8px !important; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="stat"] tr > :first-child { padding-left: 14px !important; }
+}
+
+/* 수상작 표 작품 사진 */
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-thumb { position: absolute; top: 50%; left: 12px; width: 60px; height: 60px; transform: translateY(-50%); border: 0 !important; background: none !important; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px #E8DDBD; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-thumb img { display: block; width: 100% !important; height: 100% !important; max-width: none; margin: 0; object-fit: cover; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="awards"] tr[data-rc-thumb] > :nth-child(2) { position: relative; height: 80px; padding-left: 88px !important; }
+@media (max-width: 768px) {
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-thumb { left: 14px; width: 64px; height: 64px; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="awards"] tr[data-rc-thumb] { position: relative; padding-left: 92px; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="awards"] tr[data-rc-thumb] > :nth-child(2) { position: static; height: auto; padding-left: 0 !important; }
+}
+
+/* "27편 중" 표 → 네모를 한 줄로 깔고 해당하는 만큼 칠한 그림 */
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-waffle { margin: 20px 0 0; padding: 22px 26px 24px; background: #FFFDF6; border: 1px solid #E8E0C8; border-radius: 18px; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-waffle__title,
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-waffle__sub,
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-waffle__sub b { font-family: var(--nz-font-body); }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-waffle__title { font-size: 15px; line-height: 1.6; font-weight: 700; color: #8A6D00; word-break: keep-all; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-waffle__list { display: grid; gap: 18px; margin-top: 16px; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-waffle__list > div { display: grid; grid-template-columns: 96px minmax(0,1fr) 58px; align-items: center; column-gap: 14px; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-waffle__head { display: contents; font-family: var(--nz-font-display); font-size: 17px; color: #4A4130; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-waffle__head span { grid-column: 1; grid-row: 1; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-waffle__head b { grid-column: 3; grid-row: 1; text-align: right; font-weight: 400; font-size: 24px; line-height: 1.2; color: #3D372E; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-waffle__grid { grid-column: 2; grid-row: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: 4px; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-waffle__grid i { display: block; aspect-ratio: 1; border-radius: 28%; background: #F0E8D2; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-waffle__grid i.on { background: #FFD23F; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-waffle__sub { grid-column: 2; margin-top: 4px; font-size: 13.5px; color: #7A7258; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-waffle__sub b { margin-left: 4px; font-weight: 700; color: #4A4335; }
+@media (max-width: 768px) {
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-waffle { padding: 18px 18px 20px; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-waffle__title { font-size: 14px; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-waffle__list { margin-top: 14px; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-waffle__list > div { grid-template-columns: 1fr auto; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-waffle__head { font-size: 16px; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-waffle__head b { grid-column: 2; font-size: 20px; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-waffle__grid { grid-column: 1 / 3; grid-row: 2; gap: 2px; margin-top: 4px; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-waffle__sub { grid-column: 1 / 3; margin-top: 6px; font-size: 13px; }
+}
+
+/* "평균 만족도" 표 → 세로 막대 */
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-cols { margin: 20px 0 0; padding: 22px 26px 24px; background: #FFFDF6; border: 1px solid #E8E0C8; border-radius: 18px; font-family: var(--nz-font-body); }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-cols__title { font-size: 15px; line-height: 1.6; font-weight: 700; color: #8A6D00; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-cols__list { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); margin-top: 14px; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-cols__list > div { text-align: center; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-cols__plot { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 204px; border-bottom: 2px solid #E5DAB8; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-cols__plot b { font-family: var(--nz-font-display); font-weight: 400; font-size: 24px; line-height: 1.3; color: #3D372E; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-cols__plot i { display: block; width: 62%; max-width: 92px; height: calc(var(--rc-v) * 1.7px); border-radius: 12px 12px 0 0; background: #F8EBBB; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-cols__list > div:nth-child(2) .nz-rc-cols__plot i { background: #FBE291; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-cols__list > div:nth-child(3) .nz-rc-cols__plot i { background: #FFD95F; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-cols__list > div:nth-child(4) .nz-rc-cols__plot i { background: #FFCB2E; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-cols__name { margin-top: 10px; font-size: 14px; line-height: 1.45; font-weight: 700; color: #4A4335; word-break: keep-all; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-cols__sub { margin-top: 5px; font-size: 13px; line-height: 1.55; color: #7A7258; word-break: keep-all; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-cols__sub b { margin-left: 3px; font-weight: 700; color: #4A4335; }
+@media (max-width: 768px) {
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-cols { padding: 18px 10px 20px; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-cols__title { padding: 0 8px; font-size: 14px; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-cols__list { margin-top: 8px; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-cols__plot { height: 164px; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-cols__plot b { font-size: 20px; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-cols__plot i { height: calc(var(--rc-v) * 1.38px); border-radius: 10px 10px 0 0; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-cols__name { min-height: 2.9em; font-size: 12.5px; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-cols__sub { font-size: 12px; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-cols__sub b { display: block; margin: 0; font-size: 13.5px; }
+}
+
+/* 나조 메이트 BEST 5 작품 사진 */
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="mate"] tr[data-rc-pic] > :first-child { position: relative; width: 104px !important; height: 92px; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-mate { position: absolute; top: 50%; left: 20px; width: 68px; height: 68px; transform: translateY(-50%); border: 0 !important; background: none !important; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-mate img { display: block; width: 100% !important; height: 100% !important; max-width: none; margin: 0; object-fit: cover; border-radius: 12px; box-shadow: 0 0 0 1px #E8DDBD; }
+.super-content.parent-page__darakbang-note article.notion-root.nz-rc tr[data-rc-pic] .nz-rc-rank { position: absolute; top: calc(50% - 44px); left: 9px; z-index: 1; width: 28px; height: 28px; font-size: 14px; line-height: 30px; box-shadow: 0 0 0 2px #FFFDF6; }
+@media (max-width: 768px) {
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="mate"] tr[data-rc-pic] { grid-template-columns: 78px 1fr; min-height: 68px; align-content: center; padding-top: 14px; padding-bottom: 14px; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="mate"] tr[data-rc-pic] > :first-child { width: auto !important; height: 68px; align-self: center; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="mate"] tr[data-rc-pic] > :nth-child(2) { align-self: end; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc table[data-rc-table="mate"] tr[data-rc-pic] > :nth-child(3) { align-self: start; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc .nz-rc-mate { left: 4px; }
+  .super-content.parent-page__darakbang-note article.notion-root.nz-rc tr[data-rc-pic] .nz-rc-rank { left: -5px; top: -7px; width: 26px; height: 26px; font-size: 13px; line-height: 28px; }
+}
+
+
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 /* 방명록 (nz-gb) — 방명록_핸드오프.md 11~12장            */
 /* 종이 시트·리드문·형광펜·뱃지·답글(.nz-dn-extra) 규칙은 위 "다락방 노트 상세"에    */
